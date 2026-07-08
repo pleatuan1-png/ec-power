@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+    <html lang="en">
+    <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>EC Power · Community</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+    :root{--bg:#F5F5F8;--card:#FFF;--border:rgba(0,0,0,0.05);--t1:#18181B;--t2:#3F3F46;--t3:#A1A1AA;--accent:#7C3AED;--green:#16A34A;--amber:#D97706;--blue:#2563EB;--grad:linear-gradient(135deg,#8B5CF6,#7C3AED,#6D28D9);--accent-bg:rgba(124,58,237,0.06);--green-bg:rgba(22,163,74,0.07);--amber-bg:rgba(217,119,6,0.07);--blue-bg:rgba(37,99,235,0.07)}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Inter',-apple-system,sans-serif;background:var(--bg);color:var(--t2);line-height:1.5}
+    body::before{content:'';position:fixed;top:0;left:0;right:0;height:280px;background:linear-gradient(180deg,rgba(124,58,237,0.03)0%,transparent 100%);pointer-events:none;z-index:0}
+    .top-nav{position:sticky;top:0;z-index:100;backdrop-filter:blur(20px);background:rgba(255,255,255,0.78);border-bottom:1px solid var(--border);padding:0 24px;height:56px;display:flex;align-items:center;justify-content:space-between}
+    .nav-brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;color:var(--accent);text-decoration:none}
+    .nav-brand .dot{width:10px;height:10px;border-radius:50%;background:var(--grad)}
+    .nav-links{display:flex;gap:24px;align-items:center}
+    .nav-links a{font-size:14px;color:var(--t2);text-decoration:none;font-weight:500;padding:6px 0;border-bottom:2px solid transparent}
+    .nav-links a:hover,.nav-links a.active{color:var(--accent);border-bottom-color:var(--accent)}
+    .main-w{position:relative;z-index:1;max-width:960px;margin:0 auto;padding:24px;display:flex;flex-direction:column;gap:16px}
+    .feed-tabs{display:flex;gap:4px;background:var(--card);border-radius:10px;padding:3px;border:1px solid var(--border);margin-bottom:8px}
+    .feed-tab{padding:6px 14px;border-radius:8px;font-size:12px;font-weight:500;border:none;background:none;color:var(--t3);cursor:pointer}
+    .feed-tab.active{background:var(--accent);color:#fff}
+    .q-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;cursor:pointer;transition:all .15s}
+    .q-card:hover{border-color:var(--accent);box-shadow:0 4px 16px rgba(124,58,237,0.06)}
+    .q-top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+    .q-avatar{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;flex-shrink:0}
+    .q-user{font-size:12px;font-weight:600;color:var(--t1)}.q-level{font-size:10px;color:var(--t3);padding:1px 6px;border-radius:4px;background:var(--bg)}
+    .q-cat{display:inline-flex;padding:2px 8px;border-radius:100px;font-size:10px;font-weight:600;margin-left:6px}
+    .q-cat.p{background:var(--accent-bg);color:var(--accent)}.q-cat.g{background:var(--green-bg);color:var(--green)}.q-cat.a{background:var(--amber-bg);color:var(--amber)}.q-cat.b{background:var(--blue-bg);color:var(--blue)}
+    .q-time{font-size:11px;color:var(--t3);margin-left:auto}
+    .q-title{font-size:14px;font-weight:600;color:var(--t1);line-height:1.45;margin-bottom:4px}
+    .q-preview{font-size:12px;color:var(--t3);margin-bottom:10px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .q-footer{display:flex;align-items:center;gap:16px;font-size:11px;color:var(--t3)}
+    .q-ec{font-size:10px;color:var(--accent);font-weight:600;margin-left:auto}.q-status{font-size:11px}.q-status.ok{color:var(--green);font-weight:600}
+    @media(max-width:600px){.nav-links{display:none}}
+    </style></head>
+    <body>
+    <nav class="top-nav"><a href="index.html" class="nav-brand"><span class="dot"></span>EC Power</a><div class="nav-links"><a href="index.html">Home</a><a href="community.html" class="active">Community</a><a href="onboarding.html">Onboarding</a><a href="expert-dashboard.html">Expert</a><a href="growth.html">Growth</a><a href="../">中文</a></div></nav>
+    <div class="main-w">
+    <div class="feed-tabs"><button class="feed-tab active">Latest</button><button class="feed-tab">Hot</button><button class="feed-tab">Pending</button></div>
+    <div class="q-card"><div class="q-top"><div class="q-avatar" style="background:#7C3AED">W</div><span class="q-user">NewSeller Wang</span><span class="q-level">L1</span><span class="q-cat p">Listing</span><span class="q-time">8 min ago</span></div><div class="q-title">New product day 3 with zero impressions, auto ads not helping</div><div class="q-preview">Bluetooth tracker product, keywords in title and bullets, A+ done. But absolutely no impressions...</div><div class="q-footer"><span>💬 12 answers</span><span>👁 248 views</span><span class="q-ec">⚡ +50 EC力</span><span class="q-status ok">✅ Verified</span></div></div>
+    <div class="q-card"><div class="q-top"><div class="q-avatar" style="background:#8B5CF6">L</div><span class="q-user">ProductGuru Leo</span><span class="q-level">L6</span><span class="q-cat g">Sourcing</span><span class="q-time">35 min ago</span></div><div class="q-title">3 Keepa tricks for competitor price analysis (with template)</div><div class="q-preview">Many don't know Keepa price history can export CSV. Sharing my 2-year method...</div><div class="q-footer"><span>💬 28 answers</span><span>👁 1.2K views</span><span class="q-status ok">✅ Verified</span></div></div>
+    <div class="q-card"><div class="q-top"><div class="q-avatar" style="background:#6D28D9">A</div><span class="q-user">AdExpert Amy</span><span class="q-level">L6</span><span class="q-cat a">Ads</span><span class="q-time">1 hr ago</span></div><div class="q-title">80% ACOS on new product - normal or kill the campaign?</div><div class="q-preview">Daily budget $30, ACOS stuck at 80% for 2 weeks. Need expert advice...</div><div class="q-footer"><span>💬 19 answers</span><span>👁 560 views</span><span class="q-ec">⚡ +30 EC力</span><span class="q-status">❓ Pending</span></div></div>
+    </div></body></html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About · EC Power</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F8F8FB; --bg2: #F0F0F5; --card: #FFFFFF; --card2: #F5F5FA;
+  --border: rgba(0,0,0,0.06); --border-strong: rgba(0,0,0,0.1);
+  --t1: #18181B; --t2: #52525B; --t3: #A1A1AA;
+  --accent: #7C3AED; --accent2: #6D28D9;
+  --grad: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 50%, #6D28D9 100%);
+  --green: #16A34A; --amber: #D97706; --red: #DC2626; --blue: #2563EB;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: 'Inter', -apple-system, sans-serif; background: var(--bg); color: var(--t2); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+
+.nav { position: fixed; top:0; left:0; right:0; z-index:100; background: rgba(255,255,255,0.85); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); }
+.nav-inner { max-width: 1200px; margin:0 auto; padding:0 24px; display:flex; align-items:center; justify-content:space-between; height:60px; }
+.nav-logo { display:flex; align-items:center; gap:10px; text-decoration:none; }
+.nav-logo-icon { width:34px; height:34px; border-radius:10px; background: var(--grad); display:flex; align-items:center; justify-content:center; color:#fff; font-size:16px; font-weight:800; }
+.nav-logo-text { font-size:16px; font-weight:700; color:var(--t1); }
+.nav-links { display:flex; align-items:center; gap:32px; }
+.nav-links a { font-size:13px; font-weight:500; color:var(--t2); text-decoration:none; }
+.nav-links a:hover { color:var(--t1); } .nav-links a.active { color:var(--accent2); font-weight:600; }
+.nav-cta { padding:8px 18px; border-radius:100px; font-size:13px; font-weight:600; background: var(--grad); color:#fff; text-decoration:none; }
+
+.page-header { padding:120px 24px 56px; text-align:center; background: radial-gradient(ellipse 60% 50% at 50% 30%, rgba(167,139,250,0.06) 0%, transparent 70%); }
+.page-header .badge { display:inline-block; font-size:12px; font-weight:600; color:var(--accent2); letter-spacing:0.06em; text-transform:uppercase; background:rgba(167,139,250,0.1); padding:5px 16px; border-radius:100px; margin-bottom:16px; border:1px solid rgba(167,139,250,0.2); }
+.page-header h1 { font-size:clamp(28px,5vw,48px); font-weight:900; color:var(--t1); letter-spacing:-0.04em; margin-bottom:12px; }
+.page-header h1 span { background:var(--grad); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+.page-header p { font-size:16px; color:var(--t3); max-width:600px; margin:0 auto; }
+
+.section { padding:64px 24px; } .section-alt { background:var(--bg2); }
+.section-inner { max-width:900px; margin:0 auto; }
+.section-label { font-size:12px; font-weight:600; color:var(--accent2); letter-spacing:0.06em; text-transform:uppercase; margin-bottom:10px; }
+.section-title { font-size:clamp(24px,3vw,32px); font-weight:800; color:var(--t1); letter-spacing:-0.03em; margin-bottom:12px; }
+.section-sub { font-size:16px; color:var(--t3); margin-bottom:40px; line-height:1.6; }
+
+.story-card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:32px; margin-bottom:16px; }
+.story-card h3 { font-size:18px; font-weight:700; color:var(--t1); margin-bottom:12px; }
+.story-card p { font-size:14px; color:var(--t2); line-height:1.8; }
+
+.values-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+@media(max-width:600px){ .values-grid{grid-template-columns:1fr;} }
+.value-card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:24px; }
+.value-icon { font-size:32px; margin-bottom:12px; }
+.value-title { font-size:16px; font-weight:700; color:var(--t1); margin-bottom:6px; }
+.value-desc { font-size:13px; color:var(--t3); line-height:1.6; }
+
+.team-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; }
+@media(max-width:768px){ .team-grid{grid-template-columns:1fr 1fr;} }
+@media(max-width:480px){ .team-grid{grid-template-columns:1fr;} }
+.team-card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:24px; text-align:center; }
+.team-avatar { width:64px; height:64px; border-radius:50%; margin:0 auto 12px; background:var(--grad); display:flex; align-items:center; justify-content:center; color:#fff; font-size:24px; font-weight:700; }
+.team-name { font-size:15px; font-weight:600; color:var(--t1); }
+.team-role { font-size:12px; color:var(--accent2); margin-top:2px; font-weight:500; }
+.team-desc { font-size:13px; color:var(--t3); margin-top:8px; line-height:1.5; }
+
+.cta-section { background:var(--card2); border-top:1px solid var(--border); border-bottom:1px solid var(--border); text-align:center; }
+.cta-inner { max-width:700px; margin:0 auto; }
+.cta-inner h2 { font-size:clamp(22px,3vw,28px); font-weight:800; color:var(--t1); margin-bottom:12px; }
+.cta-inner p { font-size:15px; color:var(--t3); margin-bottom:24px; }
+.btn { padding:14px 28px; border-radius:100px; font-size:15px; font-weight:600; text-decoration:none; display:inline-flex; align-items:center; gap:8px; }
+.btn-primary { background:var(--grad); color:#fff; }
+.btn-primary:hover { opacity:0.9; transform:translateY(-2px); box-shadow:0 8px 30px rgba(167,139,250,0.3); }
+
+.footer { padding:48px 24px 32px; }
+.footer-inner { max-width:1100px; margin:0 auto; display:flex; justify-content:space-between; flex-wrap:wrap; gap:32px; }
+.footer-col h4 { font-size:11px; font-weight:600; color:var(--t3); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:12px; }
+.footer-col a, .footer-col span { display:block; font-size:13px; color:var(--t2); text-decoration:none; margin-bottom:6px; }
+.footer-bottom { max-width:1100px; margin:40px auto 0; padding-top:20px; border-top:1px solid var(--border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; font-size:12px; color:var(--t3); }
+
+@keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+.anim { animation:fadeUp 0.6s ease both; } .anim-d1{animation-delay:0.1s} .anim-d2{animation-delay:0.2s}
+@media(max-width:768px){ .nav-links{display:none;} }
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav"><div class="nav-inner"><a class="nav-logo" href="index.html"><div class="nav-logo-icon">EC</div><span class="nav-logo-text">EC Power</span></a><div class="nav-links"><a href="landing.html#features">Features</a><a href="landing.html#how">How</a><a href="membership.html">Membership</a><a href="rules.html">Rules</a><a href="faq.html">FAQ</a><a href="about.html" class="active">About</a></div><a class="nav-cta" href="landing.html#join">Join Free</a></div></nav>
+
+<section class="page-header"><div class="badge anim">About EC Power</div><h1 class="anim anim-d1">About <span>Us</span></h1><p class="anim anim-d2">A community built by cross-border sellers, for cross-border sellers</p></section>
+
+<section class="section"><div class="section-inner">
+  <div class="section-label">Our Story</div><h2 class="section-title">Why We Built This</h2><p class="section-sub">From one seller's real pain to a shared answer for many</p>
+  <div class="story-card"><h3>💡 One Seller's Loneliness</h3><p>Every Amazon seller knows this moment: staring at an ad report at midnight, unsure whether to raise or lower CPC. Scrolling through hundreds of factories on 1688, not knowing which to trust. A listing's conversion rate stuck in decline, with no one to help you diagnose why.</p><p style="margin-top:12px;">The existing "seller communities"? Either training companies farming leads, service providers spamming ads, or dead groups where questions go unanswered for days. A community that actually solves your problems? Almost nonexistent.</p></div>
+  <div class="story-card"><h3>🔄 Knowledge Must Flow</h3><p>Here's the truth: the pitfalls you've survived might be someone else's tomorrow. The ad optimization method you spent three months figuring out could save a newcomer from the same dead ends. The reliable freight forwarder you've found could spare ten sellers from being burned.</p><p style="margin-top:12px;">This industry doesn't lack knowledge. It lacks a mechanism for knowledge to flow with dignity. Experts are willing to share but shouldn't be unpaid labor. Newbies need help but shouldn't be farmed for profit. Bystanders can judge quality but lack incentive to participate.</p></div>
+  <div class="story-card"><h3>🔺 The Triangle Solution</h3><p>EC Power was designed to solve exactly this. We built a triangle incentive flywheel: <strong>Newbies ask</strong> → triggering demand → <strong>Experts answer</strong> → earning points and reputation → <strong>Members verify</strong> → ensuring quality and gaining participation rewards. Three legs supporting each other — the community runs itself.</p><p style="margin-top:12px;">No guilt-tripping. No information asymmetry plays. Just a mechanism that gives everyone a reason to participate.</p></div>
+</div></section>
+
+<section class="section section-alt"><div class="section-inner">
+  <div class="section-label">Core Values</div><h2 class="section-title">What We Stand For</h2><p class="section-sub">Not slogans — principles baked into our rules</p>
+  <div class="values-grid">
+    <div class="value-card"><div class="value-icon">🛡️</div><div class="value-title">No Bullshit</div><div class="value-desc">We reject grey-hat services, review manipulation, training scams — all of it. Every answer is verifiable and traceable. Fake gurus can't survive here.</div></div>
+    <div class="value-card"><div class="value-icon">🔬</div><div class="value-title">Verification Culture</div><div class="value-desc">We don't ask you to "trust" anyone. Every answer goes through community voting. Truth is determined by practice and data, not charisma.</div></div>
+    <div class="value-card"><div class="value-icon">🤝</div><div class="value-title">Mutual Growth</div><div class="value-desc">Helping others helps you. Every quality answer builds your EC Power, your reputation, and your future monetization eligibility.</div></div>
+    <div class="value-card"><div class="value-icon">🌱</div><div class="value-title">Newbie Friendly</div><div class="value-desc">First question free every day. Structured templates lower the barrier. Everyone deserves a path from zero to one — and a community to walk it with.</div></div>
+  </div>
+</div></section>
+
+<section class="section"><div class="section-inner">
+  <div class="section-label">Founding Team</div><h2 class="section-title">Who's Behind This</h2><p class="section-sub">Practitioners from the trenches, not course instructors</p>
+  <div class="team-grid">
+    <div class="team-card"><div class="team-avatar">🧑‍💼</div><div class="team-name">Community Founder</div><div class="team-role">Founder</div><div class="team-desc">Amazon North America seller. 8+ years hands-on experience across sourcing, operations, and supply chain.</div></div>
+    <div class="team-card"><div class="team-avatar">📊</div><div class="team-name">Operations Partner</div><div class="team-role">Operations</div><div class="team-desc">Former operations director at a major Amazon seller. Specializes in ad architecture and data analysis.</div></div>
+    <div class="team-card"><div class="team-avatar">🏭</div><div class="team-name">Supply Chain Advisor</div><div class="team-role">Supply Chain</div><div class="team-desc">10 years of China sourcing experience. Expert in factory audits and quality control standards.</div></div>
+  </div>
+</div></section>
+
+<section class="section cta-section"><div class="section-inner"><div class="cta-inner"><h2>Join Us. Be Part of It.</h2><p>Whether you just opened your Amazon account or you're doing seven figures — EC Power has a place for you.</p><a class="btn btn-primary" href="https://discord.gg/your-invite-link" target="_blank" rel="noopener" target="_blank">🚀 Join on Discord</a></div></div></section>
+
+<footer class="footer"><div class="footer-inner"><div><div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;"><div class="nav-logo-icon">EC</div><span style="font-weight:700;color:var(--t1);font-size:16px;">EC Power</span></div><p style="font-size:13px;color:var(--t3);">The cross-border seller community</p></div><div class="footer-col"><h4>Navigate</h4><a href="index.html">Home</a><a href="about.html">About</a><a href="membership.html">Membership</a></div><div class="footer-col"><h4>Resources</h4><a href="rules.html">Rules</a><a href="faq.html">FAQ</a><a href="https://discord.com" target="_blank">Discord</a></div><div class="footer-col"><h4>Contact</h4><span>Discord: EC Power</span><span>hello@ecpower.com</span></div></div><div class="footer-bottom"><span>© 2026 EC Power. Built for cross-border sellers.</span><span>Made with 💜 by the community</span></div></footer>
+<script>window.addEventListener('scroll',()=>{const n=document.getElementById('nav');n.style.background=window.scrollY>20?'rgba(255,255,255,0.95)':'rgba(255,255,255,0.85)';n.style.boxShadow=window.scrollY>20?'0 1px 8px rgba(0,0,0,0.06)':'none';});</script>
+</body>
+</html>

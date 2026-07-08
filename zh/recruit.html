@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>达人招募 · EC Power</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F8F8FB; --bg2: #F0F0F5;
+  --card: #FFFFFF; --card2: #F5F5FA;
+  --border: rgba(0,0,0,0.06); --border-strong: rgba(0,0,0,0.1);
+  --t1: #18181B; --t2: #52525B; --t3: #A1A1AA;
+  --accent: #7C3AED; --accent2: #6D28D9;
+  --grad: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 50%, #6D28D9 100%);
+  --green: #16A34A; --green-bg: #ECFDF5;
+  --amber: #D97706; --amber-bg: #FFFBEB;
+  --red: #DC2626; --red-bg: #FEF2F2;
+  --blue: #2563EB; --blue-bg: #EFF6FF;
+  --purple-bg: #F5F3FF;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', -apple-system, sans-serif;
+  background: var(--bg); color: var(--t2);
+  line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden;
+}
+
+.nav {
+  position: fixed; top:0; left:0; right:0; z-index:100;
+  background: rgba(255,255,255,0.85); backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-inner { max-width: 1200px; margin:0 auto; padding:0 24px; display:flex; align-items:center; justify-content:space-between; height:60px; }
+.nav-logo { display:flex; align-items:center; gap:10px; text-decoration:none; }
+.nav-logo-icon { width:34px; height:34px; border-radius:10px; background: var(--grad); display:flex; align-items:center; justify-content:center; color:#fff; font-size:16px; font-weight:800; }
+.nav-logo-text { font-size:16px; font-weight:700; color:var(--t1); letter-spacing:-0.01em; }
+.nav-links { display:flex; align-items:center; gap:32px; }
+.nav-links a { font-size:13px; font-weight:500; color:var(--t2); text-decoration:none; transition:color 0.15s; }
+.nav-links a:hover { color:var(--t1); }
+.nav-cta { padding:8px 18px; border-radius:100px; font-size:13px; font-weight:600; background: var(--grad); color:#fff; text-decoration:none; }
+
+/* ───── Hero ───── */
+.hero {
+  min-height:90vh; display:flex; align-items:center; justify-content:center;
+  padding:120px 24px 80px; position:relative; overflow:hidden;
+}
+.hero-bg {
+  position:absolute; inset:0; pointer-events:none;
+  background: radial-gradient(ellipse 70% 50% at 30% 20%, rgba(167,139,250,0.08) 0%, transparent 60%),
+              radial-gradient(ellipse 40% 50% at 80% 70%, rgba(245,158,11,0.05) 0%, transparent 60%);
+}
+.hero-content { max-width:720px; text-align:center; position:relative; z-index:1; }
+.hero-badge {
+  display:inline-block; font-size:12px; font-weight:600;
+  letter-spacing:0.06em; text-transform:uppercase;
+  background:rgba(245,158,11,0.12); color:var(--amber);
+  padding:5px 16px; border-radius:100px; margin-bottom:20px;
+  border:1px solid rgba(245,158,11,0.2);
+}
+.hero h1 {
+  font-size:clamp(30px, 5vw, 56px); font-weight:900; color:var(--t1);
+  letter-spacing:-0.04em; line-height:1.1; margin-bottom:16px;
+}
+.hero h1 span { background:var(--grad); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+.hero p {
+  font-size:clamp(15px, 2vw, 17px); color:var(--t3); max-width:520px;
+  margin:0 auto 32px; line-height:1.7;
+}
+.hero-limited {
+  display:inline-flex; align-items:center; gap:8px;
+  padding:10px 20px; border-radius:100px; font-size:13px; font-weight:600;
+  background:var(--card); border:1px solid var(--amber); color:var(--amber);
+  margin-bottom:24px;
+}
+.btn {
+  padding:16px 32px; border-radius:100px; font-size:16px; font-weight:600;
+  text-decoration:none; transition:all 0.2s; display:inline-flex; align-items:center; gap:8px;
+}
+.btn-primary { background:var(--grad); color:#fff; }
+.btn-primary:hover { opacity:0.9; transform:translateY(-2px); box-shadow:0 8px 30px rgba(167,139,250,0.3); }
+
+/* ───── Section ───── */
+.section { padding:64px 24px; }
+.section-alt { background:var(--bg2); }
+.section-dark { background:var(--t1); color:#fff; }
+.section-inner { max-width:1000px; margin:0 auto; }
+.section-label { font-size:12px; font-weight:600; color:var(--accent2); letter-spacing:0.06em; text-transform:uppercase; margin-bottom:10px; }
+.section-title { font-size:clamp(24px, 3vw, 32px); font-weight:800; color:var(--t1); letter-spacing:-0.03em; margin-bottom:12px; }
+.section-sub { font-size:16px; color:var(--t3); margin-bottom:40px; line-height:1.6; }
+.section-dark .section-title { color:#fff; }
+.section-dark .section-sub { color:var(--t3); }
+.section-dark .section-label { color:var(--amber); }
+
+/* ───── Pain Points ───── */
+.pain-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:24px 0; }
+@media(max-width:600px){ .pain-grid{grid-template-columns:1fr;} }
+.pain-card {
+  background:var(--card); border:1px solid var(--border);
+  border-radius:14px; padding:22px; display:flex; gap:14px; align-items:flex-start;
+}
+.pain-icon { font-size:28px; flex-shrink:0; }
+.pain-text h4 { font-size:14px; font-weight:700; color:var(--t1); margin-bottom:4px; }
+.pain-text p { font-size:13px; color:var(--t3); line-height:1.6; }
+
+/* ───── Benefit Cards ───── */
+.benefit-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; }
+@media(max-width:768px){ .benefit-grid{grid-template-columns:1fr;} }
+.benefit-card {
+  background:var(--card); border:1px solid var(--border);
+  border-radius:16px; padding:28px; text-align:center;
+  transition:border-color 0.2s, transform 0.2s;
+}
+.benefit-card:hover { border-color:var(--border-strong); transform:translateY(-3px); }
+.benefit-icon { font-size:40px; margin-bottom:14px; }
+.benefit-title { font-size:16px; font-weight:700; color:var(--t1); margin-bottom:8px; }
+.benefit-desc { font-size:13px; color:var(--t3); line-height:1.6; }
+.benefit-highlight {
+  display:inline-block; margin-top:10px; font-size:12px; font-weight:700;
+  padding:4px 12px; border-radius:100px;
+}
+.bh-purple{background:var(--purple-bg);color:var(--accent2)}
+.bh-green{background:var(--green-bg);color:var(--green)}
+.bh-amber{background:var(--amber-bg);color:var(--amber)}
+
+/* ───── Path / Timeline ───── */
+.path-steps { display:flex; gap:0; margin:24px 0; }
+@media(max-width:768px){ .path-steps{flex-direction:column;} }
+.path-step {
+  flex:1; padding:28px 20px; background:var(--card); border:1px solid var(--border);
+  border-right:none; position:relative;
+}
+.path-step:first-child { border-radius:16px 0 0 16px; }
+.path-step:last-child { border-radius:0 16px 16px 0; border-right:1px solid var(--border); }
+@media(max-width:768px){
+  .path-step{border-right:1px solid var(--border);border-bottom:none;border-radius:0;}
+  .path-step:first-child{border-radius:16px 16px 0 0;}
+  .path-step:last-child{border-radius:0 0 16px 16px;border-bottom:1px solid var(--border);}
+}
+.path-num {
+  width:40px; height:40px; border-radius:50%; display:flex; align-items:center;
+  justify-content:center; font-size:18px; font-weight:800; color:#fff; margin-bottom:12px;
+}
+.pn1{background:var(--amber)} .pn2{background:var(--blue)} .pn3{background:var(--accent)} .pn4{background:var(--green)}
+.path-title { font-size:15px; font-weight:700; color:var(--t1); margin-bottom:4px; }
+.path-desc { font-size:12px; color:var(--t3); line-height:1.6; }
+
+/* ───── Money Calculator ───── */
+.calc-card {
+  background:var(--card); border:1px solid var(--accent);
+  border-radius:16px; padding:32px; margin:24px 0;
+}
+.calc-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin:20px 0; }
+@media(max-width:600px){ .calc-grid{grid-template-columns:1fr;} }
+.calc-item { text-align:center; padding:16px; background:var(--card2); border-radius:12px; }
+.calc-item-label { font-size:12px; color:var(--t3); margin-bottom:6px; }
+.calc-item-val { font-size:28px; font-weight:800; color:var(--t1); letter-spacing:-0.03em; }
+.calc-item-sub { font-size:11px; color:var(--t3); margin-top:2px; }
+.calc-total {
+  text-align:center; padding:20px; background:var(--grad); border-radius:12px; color:#fff;
+  font-size:17px; font-weight:700; margin-top:12px;
+}
+.calc-total span { font-size:32px; font-weight:900; display:block; margin-top:4px; }
+
+/* ───── What We Ask ───── */
+.ask-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+@media(max-width:600px){ .ask-grid{grid-template-columns:1fr;} }
+.ask-card {
+  background:var(--card); border:1px solid var(--border);
+  border-radius:14px; padding:22px; display:flex; gap:14px; align-items:flex-start;
+}
+.ask-check { font-size:22px; color:var(--green); flex-shrink:0; margin-top:2px; }
+.ask-content h4 { font-size:14px; font-weight:700; color:var(--t1); margin-bottom:4px; }
+.ask-content p { font-size:13px; color:var(--t3); line-height:1.6; }
+
+/* ───── Quote ───── */
+.quote-section { padding:60px 24px; text-align:center; }
+.quote-text {
+  font-size:clamp(18px,2.5vw,24px); font-weight:600; color:var(--t1);
+  max-width:700px; margin:0 auto 16px; line-height:1.5; font-style:italic;
+}
+.quote-author { font-size:14px; color:var(--t3); }
+
+/* ───── FAQ Short ───── */
+.faq-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:24px 0; }
+@media(max-width:600px){ .faq-grid{grid-template-columns:1fr;} }
+.faq-item {
+  background:var(--card); border:1px solid var(--border);
+  border-radius:12px; padding:20px;
+}
+.faq-item h4 { font-size:14px; font-weight:700; color:var(--t1); margin-bottom:6px; }
+.faq-item p { font-size:13px; color:var(--t2); line-height:1.7; }
+
+/* ───── CTA ───── */
+.cta-section { background:var(--t1); text-align:center; color:#fff; }
+.cta-inner { max-width:650px; margin:0 auto; }
+.cta-inner h2 { font-size:clamp(22px,3vw,32px); font-weight:800; letter-spacing:-0.03em; margin-bottom:12px; color:#fff; }
+.cta-inner p { font-size:15px; color:var(--t3); margin-bottom:28px; }
+.btn-ghost-white {
+  padding:14px 28px; border-radius:100px; font-size:15px; font-weight:600;
+  text-decoration:none; transition:all 0.2s; display:inline-flex; align-items:center; gap:8px;
+  background:transparent; color:#fff; border:1px solid rgba(255,255,255,0.3);
+}
+.btn-ghost-white:hover { background:rgba(255,255,255,0.08); border-color:rgba(255,255,255,0.5); }
+
+.footer { padding:48px 24px 32px; }
+.footer-inner { max-width:1100px; margin:0 auto; display:flex; justify-content:space-between; flex-wrap:wrap; gap:32px; }
+.footer-col h4 { font-size:11px; font-weight:600; color:var(--t3); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:12px; }
+.footer-col a, .footer-col span { display:block; font-size:13px; color:var(--t2); text-decoration:none; margin-bottom:6px; }
+.footer-col a:hover { color:var(--t1); }
+.footer-bottom { max-width:1100px; margin:40px auto 0; padding-top:20px; border-top:1px solid var(--border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; font-size:12px; color:var(--t3); }
+
+@keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+.anim { animation:fadeUp 0.6s ease both; }
+.anim-d1{animation-delay:0.1s} .anim-d2{animation-delay:0.2s} .anim-d3{animation-delay:0.3s} .anim-d4{animation-delay:0.4s}
+
+@media(max-width:768px){ .nav-links{display:none;} }
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="nav-logo" href="index.html">
+      <div class="nav-logo-icon">EC</div>
+      <span class="nav-logo-text">EC Power</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">首页</a>
+      <a href="membership.html">会员</a>
+      <a href="about.html">关于</a>
+    </div>
+    <a class="nav-cta" href="#apply">申请加入</a>
+  </div>
+</nav>
+
+<!-- ═══════ HERO ═══════ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-badge anim">Invite Only · 仅限20席</div>
+    <h1 class="anim anim-d1">你的经验<br><span>值得被认真对待</span></h1>
+    <p class="anim anim-d2">我们正在寻找20位跨境电商实操者，作为EC Power的创始大神。不是让你免费打工——是给你一个把经验变成声望、流量和收入的地方。</p>
+    <div class="hero-limited anim anim-d3">
+      🔥 仅剩 20 个创始大神席位 · 招满即止
+    </div>
+    <div class="anim anim-d4">
+      <a class="btn btn-primary" href="#apply">⚡ 申请成为创始大神</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ 痛点 ═══════ -->
+<section class="section section-alt">
+  <div class="section-inner">
+    <div class="section-label">We See You</div>
+    <h2 class="section-title">你是不是也有这些感受？</h2>
+    <p class="section-sub">如果你中了两条以上，你就是我们要找的人</p>
+
+    <div class="pain-grid">
+      <div class="pain-card">
+        <div class="pain-icon">😤</div>
+        <div class="pain-text">
+          <h4>你的经验被白嫖</h4>
+          <p>群里帮人分析Listing写了一千字，对方回一句「好的谢谢」就没了。你的时间不值钱？</p>
+        </div>
+      </div>
+      <div class="pain-card">
+        <div class="pain-icon">🤷</div>
+        <div class="pain-text">
+          <h4>想分享但找不到对的地方</h4>
+          <p>微信群信息三天就沉了，发朋友圈别人以为你在炫耀。你写的东西值得被更多人看到和被记住。</p>
+        </div>
+      </div>
+      <div class="pain-card">
+        <div class="pain-icon">💰</div>
+        <div class="pain-text">
+          <h4>你的知识明明可以变现</h4>
+          <p>广告优化、选品判断、供应链管理——这些能力在外面值$50-200/小时的咨询费，但你没有渠道。</p>
+        </div>
+      </div>
+      <div class="pain-card">
+        <div class="pain-icon">😶</div>
+        <div class="pain-text">
+          <h4>一个人做跨境太孤独了</h4>
+          <p>没有人跟你讨论业务，没有人理解你的焦虑。你想找一群同频的人，不只是网友，是真正的同行者。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ 你能得到什么 ═══════ -->
+<section class="section">
+  <div class="section-inner">
+    <div class="section-label">What You Get</div>
+    <h2 class="section-title">作为创始大神，你将获得</h2>
+    <p class="section-sub">不是说「荣誉」，是说实际的东西</p>
+
+    <div class="benefit-grid">
+      <div class="benefit-card">
+        <div class="benefit-icon">🏅</div>
+        <div class="benefit-title">创始大神徽章</div>
+        <div class="benefit-desc">永久绑定的社区最高荣誉标识。后来者看到这个徽章就知道：你是这个社区的奠基人。</div>
+        <span class="benefit-highlight bh-purple">永久 · 不可转让</span>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">📈</div>
+        <div class="benefit-title">EC力加速</div>
+        <div class="benefit-desc">创始大神初始EC力 200（直接从Lv.3起步），回答积分×1.5倍，让你的声望积累快人一步。</div>
+        <span class="benefit-highlight bh-green">1.5x 积分倍率</span>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">🏠</div>
+        <div class="benefit-title">首页推荐位</div>
+        <div class="benefit-desc">你的经验帖将出现在社区首页精选区，被所有新老用户看到。这是你最需要的曝光。</div>
+        <span class="benefit-highlight bh-purple">长期展示</span>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">🔗</div>
+        <div class="benefit-title">私域引流权限</div>
+        <div class="benefit-desc">在签名档放置你的社交媒体、店铺、服务链接。社区给你背书，用户信任你。</div>
+        <span class="benefit-highlight bh-amber">P3起开放</span>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">💼</div>
+        <div class="benefit-title">付费咨询资格</div>
+        <div class="benefit-desc">达到Lv.8后开通付费咨询频道，自主定价（建议$50-200/h），平台抽佣仅20%。你的时间终于可以明码标价。</div>
+        <span class="benefit-highlight bh-green">$50-200/h</span>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">🤝</div>
+        <div class="benefit-title">专属小圈子</div>
+        <div class="benefit-desc">进入创始大神私密群组（≤20人），与其他19位行业顶尖卖家深度交流。这个圈子的价值远超任何公开社区。</div>
+        <span class="benefit-highlight bh-purple">≤20人私密</span>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">🎓</div>
+        <div class="benefit-title">训练营导师资格</div>
+        <div class="benefit-desc">社区训练营优先聘用创始大神做导师。课程收入55分成。你讲课，社区招生，双赢。</div>
+        <span class="benefit-highlight bh-green">55%分成</span>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">🏭</div>
+        <div class="benefit-title">供应链优先对接</div>
+        <div class="benefit-desc">社区验证过的工厂、货代、服务商资源，创始大神优先对接。好东西先给你看。</div>
+        <span class="benefit-highlight bh-amber">优先权</span>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">🎤</div>
+        <div class="benefit-title">月度圆桌嘉宾</div>
+        <div class="benefit-desc">每月线上圆桌讨论，创始大神轮流担任嘉宾。你的专业观点将通过录音/文字存档被社区长期引用。</div>
+        <span class="benefit-highlight bh-purple">品牌曝光</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ 收入测算 ═══════ -->
+<section class="section section-alt">
+  <div class="section-inner">
+    <div class="section-label">The Math</div>
+    <h2 class="section-title">你的经验值多少钱？</h2>
+    <p class="section-sub">不是画饼——这是P4成熟期一个活跃大神的保守收入测算</p>
+
+    <div class="calc-card">
+      <div class="calc-grid">
+        <div class="calc-item">
+          <div class="calc-item-label">💰 付费咨询</div>
+          <div class="calc-item-val">$480<span style="font-size:14px;font-weight:400;">/月</span></div>
+          <div class="calc-item-sub">月均3单 × $200/h × 80%</div>
+        </div>
+        <div class="calc-item">
+          <div class="calc-item-label">🎓 训练营分成</div>
+          <div class="calc-item-val">$550<span style="font-size:14px;font-weight:400;">/季</span></div>
+          <div class="calc-item-sub">入门营10人 × $99 × 55%</div>
+        </div>
+        <div class="calc-item">
+          <div class="calc-item-label">🏭 供应链佣金</div>
+          <div class="calc-item-val">$200<span style="font-size:14px;font-weight:400;">/月</span></div>
+          <div class="calc-item-sub">推荐工厂/货代撮合</div>
+        </div>
+      </div>
+      <div class="calc-total">
+        创始大神月度潜在收入
+        <span>$680 – $1,500+</span>
+        （取决于你的活跃度和专业领域）
+      </div>
+      <p style="text-align:center;margin-top:16px;font-size:13px;color:var(--t3);">这不是「可能」。只要社区达到P4规模（月活1000+），以上数字是保守估计。而且——你不需要自己做获客和运营，社区负责把人带来，你负责专业输出。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ 成长路径 ═══════ -->
+<section class="section">
+  <div class="section-inner">
+    <div class="section-label">Your Journey</div>
+    <h2 class="section-title">从入驻到大神：你的社区成长路径</h2>
+    <p class="section-sub">每一步都有明确的里程碑和权益解锁</p>
+
+    <div class="path-steps">
+      <div class="path-step">
+        <div class="path-num pn1">1</div>
+        <div class="path-title">入驻 · 第1天</div>
+        <div class="path-desc">获得创始大神徽章 + 初始200 EC力（Lv.3起步）。发布你的第一篇经验帖，社区首页推荐。</div>
+      </div>
+      <div class="path-step">
+        <div class="path-num pn2">2</div>
+        <div class="path-title">活跃 · 第1-2周</div>
+        <div class="path-desc">回复新人提问攒EC力。首月回答量达标（≥15条）额外奖励+100 EC力。进入创始大神私密群。</div>
+      </div>
+      <div class="path-step">
+        <div class="path-num pn3">3</div>
+        <div class="path-title">崛起 · P3阶段</div>
+        <div class="path-desc">达到Lv.7，获得首页推荐位 + 私域引流权限。社区周榜常驻。被邀请担任月度圆桌嘉宾。</div>
+      </div>
+      <div class="path-step">
+        <div class="path-num pn4">4</div>
+        <div class="path-title">大神 · P4阶段</div>
+        <div class="path-desc">达到Lv.8，开通付费咨询频道。受邀成为训练营导师（55%分成）。参与社区战略决策。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ 你需要做什么 ═══════ -->
+<section class="section section-alt">
+  <div class="section-inner">
+    <div class="section-label">What We Ask</div>
+    <h2 class="section-title">我们对你的期望</h2>
+    <p class="section-sub">不多，但很重要——社区质量靠每一个人的投入</p>
+
+    <div class="ask-grid">
+      <div class="ask-card">
+        <div class="ask-check">📝</div>
+        <div class="ask-content">
+          <h4>入驻时发布3篇经验帖</h4>
+          <p>选品、运营、供应链——你最擅长什么就写什么。我们提供内容模板，降低你的写作门槛。</p>
+        </div>
+      </div>
+      <div class="ask-card">
+        <div class="ask-check">💬</div>
+        <div class="ask-content">
+          <h4>每周至少3次在线互动</h4>
+          <p>回复新人提问、参与讨论、给别人点赞——不需要每天泡着，但要让社区感受到你的存在。</p>
+        </div>
+      </div>
+      <div class="ask-card">
+        <div class="ask-check">✅</div>
+        <div class="ask-content">
+          <h4>参与验证投票</h4>
+          <p>对其他大神的回答投票「已验证/存疑」。这是社区质量的核心保障，也是你升级鉴定师的路径。</p>
+        </div>
+      </div>
+      <div class="ask-card">
+        <div class="ask-check">🛡️</div>
+        <div class="ask-content">
+          <h4>不做社区不允许的事</h4>
+          <p>不私下卖课、不刷屏广告、不发布虚假信息。三条红线，触犯即罚。这是对所有人负责。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ FAQ ═══════ -->
+<section class="section">
+  <div class="section-inner">
+    <div class="section-label">Your Questions</div>
+    <h2 class="section-title">你可能会问</h2>
+
+    <div class="faq-grid">
+      <div class="faq-item">
+        <h4>💭 我现在很忙，时间投入会不会太大？</h4>
+        <p>不会。我们期望的是每周3次在线互动，总时长约1-2小时。你不是社区员工——你是有自己事业的卖家。我们更看重质量而非数量。一次深度分析比十句客套话有价值得多。</p>
+      </div>
+      <div class="faq-item">
+        <h4>💭 社区现在还很小，值得我投入吗？</h4>
+        <p>正因为它还在冷启动，你才应该来。在一个已有5000人的社区里做第5001个成员，和在一个社区创立第一天就成为20位奠基者之一——这是完全不同的地位。早期投入的回报是长期的。</p>
+      </div>
+      <div class="faq-item">
+        <h4>💭 我不确定自己够不够「大神」水平</h4>
+        <p>如果你在亚马逊上完成了从0到1的过程——上架过产品、跑过广告、处理过供应链——你就已经是90%卖家眼中的专家了。你可能自己没意识到：你踩过的每一个坑，对新手来说都是稀缺的知识。</p>
+      </div>
+      <div class="faq-item">
+        <h4>💭 我不擅长写作怎么办？</h4>
+        <p>不需要文采。社区要的是实操经验，不是文学创作。我们提供结构化模板（类目/问题/数据/结论），你填空就行。写得越朴实越好——这才是用户想看的东西。</p>
+      </div>
+      <div class="faq-item">
+        <h4>💭 我的竞争对手会不会看到我的方法？</h4>
+        <p>你可以选择分享的深度。分享方法论和思维框架，不暴露具体的ASIN和广告数据——这是完全可以的。你的核心竞争优势不会因为分享而消失，但你的专业声望会因此增长。</p>
+      </div>
+      <div class="faq-item">
+        <h4>💭 如果我加入后觉得不合适怎么办？</h4>
+        <p>没有任何绑定。创始大神不是合同，是身份。如果你觉得不适合，随时可以降低活跃度或者淡出。这个徽章是你应得的，不会因为你不活跃而被收回。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ 社区对比 ═══════ -->
+<section class="section section-alt">
+  <div class="section-inner">
+    <div class="section-label">Why Not Others</div>
+    <h2 class="section-title">EC Power vs 其他「卖家群」</h2>
+    <p class="section-sub">我们不一样，真的不一样</p>
+
+    <div style="overflow-x:auto;border-radius:12px;border:1px solid var(--border);">
+      <table style="width:100%;border-collapse:collapse;font-size:13px;">
+        <thead>
+          <tr><th style="text-align:left;padding:14px 16px;background:var(--card2);border-bottom:1px solid var(--border-strong);font-size:12px;font-weight:600;color:var(--t3);">维度</th><th style="padding:14px 16px;background:var(--card2);border-bottom:1px solid var(--border-strong);font-size:12px;font-weight:600;color:var(--t3);text-align:center;">培训机构群</th><th style="padding:14px 16px;background:var(--card2);border-bottom:1px solid var(--border-strong);font-size:12px;font-weight:600;color:var(--t3);text-align:center;">免费卖家群</th><th style="padding:14px 16px;background:var(--card);border-bottom:2px solid var(--accent);font-size:12px;font-weight:700;color:var(--accent2);text-align:center;">🌟 EC Power</th></tr>
+        </thead>
+        <tbody>
+          <tr><td style="padding:12px 16px;font-weight:500;">内容质量</td><td style="text-align:center;padding:12px 16px;color:var(--t3);">卖课为主</td><td style="text-align:center;padding:12px 16px;color:var(--t3);">参差不齐</td><td style="text-align:center;padding:12px 16px;color:var(--green);font-weight:600;">验证把关</td></tr>
+          <tr><td style="padding:12px 16px;font-weight:500;">达人激励</td><td style="text-align:center;padding:12px 16px;color:var(--t3);">无</td><td style="text-align:center;padding:12px 16px;color:var(--t3);">无</td><td style="text-align:center;padding:12px 16px;color:var(--green);font-weight:600;">EC力 + 变现</td></tr>
+          <tr><td style="padding:12px 16px;font-weight:500;">广告管控</td><td style="text-align:center;padding:12px 16px;color:var(--red);">刷屏广告</td><td style="text-align:center;padding:12px 16px;color:var(--red);">大量广告</td><td style="text-align:center;padding:12px 16px;color:var(--green);font-weight:600;">严格禁止</td></tr>
+          <tr><td style="padding:12px 16px;font-weight:500;">内容留存</td><td style="text-align:center;padding:12px 16px;color:var(--t3);">三天沉底</td><td style="text-align:center;padding:12px 16px;color:var(--t3);">三天沉底</td><td style="text-align:center;padding:12px 16px;color:var(--green);font-weight:600;">永久可查</td></tr>
+          <tr><td style="padding:12px 16px;font-weight:500;">假大神</td><td style="text-align:center;padding:12px 16px;color:var(--red);">大量</td><td style="text-align:center;padding:12px 16px;color:var(--red);">存在</td><td style="text-align:center;padding:12px 16px;color:var(--green);font-weight:600;">验证淘汰</td></tr>
+          <tr><td style="padding:12px 16px;font-weight:500;">你的地位</td><td style="text-align:center;padding:12px 16px;color:var(--t3);">韭菜</td><td style="text-align:center;padding:12px 16px;color:var(--t3);">路人</td><td style="text-align:center;padding:12px 16px;color:var(--accent2);font-weight:700;">奠基者</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ 引语 ═══════ -->
+<section class="section">
+  <div class="section-inner">
+    <div class="quote-section">
+      <p class="quote-text">「不是你不够好，是你没有在对的地方发挥。你的每一个经验、每一次踩坑、每一个深夜研究出来的方法——在EC Power，它们都会被认真对待。」</p>
+      <p class="quote-author">—— EC Power 社区</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ CTA ═══════ -->
+<section class="section cta-section" id="apply">
+  <div class="section-inner">
+    <div class="cta-inner">
+      <h2>20个席位，招满即止</h2>
+      <p>这不是招聘，是邀请你成为社区的奠基者。<br>你的经验值得一个更好的地方。</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+        <a class="btn btn-primary" href="https://discord.gg/your-invite-link" target="_blank" rel="noopener" target="_blank">⚡ 加入 Discord · 成为创始大神</a>
+        <a class="btn-ghost-white" href="about.html">了解更多 →</a>
+      </div>
+      <p style="margin-top:20px;font-size:13px;color:var(--t3);">加入后在「👋 新人报到」发帖，管理员会在24小时内赋予创始大神角色</p>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+        <div class="nav-logo-icon">EC</div>
+        <span style="font-weight:700;color:var(--t1);font-size:16px;">EC Power</span>
+      </div>
+      <p style="font-size:13px;color:var(--t3);">跨境电商人的互助社区</p>
+    </div>
+    <div class="footer-col">
+      <h4>导航</h4>
+      <a href="index.html">首页</a>
+      <a href="about.html">关于我们</a>
+      <a href="recruit.html">达人招募</a>
+    </div>
+    <div class="footer-col">
+      <h4>资源</h4>
+      <a href="rules.html">社区规则</a>
+      <a href="faq.html">常见问题</a>
+      <a href="calendar.html">运营日历</a>
+    </div>
+    <div class="footer-col">
+      <h4>联系</h4>
+      <span>Discord: EC Power</span>
+      <span>邮箱: hello@ecpower.com</span>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 EC Power. Built for cross-border sellers.</span>
+    <span>Made with 💜 by the community</span>
+  </div>
+</footer>
+
+<script>
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('nav');
+  nav.style.background = window.scrollY > 20 ? 'rgba(255,255,255,0.95)' : 'rgba(255,255,255,0.85)';
+  nav.style.boxShadow = window.scrollY > 20 ? '0 1px 8px rgba(0,0,0,0.06)' : 'none';
+});
+</script>
+</body>
+</html>

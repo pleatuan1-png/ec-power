@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+    <html lang="zh-CN">
+    <head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EC Power · 专家后台</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+    :root{--bg:#F5F5F8;--card:#FFF;--card2:#FAFAFC;--border:rgba(0,0,0,0.05);--border-strong:rgba(0,0,0,0.08);--t1:#18181B;--t2:#3F3F46;--t3:#A1A1AA;--accent:#7C3AED;--accent-bg:rgba(124,58,237,0.06);--green:#16A34A;--green-bg:rgba(22,163,74,0.08);--amber:#D97706;--amber-bg:rgba(217,119,6,0.08);--red:#DC2626;--blue:#2563EB;--blue-bg:rgba(37,99,235,0.08);--grad:linear-gradient(135deg,#8B5CF6,#7C3AED,#6D28D9)}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Inter',-apple-system,sans-serif;background:var(--bg);color:var(--t1);min-height:100vh}
+    body::before{content:'';position:fixed;top:0;left:0;right:0;height:280px;background:linear-gradient(180deg,rgba(124,58,237,0.04)0%,transparent 100%);pointer-events:none;z-index:0}
+    .top-nav{position:sticky;top:0;z-index:100;backdrop-filter:blur(20px);background:rgba(255,255,255,0.75);border-bottom:1px solid var(--border);padding:0 24px;height:56px;display:flex;align-items:center;justify-content:space-between}
+    .nav-brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;color:var(--accent);text-decoration:none}
+    .nav-brand .dot{width:10px;height:10px;border-radius:50%;background:var(--grad)}
+    .nav-center{display:flex;gap:24px;align-items:center}
+    .nav-center a{font-size:14px;color:var(--t2);text-decoration:none;font-weight:500;padding:6px 0;border-bottom:2px solid transparent}
+    .nav-center a:hover,.nav-center a.active{color:var(--accent);border-bottom-color:var(--accent)}
+    .main-layout{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:24px;display:grid;grid-template-columns:1fr 320px;gap:24px}
+    .main-content{display:flex;flex-direction:column;gap:24px}
+    .sidebar{display:flex;flex-direction:column;gap:24px}
+    .expert-header{background:var(--card);border-radius:20px;border:1px solid var(--border);box-shadow:0 1px 3px rgba(0,0,0,.04);padding:28px 32px;display:flex;align-items:center;gap:20px}
+    .eh-avatar{width:72px;height:72px;border-radius:50%;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:28px;flex-shrink:0;box-shadow:0 8px 24px rgba(124,58,237,.3)}
+    .eh-info{flex:1}.eh-name{font-size:22px;font-weight:800;margin-bottom:2px}.eh-title{font-size:13px;color:var(--t3);margin-bottom:8px}
+    .eh-tags{display:flex;gap:8px;flex-wrap:wrap}.eh-tag{padding:4px 12px;border-radius:20px;font-size:12px;font-weight:600;background:var(--accent-bg);color:var(--accent)}.eh-tag.green{background:var(--green-bg);color:var(--green)}.eh-tag.amber{background:var(--amber-bg);color:var(--amber)}
+    .eh-stats-row{display:flex;gap:24px;margin-left:auto}.eh-stat{text-align:center}.eh-stat-val{font-size:22px;font-weight:800}.eh-stat-label{font-size:11px;color:var(--t3);margin-top:2px}
+    .metrics-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .metric-card{background:var(--card);border-radius:16px;border:1px solid var(--border);padding:20px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+    .mc-icon{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:12px}
+    .mc-icon.purple{background:var(--accent-bg)}.mc-icon.green{background:var(--green-bg)}.mc-icon.amber{background:var(--amber-bg)}.mc-icon.blue{background:var(--blue-bg)}
+    .mc-val{font-size:28px;font-weight:800}.mc-label{font-size:13px;color:var(--t3);margin-top:2px}.mc-change{font-size:12px;margin-top:6px;font-weight:600;color:var(--green)}
+    .section-card{background:var(--card);border-radius:20px;border:1px solid var(--border);box-shadow:0 1px 3px rgba(0,0,0,.04);overflow:hidden}
+    .section-header{padding:20px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+    .section-title{font-size:16px;font-weight:700}
+    .queue-item{padding:16px 24px;border-bottom:1px solid var(--border);display:flex;gap:14px;align-items:center;cursor:pointer}.queue-item:hover{background:var(--card2)}.queue-item:last-child{border-bottom:none}
+    .qi-bounty{width:52px;height:52px;border-radius:12px;background:var(--accent-bg);color:var(--accent);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;flex-shrink:0}.qi-bounty .val{font-size:16px}.qi-bounty .lbl{font-size:9px}.qi-bounty.hot{background:rgba(220,38,38,.08);color:var(--red)}
+    .qi-body{flex:1;min-width:0}.qi-title{font-size:14px;font-weight:600;margin-bottom:4px}.qi-meta{font-size:12px;color:var(--t3)}
+    .qi-btn{padding:10px 20px;border-radius:10px;background:var(--grad);color:#fff;font-size:13px;font-weight:600;border:none;cursor:pointer;white-space:nowrap}
+    .answer-item{padding:16px 24px;border-bottom:1px solid var(--border)}.answer-item:last-child{border-bottom:none}
+    .ai-question{font-size:14px;color:var(--accent);font-weight:500;text-decoration:none}.ai-preview{font-size:13px;color:var(--t2);line-height:1.6;margin-bottom:6px}
+    .ai-footer{display:flex;gap:16px;align-items:center;font-size:12px;color:var(--t3)}.ai-footer .earned{color:var(--green);font-weight:600}
+    .sidebar-card{background:var(--card);border-radius:18px;border:1px solid var(--border);box-shadow:0 1px 3px rgba(0,0,0,.04)}
+    .sidebar-card-header{padding:18px 20px;border-bottom:1px solid var(--border);font-size:15px;font-weight:700}
+    .ec-progress{padding:20px}.ecp-level-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:24px;background:var(--accent-bg);margin-bottom:16px}
+    .ecp-lv{font-size:24px;font-weight:900;color:var(--accent)}.ecp-lv-label{font-size:14px;font-weight:700;color:var(--accent)}
+    .ecp-current{font-size:28px;font-weight:800}.ecp-target{font-size:12px;color:var(--t3);margin-bottom:10px}
+    .ecp-bar-wrap{height:8px;background:var(--border-strong);border-radius:4px;overflow:hidden;margin-bottom:6px}.ecp-bar-fill{height:100%;background:var(--grad);border-radius:4px}.ecp-next{font-size:12px;color:var(--t3)}
+    .badges-grid{padding:16px 20px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .badge-item{text-align:center;padding:14px 8px;border-radius:12px;border:1px solid var(--border);background:var(--card2)}.badge-item .bi-icon{font-size:28px;margin-bottom:6px}.badge-item .bi-name{font-size:12px;font-weight:600}.badge-item .bi-date{font-size:10px;color:var(--t3);margin-top:2px}.badge-item.locked{opacity:.4;filter:grayscale(1)}
+    .income-summary{padding:16px 20px}.is-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)}.is-row:last-child{border-bottom:none}.is-label{font-size:13px;color:var(--t2)}.is-val{font-size:14px;font-weight:700}.is-val.green{color:var(--green)}.is-val.accent{color:var(--accent)}
+    .topic-list{padding:8px 20px 16px}.topic-item{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);cursor:pointer}.topic-item:last-child{border-bottom:none}.ti-name{font-size:13px;font-weight:500;color:var(--t2)}.ti-count{font-size:12px;color:var(--t3);background:var(--card2);padding:2px 10px;border-radius:10px}
+    .quick-actions{padding:12px 20px 20px}.qa-btn{display:block;width:100%;padding:12px;margin-bottom:8px;border-radius:12px;font-size:14px;font-weight:600;cursor:pointer;border:none;text-align:center}.qa-btn.primary{background:var(--grad);color:#fff;box-shadow:0 4px 12px rgba(124,58,237,.2)}.qa-btn.secondary{background:var(--card2);color:var(--t2);border:2px solid var(--border-strong)}
+    .chart-area{padding:20px 24px;height:180px}.chart-placeholder{width:100%;height:100%;display:flex;align-items:flex-end;gap:3px;padding-bottom:22px}
+    .chart-bar-group{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;height:100%;justify-content:flex-end}
+    .chart-bar{width:100%;max-width:28px;border-radius:4px 4px 0 0;background:var(--grad);cursor:pointer;position:relative}.chart-bar.secondary{background:rgba(124,58,237,.2)}.chart-label{font-size:9px;color:var(--t3)}
+    .chart-tooltip{position:absolute;top:-22px;left:50%;transform:translateX(-50%);background:var(--t1);color:#fff;font-size:10px;padding:2px 6px;border-radius:4px;opacity:0;pointer-events:none;white-space:nowrap}.chart-bar:hover .chart-tooltip{opacity:1}
+    @media(max-width:900px){.main-layout{grid-template-columns:1fr}.metrics-row{grid-template-columns:repeat(2,1fr)}.expert-header{flex-wrap:wrap}.eh-stats-row{margin-left:0;width:100%;justify-content:space-around;padding-top:16px}}
+    @media(max-width:600px){.metrics-row{grid-template-columns:1fr}.nav-center{display:none}}
+    </style></head>
+    <body>
+    <nav class="top-nav"><a href="index.html" class="nav-brand"><span class="dot"></span>EC Power</a><div class="nav-center"><a href="index.html">首页</a><a href="community.html">社区</a><a href="onboarding.html">新人</a><a href="expert-dashboard.html" class="active">专家</a><a href="../">EN</a></div></nav>
+    <div class="main-layout"><div class="main-content">
+    <div class="expert-header"><div class="eh-avatar">L</div><div class="eh-info"><div class="eh-name">老李跨境</div><div class="eh-title">亚马逊资深卖家 · 7年北美站运营经验</div><div class="eh-tags"><span class="eh-tag">广告投放</span><span class="eh-tag">Listing优化</span><span class="eh-tag green">选品达人</span><span class="eh-tag amber">供应链</span></div></div><div class="eh-stats-row"><div class="eh-stat"><div class="eh-stat-val" style="color:var(--accent)">L6</div><div class="eh-stat-label">大师级</div></div><div class="eh-stat"><div class="eh-stat-val">4,850</div><div class="eh-stat-label">EC力</div></div><div class="eh-stat"><div class="eh-stat-val">#8</div><div class="eh-stat-label">社区排名</div></div></div></div>
+    <div class="metrics-row"><div class="metric-card"><div class="mc-icon purple">💰</div><div class="mc-val">$1,280</div><div class="mc-label">本月收入</div><div class="mc-change">↑ 18% vs 上月</div></div><div class="metric-card"><div class="mc-icon green">✅</div><div class="mc-val">347</div><div class="mc-label">累计回答</div><div class="mc-change">↑ 42 本月新增</div></div><div class="metric-card"><div class="mc-icon amber">⭐</div><div class="mc-val">94%</div><div class="mc-label">回答采纳率</div><div class="mc-change">↑ 2% vs 上月</div></div><div class="metric-card"><div class="mc-icon blue">📊</div><div class="mc-val">12.8K</div><div class="mc-label">总获赞数</div><div class="mc-change">↑ 856 本周新增</div></div></div>
+    <div class="section-card"><div class="section-header"><div class="section-title">📈 EC力 收入趋势</div></div><div class="chart-area"><div class="chart-placeholder" id="ecChart"></div></div></div>
+    <div class="section-card"><div class="section-header"><div class="section-title">🎯 待回答的问题</div></div>
+    <div class="queue-item"><div class="qi-bounty hot"><span class="val">50</span><span class="lbl">EC力</span></div><div class="qi-body"><div class="qi-title">蓝牙追踪器Listing点击率从0.3%提到0.8%，除了主图还有什么招？</div><div class="qi-meta">🕐 2小时前 · 👁 238次浏览 · 💬 0个回答</div></div><button class="qi-btn">去回答</button></div>
+    <div class="queue-item"><div class="qi-bounty"><span class="val">30</span><span class="lbl">EC力</span></div><div class="qi-body"><div class="qi-title">新品上架30天，自动广告ACOS 65%，该不该关掉重开？</div><div class="qi-meta">🕐 4小时前 · 👁 156次浏览 · 💬 1个回答</div></div><button class="qi-btn">去回答</button></div>
+    <div class="queue-item"><div class="qi-bounty hot"><span class="val">80</span><span class="lbl">EC力</span></div><div class="qi-body"><div class="qi-title">宠物饮水机类目，竞品评分4.8，我们有4.2——如何逆袭？</div><div class="qi-meta">🕐 6小时前 · 👁 412次浏览 · 💬 3个回答</div></div><button class="qi-btn">去回答</button></div>
+    </div>
+    <div class="section-card"><div class="section-header"><div class="section-title">📝 我的近期回答</div></div>
+    <div class="answer-item"><div style="margin-bottom:4px"><a href="#" class="ai-question">关键词自然排名第2页，如何推到首页？</a></div><div class="ai-preview">从三个层面入手：1) 精准长尾词先打排名；2) 检查listing相关性；3) 用SP exact匹配单独开campaign...</div><div class="ai-footer"><span class="earned">+50 EC力</span><span>·</span><span>2小时前</span><span>·</span><span>✅ 12 ❓ 1 ➕ 3</span></div></div>
+    <div class="answer-item"><div style="margin-bottom:4px"><a href="#" class="ai-question">竞品突然降价30%，我们跟不跟？</a></div><div class="ai-preview">不建议盲目跟价。先判断竞品降价是清库存还是长期策略...</div><div class="ai-footer"><span class="earned">+35 EC力</span><span>·</span><span>昨天</span><span>·</span><span>✅ 8 ❓ 0 ➕ 2</span></div></div>
+    </div></div>
+    <div class="sidebar">
+    <div class="sidebar-card"><div class="sidebar-card-header">⚡ 我的 EC力</div><div class="ec-progress"><div class="ecp-level-badge"><span class="ecp-lv">L6</span><span class="ecp-lv-label">大师</span></div><div class="ecp-current">4,850 EC力</div><div class="ecp-target">距离 L7 宗师 还需 2,150 EC力</div><div class="ecp-bar-wrap"><div class="ecp-bar-fill" style="width:69%"></div></div><div class="ecp-next">4,850 / 7,000 → 预计3个月后升级</div></div></div>
+    <div class="sidebar-card"><div class="sidebar-card-header">💵 收入概览</div><div class="income-summary"><div class="is-row"><span class="is-label">本月已结算</span><span class="is-val green">$980</span></div><div class="is-row"><span class="is-label">待结算</span><span class="is-val accent">$300</span></div><div class="is-row"><span class="is-label">累计总收入</span><span class="is-val">$8,450</span></div><div class="is-row"><span class="is-label">平均每题收入</span><span class="is-val accent">$23.33</span></div></div></div>
+    <div class="sidebar-card"><div class="sidebar-card-header">🏆 成就徽章</div><div class="badges-grid"><div class="badge-item"><div class="bi-icon">🔥</div><div class="bi-name">连续回答30天</div><div class="bi-date">2026.06.15</div></div><div class="badge-item"><div class="bi-icon">💎</div><div class="bi-name">百赞达人</div><div class="bi-date">2026.05.02</div></div><div class="badge-item"><div class="bi-icon">🎯</div><div class="bi-name">采纳率90%+</div><div class="bi-date">2026.04.18</div></div><div class="badge-item locked"><div class="bi-icon">👑</div><div class="bi-name">千答宗师</div><div class="bi-date">还需653题</div></div></div></div>
+    <div class="sidebar-card"><div class="sidebar-card-header">🔍 我擅长的领域</div><div class="topic-list"><div class="topic-item"><span class="ti-name">亚马逊广告投放</span><span class="ti-count">127题</span></div><div class="topic-item"><span class="ti-name">Listing转化率优化</span><span class="ti-count">89题</span></div><div class="topic-item"><span class="ti-name">选品策略</span><span class="ti-count">64题</span></div><div class="topic-item"><span class="ti-name">供应链管理</span><span class="ti-count">41题</span></div></div></div>
+    <div class="sidebar-card"><div class="sidebar-card-header">⚡ 快捷操作</div><div class="quick-actions"><button class="qa-btn primary">🎯 去回答问题</button><button class="qa-btn secondary">💵 查看收益明细</button></div></div>
+    </div></div>
+    <script>(function(){var d=[120,80,200,50,180,300,90,150,250,60,170,220,30,190,280,100,140,210,70,160,240,110,130,200,45,180,260,85,155,225];var m=Math.max.apply(null,d);var c=document.getElementById('ecChart');c.innerHTML=d.map(function(v,i){var h=(v/m)*100;return'<div class="chart-bar-group"><div class="chart-bar'+(v<120?' secondary':'')+'" style="height:'+h+'%;"><div class="chart-tooltip">'+v+' EC力</div></div><span class="chart-label">'+(i+1)+'</span></div>'}).join('')})()</script>
+    </body></html>

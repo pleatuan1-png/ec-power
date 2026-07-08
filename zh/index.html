@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EC Power · 跨境电商社区</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F8F8FB;
+  --bg2: #F0F0F5;
+  --card: #FFFFFF;
+  --card2: #F5F5FA;
+  --border: rgba(0,0,0,0.06);
+  --border-strong: rgba(0,0,0,0.1);
+  --t1: #18181B;
+  --t2: #52525B;
+  --t3: #A1A1AA;
+  --accent: #7C3AED;
+  --accent2: #6D28D9;
+  --grad: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 50%, #6D28D9 100%);
+  --green: #16A34A;
+  --amber: #D97706;
+  --red: #DC2626;
+  --blue: #2563EB;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', -apple-system, sans-serif;
+  background: var(--bg); color: var(--t2);
+  line-height: 1.6; -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ───── Nav ───── */
+.nav {
+  position: fixed; top:0; left:0; right:0; z-index:100;
+  background: rgba(255,255,255,0.85); backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  transition: background 0.3s, box-shadow 0.3s;
+}
+.nav-inner {
+  max-width: 1200px; margin:0 auto; padding:0 24px;
+  display:flex; align-items:center; justify-content:space-between; height:60px;
+}
+.nav-logo { display:flex; align-items:center; gap:10px; text-decoration:none; }
+.nav-logo-icon {
+  width:34px; height:34px; border-radius:10px;
+  background: var(--grad); display:flex; align-items:center;
+  justify-content:center; color:#fff; font-size:16px; font-weight:800;
+}
+.nav-logo-text { font-size:16px; font-weight:700; color:var(--t1); letter-spacing:-0.01em; }
+.nav-links { display:flex; align-items:center; gap:32px; }
+.nav-links a {
+  font-size:13px; font-weight:500; color:var(--t2); text-decoration:none;
+  transition:color 0.15s;
+}
+.nav-links a:hover { color:var(--t1); }
+.nav-cta {
+  padding:8px 18px; border-radius:100px; font-size:13px; font-weight:600;
+  background: var(--grad); color:#fff; text-decoration:none;
+  transition: opacity 0.2s, transform 0.2s;
+}
+.nav-cta:hover { opacity:0.9; transform:translateY(-1px); }
+.nav-toggle {
+  display:none; background:none; border:none; color:var(--t1);
+  font-size:24px; cursor:pointer; padding:4px;
+}
+
+/* ───── Mobile Nav ───── */
+.mobile-nav {
+  display:none; position:fixed; top:60px; left:0; right:0; bottom:0;
+  background:var(--bg); z-index:99; padding:24px;
+  flex-direction:column; gap:16px;
+}
+.mobile-nav.open { display:flex; }
+.mobile-nav a {
+  font-size:17px; font-weight:500; color:var(--t1); text-decoration:none;
+  padding:12px 0; border-bottom:1px solid var(--border);
+}
+.mobile-nav .nav-cta { display:inline-block; text-align:center; margin-top:12px; padding:14px 24px; font-size:15px; }
+
+/* ───── Hero ───── */
+.hero {
+  min-height:100vh; display:flex; align-items:center; justify-content:center;
+  padding:120px 24px 80px; position:relative; overflow:hidden;
+}
+.hero-bg {
+  position:absolute; inset:0; pointer-events:none;
+  background: radial-gradient(ellipse 80% 60% at 50% 30%, rgba(167,139,250,0.08) 0%, transparent 70%),
+              radial-gradient(ellipse 40% 50% at 80% 80%, rgba(96,165,250,0.05) 0%, transparent 70%);
+}
+.hero-content { max-width:800px; text-align:center; position:relative; z-index:1; }
+.hero-badge {
+  display:inline-block; font-size:12px; font-weight:600; color:var(--accent2);
+  letter-spacing:0.06em; text-transform:uppercase;
+  background:rgba(167,139,250,0.1); padding:5px 16px; border-radius:100px;
+  margin-bottom:20px; border:1px solid rgba(167,139,250,0.2);
+}
+.hero h1 {
+  font-size:clamp(36px, 6vw, 68px); font-weight:900; color:var(--t1);
+  letter-spacing:-0.04em; line-height:1.08; margin-bottom:20px;
+}
+.hero h1 span { background:var(--grad); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+.hero p {
+  font-size:clamp(15px, 2vw, 18px); color:var(--t3); max-width:560px;
+  margin:0 auto 32px; line-height:1.6;
+}
+.hero-actions { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+.btn {
+  padding:14px 28px; border-radius:100px; font-size:15px; font-weight:600;
+  text-decoration:none; transition:all 0.2s; display:inline-flex; align-items:center; gap:8px;
+}
+.btn-primary { background:var(--grad); color:#fff; }
+.btn-primary:hover { opacity:0.9; transform:translateY(-2px); box-shadow:0 8px 30px rgba(167,139,250,0.3); }
+.btn-ghost {
+  background:transparent; color:var(--t1); border:1px solid var(--border-strong);
+}
+.btn-ghost:hover { background:var(--card); border-color:var(--t3); }
+.hero-stats {
+  display:flex; gap:48px; justify-content:center; flex-wrap:wrap;
+  margin-top:60px; padding-top:40px; border-top:1px solid var(--border);
+}
+.hero-stat { text-align:center; }
+.hero-stat-val { font-size:32px; font-weight:800; color:var(--t1); letter-spacing:-0.02em; }
+.hero-stat-lbl { font-size:13px; color:var(--t3); margin-top:4px; }
+
+/* ───── Section ───── */
+.section { padding:80px 24px; }
+.section-inner { max-width:1100px; margin:0 auto; }
+.section-label {
+  font-size:12px; font-weight:600; color:var(--accent2);
+  letter-spacing:0.06em; text-transform:uppercase; margin-bottom:10px;
+  text-align:center;
+}
+.section-title {
+  font-size:clamp(28px, 4vw, 40px); font-weight:800; color:var(--t1);
+  letter-spacing:-0.03em; text-align:center; margin-bottom:12px;
+}
+.section-sub {
+  font-size:16px; color:var(--t3); text-align:center; max-width:560px;
+  margin:0 auto 48px; line-height:1.6;
+}
+
+/* ───── Feature Grid ───── */
+.feat-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+@media(max-width:1000px){ .feat-grid{grid-template-columns:1fr 1fr;} }
+@media(max-width:520px){ .feat-grid{grid-template-columns:1fr;} }
+.feat-card {
+  background:var(--card); border:1px solid var(--border);
+  border-radius:16px; padding:24px; transition:border-color 0.2s, transform 0.2s;
+}
+.feat-card:hover { border-color:var(--border-strong); transform:translateY(-2px); }
+.feat-icon { font-size:28px; margin-bottom:14px; }
+.feat-name { font-size:15px; font-weight:600; color:var(--t1); margin-bottom:6px; }
+.feat-desc { font-size:13px; color:var(--t3); line-height:1.55; }
+
+/* ───── Triangle ───── */
+.triangle-section { background:var(--bg2); }
+.tri-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:24px; }
+@media(max-width:768px){ .tri-grid{grid-template-columns:1fr;} }
+.tri-card {
+  background:var(--card); border:1px solid var(--border);
+  border-radius:20px; padding:32px; text-align:center;
+}
+.tri-num {
+  width:56px; height:56px; border-radius:50%; margin:0 auto 16px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:24px; font-weight:800; color:#fff;
+}
+.tri-num.a{background:var(--amber);color:#09090B}
+.tri-num.b{background:var(--accent)}
+.tri-num.c{background:var(--green)}
+.tri-icon { font-size:36px; margin-bottom:12px; }
+.tri-title { font-size:20px; font-weight:700; color:var(--t1); margin-bottom:8px; }
+.tri-desc { font-size:14px; color:var(--t3); line-height:1.6; }
+.tri-arrow-row {
+  display:flex; justify-content:center; gap:82px; margin:8px 0 -8px;
+  font-size:28px; color:var(--accent);
+}
+@media(max-width:768px){ .tri-arrow-row{display:none;} }
+
+/* ───── Roles ───── */
+.roles-strip { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:40px; }
+.role-badge {
+  display:inline-flex; align-items:center; gap:6px;
+  padding:8px 16px; border-radius:10px; font-size:13px; font-weight:600; color:#fff;
+}
+.role-badge .dot { width:8px; height:8px; border-radius:50%; background:rgba(255,255,255,0.4); }
+.rb-f{background:var(--amber);color:#09090B} .rb-m{background:var(--green)}
+.rb-x{background:var(--red)} .rb-d{background:var(--blue)}
+.rb-v{background:var(--accent)} .rb-e{background:#C084FC;color:#fff}
+.rb-p{background:#F97316} .rb-u{background:#6D6F78}
+.rb-n{background:#52525B}
+
+/* ───── CTA Section ───── */
+.cta-section {
+  background:var(--card2); border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+}
+.cta-inner { max-width:700px; margin:0 auto; text-align:center; }
+.cta-inner h2 { font-size:clamp(24px,3vw,32px); font-weight:800; color:var(--t1); letter-spacing:-0.03em; margin-bottom:12px; }
+.cta-inner p { font-size:15px; color:var(--t3); margin-bottom:28px; }
+.cta-steps { display:flex; gap:16px; justify-content:center; flex-wrap:wrap; margin-bottom:32px; }
+.cta-step {
+  background:var(--card); border:1px solid var(--border);
+  border-radius:12px; padding:18px 22px; text-align:center; min-width:160px;
+}
+.cta-step-num { font-size:24px; font-weight:800; color:var(--accent2); }
+.cta-step-text { font-size:12px; color:var(--t3); margin-top:4px; }
+
+/* ───── Footer ───── */
+.footer { padding:48px 24px 32px; }
+.footer-inner { max-width:1100px; margin:0 auto; display:flex; justify-content:space-between; flex-wrap:wrap; gap:32px; }
+.footer-col h4 { font-size:11px; font-weight:600; color:var(--t3); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:12px; }
+.footer-col a, .footer-col span {
+  display:block; font-size:13px; color:var(--t2); text-decoration:none; margin-bottom:6px;
+}
+.footer-col a:hover { color:var(--t1); }
+.footer-bottom {
+  max-width:1100px; margin:40px auto 0; padding-top:20px;
+  border-top:1px solid var(--border); display:flex; justify-content:space-between;
+  flex-wrap:wrap; gap:12px; font-size:12px; color:var(--t3);
+}
+
+/* ───── Animations ───── */
+@keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+.anim { animation:fadeUp 0.6s ease both; }
+.anim-d1{animation-delay:0.1s} .anim-d2{animation-delay:0.2s} .anim-d3{animation-delay:0.3s} .anim-d4{animation-delay:0.4s}
+
+@media(max-width:768px){
+  .nav-links{display:none;}
+  .nav-toggle{display:block;}
+  .hero{padding:100px 20px 60px; min-height:auto;}
+  .hero-stats{gap:28px;}
+  .section{padding:56px 20px;}
+  .tri-arrow-row{display:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════ NAV ═══════ -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="nav-logo" href="#">
+      <div class="nav-logo-icon">EC</div>
+      <span class="nav-logo-text">EC Power</span>
+    </a>
+    <div class="nav-links">
+      <a href="#features">功能</a>
+      <a href="#how">机制</a>
+      <a href="#roles">角色</a>
+      <a href="community.html">社区</a>
+      <a href="onboarding.html">新人</a>
+      <a href="expert-dashboard.html">专家</a>
+      <a href="membership.html">会员</a>
+      <a href="rules.html">规则</a>
+      <a href="faq.html">FAQ</a>
+    </div>
+    <a class="nav-cta" href="#join">加入社区</a>
+    <button class="nav-toggle" id="navToggle" aria-label="菜单">☰</button>
+  </div>
+</nav>
+<div class="mobile-nav" id="mobileNav">
+  <a href="#features">功能分区</a>
+  <a href="#how">三角机制</a>
+  <a href="#roles">角色体系</a>
+  <a href="#join">加入社区</a>
+  <a class="nav-cta" href="#join">立即加入 Discord</a>
+</div>
+
+<!-- ═══════ HERO ═══════ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-badge anim">Amazon Cross-Border Community</div>
+    <h1 class="anim anim-d1">跨境电商人的<span>互助社区</span></h1>
+    <p class="anim anim-d2">新手敢于提问 · 大神乐于分享 · 会员认真验证<br>三根支柱撑起一个不割韭菜的电商社区</p>
+    <div class="hero-actions anim anim-d3">
+      <a class="btn btn-primary" href="#join">🚀 加入 Discord</a>
+      <a class="btn btn-ghost" href="#features">了解社区 →</a>
+    </div>
+    <div class="hero-stats anim anim-d4">
+      <div class="hero-stat"><div class="hero-stat-val">8</div><div class="hero-stat-lbl">内容分区</div></div>
+      <div class="hero-stat"><div class="hero-stat-val">9</div><div class="hero-stat-lbl">等级角色</div></div>
+      <div class="hero-stat"><div class="hero-stat-val">3</div><div class="hero-stat-lbl">核心角色</div></div>
+      <div class="hero-stat"><div class="hero-stat-val">$0</div><div class="hero-stat-lbl">免费加入</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ FEATURES ═══════ -->
+<section class="section" id="features">
+  <div class="section-inner">
+    <div class="section-label">Content Areas</div>
+    <h2 class="section-title">覆盖跨境电商全链路</h2>
+    <p class="section-sub">从选品到供应链，从广告到风控，8大分区涵盖你需要的每一个环节</p>
+
+    <div class="feat-grid">
+      <div class="feat-card">
+        <div class="feat-icon">🔍</div>
+        <div class="feat-name">选品交流</div>
+        <div class="feat-desc">1688选品经验、竞品分析、爆品复盘、避坑指南、每周精选选品帖</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">📊</div>
+        <div class="feat-name">运营实战</div>
+        <div class="feat-desc">广告诊断、Listing优化、库存策略、A/B测试、CDQ评分提升</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🏭</div>
+        <div class="feat-name">供应链</div>
+        <div class="feat-desc">1688采购对接、工厂沟通、验厂打样、FBA头程、海外仓选择</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">💰</div>
+        <div class="feat-name">财务风控</div>
+        <div class="feat-desc">成本模型搭建、利润分析、账号安全、品牌备案、税务合规</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🛠️</div>
+        <div class="feat-name">工具数据</div>
+        <div class="feat-desc">Keepa、卖家精灵、领星ERP、飞鱼数据等工具技巧与数据解读</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🎓</div>
+        <div class="feat-name">新人问答</div>
+        <div class="feat-desc">新手专属论坛，模板化提问，达人回答 + 社区验证双重质量保障</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">📖</div>
+        <div class="feat-name">案例复盘</div>
+        <div class="feat-desc">我的爆单路 · 踩坑实录 · 从0到1，真实卖家的真实故事</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🤝</div>
+        <div class="feat-name">资源对接</div>
+        <div class="feat-desc">服务商真实评价、招聘求职、展会信息、工厂资源互换</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ HOW IT WORKS ═══════ -->
+<section class="section triangle-section" id="how">
+  <div class="section-inner">
+    <div class="section-label">How It Works</div>
+    <h2 class="section-title">三角激励飞轮</h2>
+    <p class="section-sub">提问、回答、验证 —— 三者互相驱动，社区自运转</p>
+
+    <div class="tri-grid">
+      <div class="tri-card">
+        <div class="tri-num a">1</div>
+        <div class="tri-icon">🙋</div>
+        <div class="tri-title">新手提问</div>
+        <div class="tri-desc">每日首问免费，模板化提问降低门槛。明确的问题得到明确的答案，模糊的问题没人理。</div>
+      </div>
+      <div class="tri-card">
+        <div class="tri-num b">2</div>
+        <div class="tri-icon">🧠</div>
+        <div class="tri-title">大神回答</div>
+        <div class="tri-desc">回答被验证通过得+30 EC力。积分可兑换置顶、推荐、私域引流、付费咨询资格。</div>
+      </div>
+      <div class="tri-card">
+        <div class="tri-num c">3</div>
+        <div class="tri-icon">✅</div>
+        <div class="tri-title">会员验证</div>
+        <div class="tri-desc">验证者对答案投票✅已验证 / ❓存疑 / ➕需补充。验证准确率高可升级为认证鉴定师。</div>
+      </div>
+    </div>
+
+    <div class="roles-strip">
+      <span class="role-badge rb-f"><span class="dot"></span>👑 创始人</span>
+      <span class="role-badge rb-m"><span class="dot"></span>🛡️ 管理员</span>
+      <span class="role-badge rb-x"><span class="dot"></span>🔥 大神 Lv.8</span>
+      <span class="role-badge rb-d"><span class="dot"></span>⭐ 达人 Lv.5–7</span>
+      <span class="role-badge rb-v"><span class="dot"></span>✅ 验证者</span>
+      <span class="role-badge rb-e"><span class="dot"></span>💎 Elite</span>
+      <span class="role-badge rb-p"><span class="dot"></span>💍 Pro</span>
+      <span class="role-badge rb-u"><span class="dot"></span>👤 会员</span>
+      <span class="role-badge rb-n"><span class="dot"></span>🌱 新人</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ ROLES ═══════ -->
+<section class="section" id="roles">
+  <div class="section-inner">
+    <div class="section-label">EC Power System</div>
+    <h2 class="section-title">EC力 · 社区货币体系</h2>
+    <p class="section-sub">每一次提问、回答、验证、分享都在积累EC力。EC力决定你的等级、权限和影响力。</p>
+    <div style="text-align:center;">
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(100px,1fr)); gap:8px; max-width:800px; margin:0 auto;">
+        <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;"><span style="font-size:22px;font-weight:700;color:var(--t1);">Lv.1</span><br><span style="font-size:11px;color:var(--t3);">电商小白</span><br><span style="font-size:11px;color:var(--accent2);">0–50</span></div>
+        <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;"><span style="font-size:22px;font-weight:700;color:var(--t1);">Lv.2</span><br><span style="font-size:11px;color:var(--t3);">初入江湖</span><br><span style="font-size:11px;color:var(--accent2);">51–150</span></div>
+        <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;"><span style="font-size:22px;font-weight:700;color:var(--t1);">Lv.3</span><br><span style="font-size:11px;color:var(--t3);">学有所成</span><br><span style="font-size:11px;color:var(--accent2);">151–300</span></div>
+        <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;"><span style="font-size:22px;font-weight:700;color:var(--t1);">Lv.4</span><br><span style="font-size:11px;color:var(--t3);">实战先锋</span><br><span style="font-size:11px;color:var(--accent2);">301–500</span></div>
+        <div style="background:var(--card);border:1px solid var(--blue);border-radius:12px;padding:16px;"><span style="font-size:22px;font-weight:700;color:var(--t1);">Lv.5</span><br><span style="font-size:11px;color:var(--t3);">认证达人</span><br><span style="font-size:11px;color:var(--blue);">501–800</span></div>
+        <div style="background:var(--card);border:1px solid var(--blue);border-radius:12px;padding:16px;"><span style="font-size:22px;font-weight:700;color:var(--t1);">Lv.6</span><br><span style="font-size:11px;color:var(--t3);">资深达人</span><br><span style="font-size:11px;color:var(--blue);">801–1500</span></div>
+        <div style="background:var(--card);border:1px solid var(--blue);border-radius:12px;padding:16px;"><span style="font-size:22px;font-weight:700;color:var(--t1);">Lv.7</span><br><span style="font-size:11px;color:var(--t3);">行业专家</span><br><span style="font-size:11px;color:var(--blue);">1501–3000</span></div>
+        <div style="background:var(--card);border:1px solid var(--red);border-radius:12px;padding:16px;"><span style="font-size:22px;font-weight:700;color:var(--t1);">Lv.8</span><br><span style="font-size:11px;color:var(--t3);">电商大神</span><br><span style="font-size:11px;color:var(--red);">3000+</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ CTA ═══════ -->
+<section class="section cta-section" id="join">
+  <div class="section-inner">
+    <div class="cta-inner">
+      <h2>准备好加入了吗？</h2>
+      <p>Discord 社区，30 秒加入，立刻开始你的跨境电商互助之旅</p>
+      <div class="cta-steps">
+        <div class="cta-step"><div class="cta-step-num">1</div><div class="cta-step-text">点击加入</div></div>
+        <div class="cta-step"><div class="cta-step-num">2</div><div class="cta-step-text">新人报到</div></div>
+        <div class="cta-step"><div class="cta-step-num">3</div><div class="cta-step-text">解锁社区</div></div>
+        <div class="cta-step"><div class="cta-step-num">4</div><div class="cta-step-text">开始成长</div></div>
+      </div>
+      <a class="btn btn-primary" href="https://discord.gg/your-invite-link" target="_blank" rel="noopener" target="_blank" style="font-size:17px;padding:16px 36px;">
+        🚀 加入 EC Power Discord
+      </a>
+      <p style="margin-top:16px;font-size:13px;color:var(--t3);">完全免费 · 无需审核 · 新人报到即可解锁全部频道</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ FOOTER ═══════ -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+        <div class="nav-logo-icon">EC</div>
+        <span style="font-weight:700;color:var(--t1);font-size:16px;">EC Power</span>
+      </div>
+      <p style="font-size:13px;color:var(--t3);">跨境电商人的互助社区</p>
+    </div>
+    <div class="footer-col">
+      <h4>社区</h4>
+      <a href="#features">功能分区</a>
+      <a href="#how">三角机制</a>
+      <a href="#roles">EC力体系</a>
+    </div>
+    <div class="footer-col">
+      <h4>资源</h4>
+      <a href="rules.html">社区规则</a>
+      <a href="faq.html">常见问题</a>
+      <a href="https://discord.com" target="_blank">Discord 平台</a>
+    </div>
+    <div class="footer-col">
+      <h4>联系</h4>
+      <span>Discord: EC Power</span>
+      <span>邮箱: hello@ecpower.com</span>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 EC Power. Built for cross-border sellers.</span>
+    <span>Made with 💜 by the community</span>
+  </div>
+</footer>
+
+<script>
+// Mobile nav toggle
+const toggle = document.getElementById('navToggle');
+const mobileNav = document.getElementById('mobileNav');
+toggle.addEventListener('click', () => {
+  const open = mobileNav.classList.toggle('open');
+  toggle.textContent = open ? '✕' : '☰';
+});
+// Close mobile nav on link click
+mobileNav.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => {
+    mobileNav.classList.remove('open');
+    toggle.textContent = '☰';
+  });
+});
+
+// Nav background on scroll
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('nav');
+  nav.style.background = window.scrollY > 20 ? 'rgba(255,255,255,0.95)' : 'rgba(255,255,255,0.85)';
+  nav.style.boxShadow = window.scrollY > 20 ? '0 1px 8px rgba(0,0,0,0.06)' : 'none';
+});
+
+// Intersection Observer for animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting) {
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.feat-card, .tri-card, .cta-step').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(24px)';
+  el.style.transition = 'all 0.5s ease';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>

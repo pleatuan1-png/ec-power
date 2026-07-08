@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Community Rules · EC Power</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F8F8FB; --bg2: #F0F0F5; --card: #FFFFFF; --card2: #F5F5FA;
+  --border: rgba(0,0,0,0.06); --border-strong: rgba(0,0,0,0.1);
+  --t1: #18181B; --t2: #52525B; --t3: #A1A1AA;
+  --accent: #7C3AED; --accent2: #6D28D9;
+  --grad: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 50%, #6D28D9 100%);
+  --green: #16A34A; --amber: #D97706; --red: #DC2626; --blue: #2563EB;
+  --purple-bg: #F5F3FF; --amber-bg: #FFFBEB; --red-bg: #FEF2F2; --blue-bg: #EFF6FF;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: 'Inter', -apple-system, sans-serif; background: var(--bg); color: var(--t2); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+
+.nav { position: fixed; top:0; left:0; right:0; z-index:100; background: rgba(255,255,255,0.85); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); }
+.nav-inner { max-width: 1200px; margin:0 auto; padding:0 24px; display:flex; align-items:center; justify-content:space-between; height:60px; }
+.nav-logo { display:flex; align-items:center; gap:10px; text-decoration:none; }
+.nav-logo-icon { width:34px; height:34px; border-radius:10px; background: var(--grad); display:flex; align-items:center; justify-content:center; color:#fff; font-size:16px; font-weight:800; }
+.nav-logo-text { font-size:16px; font-weight:700; color:var(--t1); }
+.nav-links { display:flex; align-items:center; gap:32px; }
+.nav-links a { font-size:13px; font-weight:500; color:var(--t2); text-decoration:none; }
+.nav-links a:hover { color:var(--t1); } .nav-links a.active { color:var(--accent2); font-weight:600; }
+.nav-cta { padding:8px 18px; border-radius:100px; font-size:13px; font-weight:600; background: var(--grad); color:#fff; text-decoration:none; }
+
+.page-header { padding:120px 24px 56px; text-align:center; background: radial-gradient(ellipse 60% 50% at 50% 30%, rgba(167,139,250,0.06) 0%, transparent 70%); }
+.page-header .badge { display:inline-block; font-size:12px; font-weight:600; color:var(--accent2); letter-spacing:0.06em; text-transform:uppercase; background:rgba(167,139,250,0.1); padding:5px 16px; border-radius:100px; margin-bottom:16px; border:1px solid rgba(167,139,250,0.2); }
+.page-header h1 { font-size:clamp(28px,5vw,48px); font-weight:900; color:var(--t1); letter-spacing:-0.04em; margin-bottom:12px; }
+.page-header h1 span { background:var(--grad); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+.page-header p { font-size:16px; color:var(--t3); max-width:600px; margin:0 auto; }
+
+.section { padding:64px 24px; } .section-alt { background:var(--bg2); }
+.section-inner { max-width:900px; margin:0 auto; }
+.section-label { font-size:12px; font-weight:600; color:var(--accent2); letter-spacing:0.06em; text-transform:uppercase; margin-bottom:10px; }
+.section-title { font-size:clamp(24px,3vw,32px); font-weight:800; color:var(--t1); letter-spacing:-0.03em; margin-bottom:12px; }
+.section-sub { font-size:16px; color:var(--t3); margin-bottom:40px; line-height:1.6; }
+
+.ec-table-wrap { overflow-x:auto; margin:24px 0; border-radius:12px; border:1px solid var(--border); }
+.ec-table { width:100%; border-collapse:collapse; font-size:13px; }
+.ec-table thead th { font-size:12px; font-weight:600; color:var(--t3); text-align:left; padding:12px 16px; background:var(--card2); border-bottom:1px solid var(--border-strong); white-space:nowrap; }
+.ec-table tbody td { padding:12px 16px; border-bottom:1px solid var(--border); background:var(--card); }
+.ec-table tbody tr:last-child td { border-bottom:none; }
+.reward { color:var(--green); font-weight:600; } .cost { color:var(--red); font-weight:600; } .info { color:var(--blue); font-weight:600; }
+
+.alert { border-radius:12px; padding:16px 20px; margin:20px 0; font-size:14px; line-height:1.7; }
+.alert-title { font-weight:700; margin-bottom:6px; font-size:15px; }
+.alert-info { background:var(--purple-bg); color:var(--t1); border:1px solid rgba(124,58,237,0.2); }
+.alert-warning { background:var(--amber-bg); color:var(--t1); border:1px solid rgba(217,119,6,0.2); }
+
+.rules-card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:28px; margin-bottom:16px; }
+.rules-card h3 { font-size:17px; font-weight:700; color:var(--t1); margin-bottom:6px; display:flex; align-items:center; gap:10px; }
+.rules-card h3 .num { width:28px; height:28px; border-radius:50%; flex-shrink:0; display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:800; color:#fff; background:var(--grad); }
+.rules-card p { font-size:14px; color:var(--t2); line-height:1.8; }
+.rules-card ul { margin-top:10px; padding-left:20px; }
+.rules-card li { font-size:14px; color:var(--t2); line-height:2; }
+
+.template-box { background:var(--card); border:1px solid var(--border); border-left:3px solid var(--accent); border-radius:0 12px 12px 0; padding:20px; margin:16px 0; }
+.template-box h4 { font-size:13px; font-weight:600; color:var(--t1); margin-bottom:8px; }
+.template-box code { font-size:13px; color:var(--t2); white-space:pre-wrap; line-height:1.8; display:block; font-family: 'SF Mono', 'JetBrains Mono', monospace; }
+
+.cta-section { background:var(--card2); border-top:1px solid var(--border); border-bottom:1px solid var(--border); text-align:center; }
+.cta-inner { max-width:700px; margin:0 auto; }
+.cta-inner h2 { font-size:clamp(22px,3vw,28px); font-weight:800; color:var(--t1); margin-bottom:12px; }
+.cta-inner p { font-size:15px; color:var(--t3); margin-bottom:24px; }
+.btn { padding:14px 28px; border-radius:100px; font-size:15px; font-weight:600; text-decoration:none; display:inline-flex; align-items:center; gap:8px; }
+.btn-primary { background:var(--grad); color:#fff; }
+.btn-primary:hover { opacity:0.9; transform:translateY(-2px); box-shadow:0 8px 30px rgba(167,139,250,0.3); }
+
+.footer { padding:48px 24px 32px; }
+.footer-inner { max-width:1100px; margin:0 auto; display:flex; justify-content:space-between; flex-wrap:wrap; gap:32px; }
+.footer-col h4 { font-size:11px; font-weight:600; color:var(--t3); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:12px; }
+.footer-col a, .footer-col span { display:block; font-size:13px; color:var(--t2); text-decoration:none; margin-bottom:6px; }
+.footer-bottom { max-width:1100px; margin:40px auto 0; padding-top:20px; border-top:1px solid var(--border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; font-size:12px; color:var(--t3); }
+
+@keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+.anim { animation:fadeUp 0.6s ease both; } .anim-d1{animation-delay:0.1s} .anim-d2{animation-delay:0.2s}
+@media(max-width:768px){ .nav-links{display:none;} }
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav"><div class="nav-inner"><a class="nav-logo" href="index.html"><div class="nav-logo-icon">EC</div><span class="nav-logo-text">EC Power</span></a><div class="nav-links"><a href="landing.html#features">Features</a><a href="landing.html#how">How</a><a href="membership.html">Membership</a><a href="rules.html" class="active">Rules</a><a href="faq.html">FAQ</a><a href="about.html">About</a></div><a class="nav-cta" href="landing.html#join">Join Free</a></div></nav>
+
+<section class="page-header"><div class="badge anim">Community Rules</div><h1 class="anim anim-d1">Community <span>Rules</span></h1><p class="anim anim-d2">Rules aren't restrictions — they're protection for everyone who participates seriously</p></section>
+
+<section class="section"><div class="section-inner">
+  <div class="section-label">EC Power System</div><h2 class="section-title">EC Power · Points System</h2><p class="section-sub">EC Power (E-Commerce Power) is the community's core currency. Every action builds your professional reputation.</p>
+  <div class="ec-table-wrap"><table class="ec-table"><thead><tr><th>Action</th><th>Who</th><th>EC Power</th><th>Daily Cap</th><th>Note</th></tr></thead><tbody>
+    <tr><td>💬 Ask a Question</td><td>All</td><td class="cost">−5</td><td>—</td><td>1st question free daily; beyond that costs to prevent spam</td></tr>
+    <tr><td>✍️ Answer</td><td>Lv.5+</td><td class="reward">+10</td><td>50/day</td><td>Base answer reward</td></tr>
+    <tr><td>✅ Answer Accepted</td><td>Lv.5+</td><td class="reward">+30</td><td>Unlimited</td><td>Accepted by asker or verified by community</td></tr>
+    <tr><td>🔍 Verify an Answer</td><td>Lv.5+</td><td class="info">+5</td><td>25/day</td><td>Vote Verified / Doubtful / Needs More</td></tr>
+    <tr><td>🎯 Accurate Verification</td><td>Lv.5+</td><td class="reward">+15</td><td>Unlimited</td><td>Vote confirmed by majority consensus</td></tr>
+    <tr><td>📝 Post an Article</td><td>Lv.3+</td><td class="reward">+20</td><td>40/day</td><td>Original content on sourcing, ops, supply chain</td></tr>
+    <tr><td>⭐ Article Featured</td><td>Lv.3+</td><td class="reward">+50</td><td>Unlimited</td><td>Curated by moderators</td></tr>
+    <tr><td>📅 Daily Check-in</td><td>All</td><td class="reward">+2</td><td>1/day</td><td>Streak bonuses apply</td></tr>
+    <tr><td>👥 Invite Friend</td><td>All</td><td class="reward">+20</td><td>100/day</td><td>Friend registers and completes first question</td></tr>
+    <tr><td>⚠️ Violation Reported</td><td>All</td><td class="cost">−50</td><td>—</td><td>Ads, spam, false info</td></tr>
+  </tbody></table></div>
+  <div class="alert alert-info"><div class="alert-title">💡 Design Principle</div>Questions have a cost to prevent freeloading, but the first one's free for newcomers. Answers and verifications form a closed loop where both sides benefit. Content creation carries the highest weight to encourage deep contributions.</div>
+</div></section>
+
+<section class="section section-alt"><div class="section-inner">
+  <div class="section-label">Level System</div><h2 class="section-title">8-Tier Progression</h2><p class="section-sub">From beginner to master — every stage has clear milestones and unlocked perks</p>
+  <div class="ec-table-wrap"><table class="ec-table"><thead><tr><th>Level</th><th>Title</th><th>EC Power</th><th>Unlocks</th><th>Role</th></tr></thead><tbody>
+    <tr><td>Lv.1</td><td>🌱 Newbie</td><td>0–50</td><td>1 free question/day</td><td>Newbie</td></tr>
+    <tr><td>Lv.2</td><td>🌿 Beginner</td><td>51–150</td><td>Post comments</td><td>Newbie</td></tr>
+    <tr><td>Lv.3</td><td>📚 Learner</td><td>151–300</td><td>Post articles</td><td>Transition</td></tr>
+    <tr><td>Lv.4</td><td>⚔️ Practitioner</td><td>301–500</td><td>Join bounty Q&A</td><td>Transition</td></tr>
+    <tr><td style="color:var(--blue);font-weight:700;">Lv.5</td><td>⭐ Verified Expert</td><td>501–800</td><td>Answer + Verify</td><td>Expert</td></tr>
+    <tr><td style="color:var(--blue);font-weight:700;">Lv.6</td><td>💎 Senior Expert</td><td>801–1500</td><td>Priority display</td><td>Expert</td></tr>
+    <tr><td style="color:var(--blue);font-weight:700;">Lv.7</td><td>👑 Specialist</td><td>1501–3000</td><td>Homepage feature + private traffic rights</td><td>Expert</td></tr>
+    <tr><td style="color:var(--red);font-weight:700;">Lv.8</td><td>🔥 Master</td><td>3000+</td><td>Paid consulting + exclusive channel</td><td>Master</td></tr>
+  </tbody></table></div>
+</div></section>
+
+<section class="section"><div class="section-inner">
+  <div class="section-label">Code of Conduct</div><h2 class="section-title">Three Red Lines</h2><p class="section-sub">Break any of these three times, and you're out. Permanently.</p>
+  <div class="rules-card"><h3><span class="num">1</span>No Ads or Self-Promotion</h3><p>No unsolicited promotion of services, courses, or products in public channels. Use the designated «🤝 Network & Deals» zone with the proper disclosure tags.</p><ul><li>1st offense: Post removal + warning + <span class="cost">−20 EC Power</span></li><li>2nd offense: 7-day mute + <span class="cost">−100 EC Power</span></li><li>3rd offense: Permanent ban</li></ul></div>
+  <div class="rules-card"><h3><span class="num">2</span>No False or Misleading Information</h3><p>No fabricated data, fake success stories, or exaggerated claims. All experience sharing must be based on real operational history.</p><ul><li>1st offense: Post removal + <span class="cost">−50 EC Power</span></li><li>2nd offense: Demotion + <span class="cost">−200 EC Power</span></li><li>3rd offense: Permanent ban + public notice</li></ul></div>
+  <div class="rules-card"><h3><span class="num">3</span>No Harassment or Spam</h3><p>Respect every community member. No abuse, discrimination, or malicious mockery. No meaningless flooding or emoji-only replies.</p><ul><li>Spam: Post removal + <span class="cost">−10 EC Power</span> per post</li><li>Harassment: 14-day mute + <span class="cost">−100 EC Power</span></li><li>Severe/repeat: Permanent ban</li></ul></div>
+</div></section>
+
+<section class="section section-alt"><div class="section-inner">
+  <div class="section-label">Question Templates</div><h2 class="section-title">How to Ask Better Questions</h2><p class="section-sub">Better questions get better answers. Use these templates.</p>
+  <div class="template-box"><h4>📋 Operations Diagnostic</h4><code>[Category] Home & Kitchen / Pet Supplies / ...
+[ASIN] (optional, but helps accuracy)
+[Problem] My CVR dropped from 15% to 8% over 2 weeks
+[What I Tried] Changed main image order, optimized bullets, set up auto campaign
+[Data] CPC $1.20, CTR 0.4%, CVR 8%, ACOS 35%
+[Goal] Determine if it's a main image issue or keyword relevance</code></div>
+  <div class="template-box"><h4>🔍 Product Research</h4><code>[Category] Pet water fountain replacement filters
+[Price Range] $9.99 – $19.99
+[Competitors] Top 3 ASINs: XXX, XXX, XXX; est. 800 units/month
+[My Edge] Direct factory source at $1.2/pc vs est. competitor $1.8/pc
+[Concern] High review barrier — top listings 5000+ reviews
+[Question] Is this niche still worth entering? If yes, what strategy?</code></div>
+  <div class="template-box"><h4>🏭 Supply Chain</h4><code>[Product] Silicone kitchen gloves
+[Target Volume] 3,000 units/month
+[Factory Stage] Contacted 3 suppliers, quotes vary widely
+[Problem] Factory A $1.2/pc, B $0.9/pc, C $0.7/pc — why the gap?
+[Question] Do I need on-site inspection? What to look for?</code></div>
+  <div class="template-box"><h4>💰 Finance & Cost</h4><code>[Price] $24.99
+[COGS] $3.5/pc (incl. domestic logistics)
+[Freight] $1.2/pc (sea freight LCL)
+[FBA Fee] $5.8/pc (standard oversize)
+[Ad Spend] Current ACOS 28%
+[Question] Net margin is only 12%. Optimization opportunities?</code></div>
+  <div class="alert alert-warning"><div class="alert-title">⚠️ Don't Ask Like This</div>"How do I do Amazon?" / "What sells well?" / "How do I make money?" — these are too broad. Give specifics: category, data, what you've tried, where you're stuck. The more specific, the better the answer.</div>
+</div></section>
+
+<section class="section"><div class="section-inner">
+  <div class="section-label">Verification</div><h2 class="section-title">Verification Mechanism</h2><p class="section-sub">The quality gatekeeper — fake gurus can't survive here</p>
+  <div class="rules-card"><h3><span class="num">✓</span>Verification Flow</h3><p>① Anyone asks in «🎓 Newbie Q&A» → ② Lv.5+ experts answer → ③ Other Lv.5+ members vote: <strong>✅ Verified</strong> / <strong>❓ Doubtful</strong> / <strong>➕ Needs More</strong> → ④ At least 3 votes converge to final status → ⑤ Verified answer: answerer <span class="reward">+30 EC Power</span>, accurate voters <span class="reward">+15 EC Power</span></p></div>
+  <div class="rules-card"><h3><span class="num">🎖</span>Verifier Progression</h3><p>Verification accuracy ≥ 70% AND ≥ 50 verifications → Earn «Certified Authenticator» role with 2× vote weight. Verifiers are also verified — every vote affects your own EC Power.</p></div>
+</div></section>
+
+<section class="section cta-section"><div class="section-inner"><div class="cta-inner"><h2>Clear Rules, Clean Game</h2><p>Now that you know the rules, come make your first post</p><a class="btn btn-primary" href="https://discord.gg/your-invite-link" target="_blank" rel="noopener" target="_blank">🚀 Join the Community</a></div></div></section>
+
+<footer class="footer"><div class="footer-inner"><div><div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;"><div class="nav-logo-icon">EC</div><span style="font-weight:700;color:var(--t1);font-size:16px;">EC Power</span></div><p style="font-size:13px;color:var(--t3);">The cross-border seller community</p></div><div class="footer-col"><h4>Navigate</h4><a href="index.html">Home</a><a href="about.html">About</a><a href="membership.html">Membership</a></div><div class="footer-col"><h4>Resources</h4><a href="rules.html">Rules</a><a href="faq.html">FAQ</a><a href="https://discord.com" target="_blank">Discord</a></div><div class="footer-col"><h4>Contact</h4><span>Discord: EC Power</span><span>hello@ecpower.com</span></div></div><div class="footer-bottom"><span>© 2026 EC Power. Built for cross-border sellers.</span><span>Made with 💜 by the community</span></div></footer>
+<script>window.addEventListener('scroll',()=>{const n=document.getElementById('nav');n.style.background=window.scrollY>20?'rgba(255,255,255,0.95)':'rgba(255,255,255,0.85)';n.style.boxShadow=window.scrollY>20?'0 1px 8px rgba(0,0,0,0.06)':'none';});</script>
+</body>
+</html>

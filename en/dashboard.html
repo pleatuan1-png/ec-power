@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Community Dashboard · EC Power</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+:root {
+  --bg: #F8F8FB;
+  --bg2: #F0F0F5;
+  --card: #FFFFFF;
+  --card2: #F5F5FA;
+  --border: rgba(0,0,0,0.06);
+  --border-strong: rgba(0,0,0,0.1);
+  --t1: #18181B;
+  --t2: #52525B;
+  --t3: #A1A1AA;
+  --accent: #7C3AED;
+  --accent2: #6D28D9;
+  --grad: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 50%, #6D28D9 100%);
+  --green: #16A34A;
+  --amber: #D97706;
+  --red: #DC2626;
+  --blue: #2563EB;
+  --cyan: #0891B2;
+  --pink: #DB2777;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', -apple-system, sans-serif;
+  background: var(--bg); color: var(--t2);
+  line-height: 1.6; -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ───── Nav ───── */
+.nav {
+  position: fixed; top:0; left:0; right:0; z-index:100;
+  background: rgba(255,255,255,0.85); backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  transition: background 0.3s, box-shadow 0.3s;
+}
+.nav-inner {
+  max-width: 1300px; margin:0 auto; padding:0 24px;
+  display:flex; align-items:center; justify-content:space-between; height:60px;
+}
+.nav-logo { display:flex; align-items:center; gap:10px; text-decoration:none; }
+.nav-logo-icon {
+  width:34px; height:34px; border-radius:10px;
+  background: var(--grad); display:flex; align-items:center;
+  justify-content:center; color:#fff; font-size:16px; font-weight:800;
+}
+.nav-logo-text { font-size:16px; font-weight:700; color:var(--t1); letter-spacing:-0.01em; }
+.nav-links { display:flex; align-items:center; gap:28px; }
+.nav-links a {
+  font-size:13px; font-weight:500; color:var(--t2); text-decoration:none;
+  transition:color 0.15s;
+}
+.nav-links a:hover { color:var(--t1); }
+.nav-links a.active { color:var(--accent); }
+.nav-cta {
+  padding:8px 18px; border-radius:100px; font-size:13px; font-weight:600;
+  background: var(--grad); color:#fff; text-decoration:none;
+  transition: opacity 0.2s, transform 0.2s;
+}
+.nav-cta:hover { opacity:0.9; transform:translateY(-1px); }
+.nav-toggle { display:none; background:none; border:none; color:var(--t1); font-size:24px; cursor:pointer; padding:4px; }
+
+/* ───── Mobile Nav ───── */
+.mobile-nav {
+  display:none; position:fixed; top:60px; left:0; right:0; bottom:0;
+  background:var(--bg); z-index:99; padding:24px;
+  flex-direction:column; gap:16px;
+}
+.mobile-nav.open { display:flex; }
+.mobile-nav a {
+  font-size:17px; font-weight:500; color:var(--t1); text-decoration:none;
+  padding:12px 0; border-bottom:1px solid var(--border);
+}
+.mobile-nav .nav-cta { display:inline-block; text-align:center; margin-top:12px; padding:14px 24px; font-size:15px; }
+
+/* ───── Container ───── */
+.container { max-width: 1300px; margin: 0 auto; padding: 80px 24px 60px; }
+
+/* ───── Hero ───── */
+.hero {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 20px; padding: 32px 36px; margin-bottom: 28px;
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content:''; position:absolute; top:-60px; right:-60px;
+  width:200px; height:200px; border-radius:50%;
+  background: var(--grad); opacity:0.06; pointer-events:none;
+}
+.hero::after {
+  content:''; position:absolute; bottom:-40px; left:30%;
+  width:140px; height:140px; border-radius:50%;
+  background: var(--grad); opacity:0.04; pointer-events:none;
+}
+.hero-top { display:flex; align-items:center; gap:10px; margin-bottom:8px; }
+.hero-badge {
+  display:inline-flex; align-items:center; gap:6px;
+  padding:5px 12px; border-radius:100px;
+  font-size:12px; font-weight:600; color:var(--accent);
+  background: rgba(124,58,237,0.08);
+}
+.hero-pulse {
+  width:7px; height:7px; border-radius:50%; background:var(--green);
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%,100% { opacity:1; transform:scale(1); }
+  50% { opacity:0.5; transform:scale(1.3); }
+}
+.hero-title { font-size:28px; font-weight:800; color:var(--t1); letter-spacing:-0.02em; margin-bottom:6px; }
+.hero-sub { font-size:14px; color:var(--t3); }
+.hero-metrics { display:flex; gap:40px; margin-top:24px; padding-top:20px; border-top:1px solid var(--border); }
+.hero-metric { display:flex; flex-direction:column; gap:2px; }
+.hero-metric-val {
+  font-size:36px; font-weight:700; color:var(--t1);
+  letter-spacing:-0.03em; line-height:1.1;
+}
+.hero-metric-label { font-size:12px; color:var(--t3); font-weight:500; }
+.hero-metric-delta {
+  font-size:12px; font-weight:600; display:inline-flex; align-items:center; gap:3px;
+}
+.hero-metric-delta.up { color: var(--green); }
+.hero-metric-delta.down { color: var(--red); }
+
+/* ───── Section ───── */
+.section { margin-bottom: 28px; }
+.section-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; }
+.section-title { font-size:17px; font-weight:700; color:var(--t1); letter-spacing:-0.01em; }
+.section-badge {
+  font-size:12px; font-weight:500; color:var(--t3);
+  padding:4px 10px; border-radius:100px; background:var(--bg2);
+}
+
+/* ───── Metric Grid ───── */
+.metric-grid {
+  display:grid; grid-template-columns:repeat(6, 1fr); gap:14px;
+}
+.metric-card {
+  background:var(--card); border:1px solid var(--border);
+  border-radius:16px; padding:20px; transition: box-shadow 0.2s, transform 0.2s;
+}
+.metric-card:hover { box-shadow:0 4px 20px rgba(0,0,0,0.06); transform:translateY(-2px); }
+.metric-card-icon {
+  width:36px; height:36px; border-radius:10px; display:flex; align-items:center;
+  justify-content:center; font-size:16px; margin-bottom:12px;
+}
+.metric-card-icon.purple { background:rgba(124,58,237,0.1); color:var(--accent); }
+.metric-card-icon.green { background:rgba(22,163,74,0.1); color:var(--green); }
+.metric-card-icon.blue { background:rgba(37,99,235,0.1); color:var(--blue); }
+.metric-card-icon.amber { background:rgba(217,119,6,0.1); color:var(--amber); }
+.metric-card-icon.cyan { background:rgba(8,145,178,0.1); color:var(--cyan); }
+.metric-card-icon.pink { background:rgba(219,39,119,0.1); color:var(--pink); }
+.metric-card-val { font-size:28px; font-weight:700; color:var(--t1); letter-spacing:-0.02em; line-height:1.2; }
+.metric-card-label { font-size:12px; color:var(--t3); margin-top:4px; }
+.metric-card-delta { font-size:12px; font-weight:600; margin-top:8px; display:flex; align-items:center; gap:4px; }
+.metric-card-delta.up { color:var(--green); }
+.metric-card-delta.down { color:var(--red); }
+
+/* ───── Chart Grid ───── */
+.chart-row { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.chart-row-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px; }
+.chart-card {
+  background:var(--card); border:1px solid var(--border);
+  border-radius:16px; padding:24px;
+}
+.chart-card-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; }
+.chart-card-title { font-size:14px; font-weight:600; color:var(--t1); }
+.chart-card-sub { font-size:11px; color:var(--t3); }
+.chart-wrap { position:relative; }
+.chart-wrap-sm { position:relative; height:220px; }
+.chart-wrap-md { position:relative; height:280px; }
+.chart-wrap-lg { position:relative; height:340px; }
+
+/* ───── Custom Legend ───── */
+.custom-legend { display:flex; flex-wrap:wrap; gap:14px; margin-top:14px; }
+.legend-item { display:flex; align-items:center; gap:6px; font-size:12px; color:var(--t2); }
+.legend-dot { width:8px; height:8px; border-radius:2px; flex-shrink:0; }
+.legend-val { font-weight:600; color:var(--t1); }
+
+/* ───── Table ───── */
+.table-wrap { overflow-x:auto; }
+.table-wrap table { width:100%; border-collapse:collapse; font-size:13px; }
+.table-wrap thead th {
+  text-align:left; padding:10px 14px; font-size:11px; font-weight:600;
+  color:var(--t3); text-transform:uppercase; letter-spacing:0.03em;
+  border-bottom:1px solid var(--border); white-space:nowrap;
+}
+.table-wrap tbody td {
+  padding:12px 14px; border-bottom:1px solid var(--border);
+  color:var(--t2); white-space:nowrap;
+}
+.table-wrap tbody tr:last-child td { border-bottom:none; }
+.table-wrap tbody tr:hover { background:var(--card2); }
+.rank-num {
+  display:inline-flex; align-items:center; justify-content:center;
+  width:24px; height:24px; border-radius:6px; font-size:12px; font-weight:700;
+}
+.rank-num.gold { background:#FEF3C7; color:#B45309; }
+.rank-num.silver { background:#F1F5F9; color:#64748B; }
+.rank-num.bronze { background:#FFF7ED; color:#C2410C; }
+.rank-num.normal { background:var(--bg2); color:var(--t3); }
+.user-cell { display:flex; align-items:center; gap:10px; }
+.user-avatar {
+  width:32px; height:32px; border-radius:8px; flex-shrink:0;
+  display:flex; align-items:center; justify-content:center;
+  font-size:13px; font-weight:700; color:#fff;
+}
+.user-name { font-weight:600; color:var(--t1); }
+.user-role { font-size:11px; color:var(--t3); }
+
+/* ───── Badge / Tag ───── */
+.tag {
+  display:inline-flex; padding:3px 10px; border-radius:100px;
+  font-size:11px; font-weight:600;
+}
+.tag-green { background:rgba(22,163,74,0.08); color:var(--green); }
+.tag-purple { background:rgba(124,58,237,0.08); color:var(--accent); }
+.tag-blue { background:rgba(37,99,235,0.08); color:var(--blue); }
+.tag-amber { background:rgba(217,119,6,0.08); color:var(--amber); }
+.tag-red { background:rgba(220,38,38,0.08); color:var(--red); }
+
+/* ───── Activity Feed ───── */
+.activity-list { display:flex; flex-direction:column; }
+.activity-item {
+  display:flex; align-items:flex-start; gap:12px;
+  padding:14px 0; border-bottom:1px solid var(--border);
+}
+.activity-item:last-child { border-bottom:none; padding-bottom:0; }
+.activity-dot {
+  width:8px; height:8px; border-radius:50%; margin-top:6px; flex-shrink:0;
+}
+.activity-dot.qa { background:var(--accent); }
+.activity-dot.verify { background:var(--green); }
+.activity-dot.join { background:var(--blue); }
+.activity-dot.ec { background:var(--amber); }
+.activity-body { flex:1; }
+.activity-text { font-size:13px; color:var(--t2); line-height:1.5; }
+.activity-text strong { color:var(--t1); }
+.activity-time { font-size:11px; color:var(--t3); margin-top:2px; }
+
+/* ───── Progress Bar ───── */
+.progress-row { display:flex; align-items:center; gap:12px; margin-bottom:10px; }
+.progress-label { font-size:12px; color:var(--t2); width:90px; flex-shrink:0; font-weight:500; }
+.progress-track { flex:1; height:6px; background:var(--bg2); border-radius:3px; overflow:hidden; }
+.progress-fill { height:100%; border-radius:3px; transition:width 0.5s ease; }
+.progress-val { font-size:12px; font-weight:600; color:var(--t1); width:42px; text-align:right; flex-shrink:0; }
+
+/* ───── Time Filter ───── */
+.time-filters { display:flex; gap:4px; background:var(--bg2); border-radius:10px; padding:3px; }
+.time-filter {
+  padding:6px 14px; border-radius:8px; font-size:12px; font-weight:500;
+  color:var(--t3); background:none; border:none; cursor:pointer;
+  transition: all 0.15s;
+}
+.time-filter.active { background:var(--card); color:var(--t1); box-shadow:0 1px 3px rgba(0,0,0,0.06); }
+.time-filter:hover:not(.active) { color:var(--t2); }
+
+/* ───── Footer ───── */
+.footer {
+  background: var(--card); border-top: 1px solid var(--border);
+  padding: 40px 24px 24px; margin-top: 40px;
+}
+.footer-inner {
+  max-width: 1300px; margin: 0 auto;
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 32px;
+}
+.footer-brand { max-width: 260px; }
+.footer-logo { display:flex; align-items:center; gap:8px; margin-bottom: 10px; text-decoration:none; }
+.footer-logo-icon {
+  width:28px; height:28px; border-radius:8px;
+  background: var(--grad); display:flex; align-items:center;
+  justify-content:center; color:#fff; font-size:13px; font-weight:700;
+}
+.footer-logo-text { font-size:14px; font-weight:700; color:var(--t1); }
+.footer-desc { font-size:12px; color:var(--t3); line-height:1.6; }
+.footer-links { display:flex; gap:48px; flex-wrap:wrap; }
+.footer-col { display:flex; flex-direction:column; gap:8px; }
+.footer-col-title { font-size:11px; font-weight:700; color:var(--t3); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:4px; }
+.footer-col a { font-size:13px; color:var(--t2); text-decoration:none; transition:color 0.15s; }
+.footer-col a:hover { color:var(--t1); }
+.footer-bottom {
+  max-width: 1300px; margin: 0 auto;
+  padding-top: 20px; margin-top: 24px;
+  border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 12px; color: var(--t3);
+}
+.footer-bottom a { color:var(--t2); text-decoration:none; }
+
+/* ───── Responsive ───── */
+@media (max-width: 1200px) {
+  .metric-grid { grid-template-columns:repeat(3, 1fr); }
+  .chart-row-3 { grid-template-columns:1fr 1fr; }
+}
+@media (max-width: 768px) {
+  .nav-links { display:none; }
+  .nav-cta.desktop { display:none; }
+  .nav-toggle { display:block; }
+  .container { padding:70px 12px 40px; }
+  .hero { padding:24px 20px; border-radius:14px; }
+  .hero-title { font-size:22px; }
+  .hero-metrics { flex-direction:column; gap:16px; }
+  .hero-metric-val { font-size:28px; }
+  .metric-grid { grid-template-columns:repeat(2, 1fr); gap:10px; }
+  .metric-card { padding:16px; border-radius:12px; }
+  .metric-card-val { font-size:22px; }
+  .chart-row, .chart-row-3 { grid-template-columns:1fr; }
+  .chart-card { padding:18px; border-radius:12px; }
+  .footer-inner { flex-direction:column; gap:24px; }
+  .footer-links { gap:24px; }
+  .footer-bottom { flex-direction:column; gap:6px; text-align:center; }
+}
+
+/* ───── Animations ───── */
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(20px); }
+  to { opacity:1; transform:translateY(0); }
+}
+.animate-in { animation:fadeUp 0.5s ease forwards; }
+.delay-1 { animation-delay:0.05s; }
+.delay-2 { animation-delay:0.1s; }
+.delay-3 { animation-delay:0.15s; }
+.delay-4 { animation-delay:0.2s; }
+.delay-5 { animation-delay:0.25s; }
+.delay-6 { animation-delay:0.3s; }
+
+.refresh-info {
+  display:flex; align-items:center; gap:6px; font-size:11px; color:var(--t3);
+}
+
+.donut-center {
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+  text-align:center; pointer-events:none;
+}
+.donut-center-val { font-size:22px; font-weight:700; color:var(--t1); line-height:1; }
+.donut-center-label { font-size:11px; color:var(--t3); margin-top:4px; }
+</style>
+</head>
+<body>
+
+<!-- ───── Navigation ───── -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon">⚡</div>
+      <span class="nav-logo-text">EC Power</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="landing.html#features">Features</a>
+      <a href="landing.html#how">How</a>
+      <a href="membership.html">Membership</a>
+      <a href="rules.html">Rules</a>
+      <a href="faq.html">FAQ</a>
+      <a href="about.html">About</a>
+      <a href="dashboard.html" class="active">Dashboard</a>
+    </div>
+    <a href="https://discord.gg/your-invite-link" target="_blank" rel="noopener" class="nav-cta desktop">Join Community</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu">☰</button>
+  </div>
+</nav>
+<div class="mobile-nav" id="mobileNav">
+  <a href="index.html">Home</a>
+  <a href="landing.html#features">Features</a>
+  <a href="landing.html#how">How</a>
+  <a href="membership.html">Membership</a>
+  <a href="rules.html">Rules</a>
+  <a href="faq.html">FAQ</a>
+  <a href="about.html">About</a>
+  <a href="dashboard.html">Dashboard</a>
+  <a href="https://discord.gg/your-invite-link" target="_blank" rel="noopener" class="nav-cta">Join Community</a>
+</div>
+
+<div class="container">
+
+<!-- ───── Hero ───── -->
+<section class="hero animate-in">
+  <div class="hero-top">
+    <div class="hero-badge">
+      <span class="hero-pulse"></span> Live Data
+    </div>
+    <span class="refresh-info">Updated at <span id="refreshTime">--</span></span>
+  </div>
+  <h1 class="hero-title">Community Dashboard</h1>
+  <p class="hero-sub">EC Power Community Operations Panorama · Transparent · Open · Data-Driven Growth</p>
+  <div class="hero-metrics">
+    <div class="hero-metric">
+      <div class="hero-metric-val" id="liveMembers">1,247</div>
+      <div class="hero-metric-label">Total Members</div>
+      <div class="hero-metric-delta up">↑ 12.4% <span style="font-weight:400;color:var(--t3);">vs last month</span></div>
+    </div>
+    <div class="hero-metric">
+      <div class="hero-metric-val">78.5<span style="font-size:18px;font-weight:500;">%</span></div>
+      <div class="hero-metric-label">Answer Verification Rate</div>
+      <div class="hero-metric-delta up">↑ 3.2% <span style="font-weight:400;color:var(--t3);">vs last month</span></div>
+    </div>
+    <div class="hero-metric">
+      <div class="hero-metric-val">487<span style="font-size:18px;font-weight:500;"> ppl</span></div>
+      <div class="hero-metric-label">Monthly Active Members</div>
+      <div class="hero-metric-delta up">↑ 18.7% <span style="font-weight:400;color:var(--t3);">vs last month</span></div>
+    </div>
+    <div class="hero-metric">
+      <div class="hero-metric-val">52.8<span style="font-size:18px;font-weight:500;">K</span></div>
+      <div class="hero-metric-label">EC力 in Circulation</div>
+      <div class="hero-metric-delta up">↑ 22.1% <span style="font-weight:400;color:var(--t3);">vs last month</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ───── Metric Cards ───── -->
+<section class="section">
+  <div class="metric-grid">
+    <div class="metric-card animate-in delay-1">
+      <div class="metric-card-icon purple">👥</div>
+      <div class="metric-card-val">1,247</div>
+      <div class="metric-card-label">Total Members</div>
+      <div class="metric-card-delta up">↑ 12.4%</div>
+    </div>
+    <div class="metric-card animate-in delay-1">
+      <div class="metric-card-icon green">📝</div>
+      <div class="metric-card-val">3,842</div>
+      <div class="metric-card-label">Total Q&A</div>
+      <div class="metric-card-delta up">↑ 15.8%</div>
+    </div>
+    <div class="metric-card animate-in delay-2">
+      <div class="metric-card-icon blue">✅</div>
+      <div class="metric-card-val">2,916</div>
+      <div class="metric-card-label">Verified Answers</div>
+      <div class="metric-card-delta up">↑ 18.2%</div>
+    </div>
+    <div class="metric-card animate-in delay-2">
+      <div class="metric-card-icon amber">⭐</div>
+      <div class="metric-card-val">86</div>
+      <div class="metric-card-label">Certified Experts</div>
+      <div class="metric-card-delta up">↑ 4</div>
+    </div>
+    <div class="metric-card animate-in delay-3">
+      <div class="metric-card-icon cyan">💬</div>
+      <div class="metric-card-val">12,450</div>
+      <div class="metric-card-label">Monthly Messages</div>
+      <div class="metric-card-delta up">↑ 22.0%</div>
+    </div>
+    <div class="metric-card animate-in delay-3">
+      <div class="metric-card-icon pink">🔥</div>
+      <div class="metric-card-val">92<span style="font-size:14px;">%</span></div>
+      <div class="metric-card-label">Weekly Retention</div>
+      <div class="metric-card-delta up">↑ 5.1%</div>
+    </div>
+  </div>
+</section>
+
+<!-- ───── Charts Row 1: Member Growth + EC力 Distribution ───── -->
+<section class="section">
+  <div class="chart-row">
+    <div class="chart-card animate-in delay-1">
+      <div class="chart-card-header">
+        <div>
+          <div class="chart-card-title">Member Growth Trends</div>
+          <div class="chart-card-sub">Last 6 months — new members & cumulative total</div>
+        </div>
+        <div class="time-filters" id="growthFilter">
+          <button class="time-filter active" data-period="6m">6M</button>
+          <button class="time-filter" data-period="1y">1Y</button>
+        </div>
+      </div>
+      <div class="chart-wrap-md">
+        <canvas id="growthChart"></canvas>
+      </div>
+      <div class="custom-legend">
+        <div class="legend-item"><span class="legend-dot" style="background:#7C3AED;"></span> Cumulative <span class="legend-val">1,247</span></div>
+        <div class="legend-item"><span class="legend-dot" style="background:#A78BFA;"></span> New / Month <span class="legend-val">156</span></div>
+      </div>
+    </div>
+    <div class="chart-card animate-in delay-2">
+      <div class="chart-card-header">
+        <div>
+          <div class="chart-card-title">EC力 Tier Distribution</div>
+          <div class="chart-card-sub">Members by EC力 level</div>
+        </div>
+      </div>
+      <div class="chart-wrap-md" style="position:relative;">
+        <canvas id="tierChart"></canvas>
+        <div class="donut-center">
+          <div class="donut-center-val">1,247</div>
+          <div class="donut-center-label">Total Members</div>
+        </div>
+      </div>
+      <div class="custom-legend">
+        <div class="legend-item"><span class="legend-dot" style="background:#7C3AED;"></span> Newbie L1-2 <span class="legend-val">42%</span></div>
+        <div class="legend-item"><span class="legend-dot" style="background:#8B5CF6;"></span> Advanced L3-4 <span class="legend-val">28%</span></div>
+        <div class="legend-item"><span class="legend-dot" style="background:#6D28D9;"></span> Expert L5-6 <span class="legend-val">19%</span></div>
+        <div class="legend-item"><span class="legend-dot" style="background:#4C1D95;"></span> Master L7-8 <span class="legend-val">11%</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───── Charts Row 2: Weekly Activity + Category Breakdown ───── -->
+<section class="section">
+  <div class="chart-row">
+    <div class="chart-card animate-in delay-3">
+      <div class="chart-card-header">
+        <div>
+          <div class="chart-card-title">Weekly Activity Trend</div>
+          <div class="chart-card-sub">Daily active users & message volume</div>
+        </div>
+      </div>
+      <div class="chart-wrap-md">
+        <canvas id="weeklyChart"></canvas>
+      </div>
+      <div class="custom-legend">
+        <div class="legend-item"><span class="legend-dot" style="background:#7C3AED;"></span> Active Users <span class="legend-val">487</span></div>
+        <div class="legend-item"><span class="legend-dot" style="background:#C4B5FD;"></span> Messages <span class="legend-val">2,840</span></div>
+      </div>
+    </div>
+    <div class="chart-card animate-in delay-4">
+      <div class="chart-card-header">
+        <div>
+          <div class="chart-card-title">Q&A Category Breakdown</div>
+          <div class="chart-card-sub">By Amazon operations module</div>
+        </div>
+      </div>
+      <div class="chart-wrap-md">
+        <canvas id="categoryChart"></canvas>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───── Charts Row 3: Response Time + Verification + Sources ───── -->
+<section class="section">
+  <div class="chart-row-3">
+    <div class="chart-card animate-in delay-4">
+      <div class="chart-card-header">
+        <div>
+          <div class="chart-card-title">Avg Response Time</div>
+          <div class="chart-card-sub">By question difficulty (hours)</div>
+        </div>
+      </div>
+      <div class="chart-wrap-sm" style="display:flex;flex-direction:column;justify-content:center;gap:10px;padding-top:8px;">
+        <div class="progress-row">
+          <span class="progress-label">Beginner</span>
+          <div class="progress-track"><div class="progress-fill" style="width:72%;background:var(--green);"></div></div>
+          <span class="progress-val">0.8h</span>
+        </div>
+        <div class="progress-row">
+          <span class="progress-label">Intermediate</span>
+          <div class="progress-track"><div class="progress-fill" style="width:58%;background:var(--blue);"></div></div>
+          <span class="progress-val">2.1h</span>
+        </div>
+        <div class="progress-row">
+          <span class="progress-label">Advanced</span>
+          <div class="progress-track"><div class="progress-fill" style="width:43%;background:var(--amber);"></div></div>
+          <span class="progress-val">4.5h</span>
+        </div>
+        <div class="progress-row">
+          <span class="progress-label">Expert</span>
+          <div class="progress-track"><div class="progress-fill" style="width:28%;background:var(--red);"></div></div>
+          <span class="progress-val">8.2h</span>
+        </div>
+      </div>
+    </div>
+    <div class="chart-card animate-in delay-5">
+      <div class="chart-card-header">
+        <div>
+          <div class="chart-card-title">Verification Distribution</div>
+          <div class="chart-card-sub">This month's verification votes</div>
+        </div>
+      </div>
+      <div class="chart-wrap-sm">
+        <canvas id="verifyChart"></canvas>
+      </div>
+      <div class="custom-legend" style="justify-content:center;">
+        <div class="legend-item"><span class="legend-dot" style="background:var(--green);"></span> ✅ Verified <span class="legend-val">412</span></div>
+        <div class="legend-item"><span class="legend-dot" style="background:var(--amber);"></span> ❓ Uncertain <span class="legend-val">78</span></div>
+        <div class="legend-item"><span class="legend-dot" style="background:var(--red);"></span> ➕ Needs More <span class="legend-val">35</span></div>
+      </div>
+    </div>
+    <div class="chart-card animate-in delay-5">
+      <div class="chart-card-header">
+        <div>
+          <div class="chart-card-title">Acquisition Channels</div>
+          <div class="chart-card-sub">156 new members this month</div>
+        </div>
+      </div>
+      <div class="chart-wrap-sm">
+        <canvas id="sourceChart"></canvas>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───── Leaderboard + Activity ───── -->
+<section class="section">
+  <div class="chart-row">
+    <div class="chart-card animate-in delay-4">
+      <div class="chart-card-header">
+        <div>
+          <div class="chart-card-title">🏆 EC力 Leaderboard</div>
+          <div class="chart-card-sub">Top 10 this month · Experts & active members</div>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>#</th><th>Member</th><th>Level</th><th>Answers</th><th>Verified</th><th>EC力</th></tr>
+          </thead>
+          <tbody id="leaderboardBody"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="chart-card animate-in delay-5">
+      <div class="chart-card-header">
+        <div>
+          <div class="chart-card-title">📡 Live Activity Feed</div>
+          <div class="chart-card-sub">Recent community activity</div>
+        </div>
+      </div>
+      <div class="activity-list" id="activityFeed"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ───── Member Growth Funnel ───── -->
+<section class="section">
+  <div class="chart-card animate-in delay-6">
+    <div class="chart-card-header">
+      <div>
+        <div class="chart-card-title">Community Conversion Funnel</div>
+        <div class="chart-card-sub">From visitor to core contributor · This month</div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:8px;" id="funnelGrid"></div>
+  </div>
+</section>
+
+</div><!-- /container -->
+
+<!-- ───── Footer ───── -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="index.html" class="footer-logo">
+        <div class="footer-logo-icon">⚡</div>
+        <span class="footer-logo-text">EC Power</span>
+      </a>
+      <p class="footer-desc">The #1 cross-border e-commerce community. Newbies ask boldly, experts answer willingly, members verify collectively. Every contribution earns EC力.</p>
+    </div>
+    <div class="footer-links">
+      <div class="footer-col">
+        <div class="footer-col-title">Community</div>
+        <a href="index.html">Home</a>
+        <a href="rules.html">Rules</a>
+        <a href="membership.html">Membership</a>
+        <a href="faq.html">FAQ</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Resources</div>
+        <a href="flywheel.html">Flywheel Deep Dive</a>
+        <a href="calendar.html">Cold Start Calendar</a>
+        <a href="promotion.html">Promo Kit</a>
+        <a href="recruit.html">Expert Recruitment</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">About</div>
+        <a href="about.html">About Us</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="https://discord.gg/your-invite-link" target="_blank" rel="noopener">Discord</a>
+        <a href="mailto:hello@ecpower.com">Contact</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 EC Power · Cross-Border E-Commerce Community</div>
+    <div>Live data · Latency &lt; 5 min</div>
+  </div>
+</footer>
+
+<script>
+// ───── Nav Toggle ─────
+const navToggle = document.getElementById('navToggle');
+const mobileNav = document.getElementById('mobileNav');
+navToggle.addEventListener('click', () => {
+  mobileNav.classList.toggle('open');
+  navToggle.textContent = mobileNav.classList.contains('open') ? '✕' : '☰';
+});
+
+// ───── Refresh Time ─────
+function updateRefreshTime() {
+  const now = new Date();
+  document.getElementById('refreshTime').textContent =
+    now.toLocaleTimeString('en-US', { hour:'2-digit', minute:'2-digit', second:'2-digit' });
+}
+updateRefreshTime();
+setInterval(updateRefreshTime, 30000);
+
+// ───── Chart Colors ─────
+const accent = '#7C3AED';
+const accentLight = '#A78BFA';
+const accentLighter = '#C4B5FD';
+const green = '#16A34A';
+const amber = '#D97706';
+const red = '#DC2626';
+const blue = '#2563EB';
+const gridColor = 'rgba(0,0,0,0.04)';
+const textColor = '#A1A1AA';
+const chartFont = { family: 'Inter, -apple-system, sans-serif', size: 11 };
+
+// ───── 1. Member Growth Chart ─────
+const growthCtx = document.getElementById('growthChart').getContext('2d');
+const growthData6m = {
+  labels: ['Jan','Feb','Mar','Apr','May','Jun'],
+  cumulative: [680, 760, 870, 980, 1110, 1247],
+  monthly: [80, 110, 110, 130, 137, 156]
+};
+const growthData1y = {
+  labels: ['Jul','Aug','Sep','Oct','Nov','Dec','Jan','Feb','Mar','Apr','May','Jun'],
+  cumulative: [200,280,360,440,520,600,680,760,870,980,1110,1247],
+  monthly: [80,80,80,80,80,80,80,110,110,130,137,156]
+};
+
+const growthChart = new Chart(growthCtx, {
+  type: 'line',
+  data: {
+    labels: growthData6m.labels,
+    datasets: [
+      {
+        label: 'Cumulative',
+        data: growthData6m.cumulative,
+        borderColor: accent,
+        backgroundColor: 'rgba(124,58,237,0.06)',
+        borderWidth: 2.5, tension: 0.4, pointRadius: 4,
+        pointBackgroundColor: accent, pointBorderColor: '#fff', pointBorderWidth: 2,
+        fill: true
+      },
+      {
+        label: 'New / Month',
+        data: growthData6m.monthly,
+        borderColor: accentLight,
+        backgroundColor: 'transparent',
+        borderWidth: 1.5, tension: 0.4, pointRadius: 3,
+        pointBackgroundColor: accentLight,
+        borderDash: [4,3]
+      }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    interaction: { intersect: false, mode: 'index' },
+    plugins: { legend: { display: false }, tooltip: { backgroundColor: '#18181B', titleFont: chartFont, bodyFont: chartFont, padding: 10, cornerRadius: 8 } },
+    scales: {
+      x: { grid: { display: false }, ticks: { font: chartFont, color: textColor } },
+      y: { grid: { color: gridColor }, ticks: { font: chartFont, color: textColor }, border: { display: false } }
+    }
+  }
+});
+
+document.getElementById('growthFilter').addEventListener('click', (e) => {
+  const btn = e.target.closest('.time-filter');
+  if (!btn) return;
+  document.querySelectorAll('#growthFilter .time-filter').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const period = btn.dataset.period;
+  const data = period === '6m' ? growthData6m : growthData1y;
+  growthChart.data.labels = data.labels;
+  growthChart.data.datasets[0].data = data.cumulative;
+  growthChart.data.datasets[1].data = data.monthly;
+  growthChart.update();
+});
+
+// ───── 2. EC力 Tier Distribution ─────
+const tierCtx = document.getElementById('tierChart').getContext('2d');
+new Chart(tierCtx, {
+  type: 'doughnut',
+  data: {
+    labels: ['Newbie L1-2','Advanced L3-4','Expert L5-6','Master L7-8'],
+    datasets: [{
+      data: [524, 349, 237, 137],
+      backgroundColor: ['#7C3AED','#8B5CF6','#6D28D9','#4C1D95'],
+      borderWidth: 0, hoverBorderWidth: 3, hoverBorderColor: '#fff'
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    cutout: '68%',
+    plugins: { legend: { display: false }, tooltip: { backgroundColor: '#18181B', padding: 10, cornerRadius: 8 } }
+  }
+});
+
+// ───── 3. Weekly Activity ─────
+const weeklyCtx = document.getElementById('weeklyChart').getContext('2d');
+new Chart(weeklyCtx, {
+  type: 'bar',
+  data: {
+    labels: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
+    datasets: [
+      {
+        label: 'Active Users',
+        data: [420, 445, 487, 460, 438, 310, 280],
+        backgroundColor: accent, borderRadius: 6, borderSkipped: false,
+        barPercentage: 0.6, categoryPercentage: 0.7
+      },
+      {
+        label: 'Messages',
+        data: [2840, 3120, 3580, 3210, 2950, 1850, 1520],
+        backgroundColor: accentLighter, borderRadius: 6, borderSkipped: false,
+        barPercentage: 0.6, categoryPercentage: 0.7
+      }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false }, tooltip: { backgroundColor: '#18181B', padding: 10, cornerRadius: 8 } },
+    scales: {
+      x: { grid: { display: false }, ticks: { font: chartFont, color: textColor } },
+      y: { grid: { color: gridColor }, ticks: { font: chartFont, color: textColor }, border: { display: false } }
+    }
+  }
+});
+
+// ───── 4. Category Distribution ─────
+const categoryCtx = document.getElementById('categoryChart').getContext('2d');
+new Chart(categoryCtx, {
+  type: 'bar',
+  data: {
+    labels: ['Product Research','Listing Optimization','Ad Management','Supply Chain','Account Safety','Brand Building','Finance & Profit','Others'],
+    datasets: [{
+      data: [856, 722, 643, 488, 402, 365, 210, 156],
+      backgroundColor: [
+        accent,'#8B5CF6','#6D28D9','#5B21B6','#4C1D95',
+        '#7C3AED','#8B5CF6','#A78BFA'
+      ],
+      borderRadius: 6, borderSkipped: false,
+      barPercentage: 0.7
+    }]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false }, tooltip: { backgroundColor: '#18181B', padding: 10, cornerRadius: 8 } },
+    scales: {
+      x: { grid: { color: gridColor }, ticks: { font: chartFont, color: textColor }, border: { display: false } },
+      y: { grid: { display: false }, ticks: { font: { ...chartFont, size: 10 }, color: '#52525B' } }
+    }
+  }
+});
+
+// ───── 5. Verification Distribution ─────
+const verifyCtx = document.getElementById('verifyChart').getContext('2d');
+new Chart(verifyCtx, {
+  type: 'doughnut',
+  data: {
+    labels: ['✅ Verified','❓ Uncertain','➕ Needs More'],
+    datasets: [{
+      data: [412, 78, 35],
+      backgroundColor: [green, amber, red],
+      borderWidth: 0, hoverBorderWidth: 3, hoverBorderColor: '#fff'
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    cutout: '60%',
+    plugins: { legend: { display: false }, tooltip: { backgroundColor: '#18181B', padding: 10, cornerRadius: 8 } }
+  }
+});
+
+// ───── 6. Source Distribution ─────
+const sourceCtx = document.getElementById('sourceChart').getContext('2d');
+new Chart(sourceCtx, {
+  type: 'doughnut',
+  data: {
+    labels: ['Discord Discovery','WeChat Group','Referral','Official Account','Search Engine','Other'],
+    datasets: [{
+      data: [58, 32, 24, 18, 14, 10],
+      backgroundColor: [accent, accentLight, '#6D28D9', accentLighter, '#5B21B6', '#DDD6FE'],
+      borderWidth: 0, hoverBorderWidth: 3, hoverBorderColor: '#fff'
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    cutout: '55%',
+    plugins: { legend: { display: false }, tooltip: { backgroundColor: '#18181B', padding: 10, cornerRadius: 8 } }
+  }
+});
+
+// ───── 7. Leaderboard ─────
+const leaderboard = [
+  { rank:1, name:'AmazonVet', role:'Expert', level:'L7 Master', avatar:'#7C3AED', initial:'A', answers:142, verified:131, ec:2840 },
+  { rank:2, name:'SourcingLeo', role:'Expert', level:'L6 Expert', avatar:'#8B5CF6', initial:'L', answers:118, verified:105, ec:2340 },
+  { rank:3, name:'AdGuruAmy', role:'Expert', level:'L6 Expert', avatar:'#6D28D9', initial:'A', answers:96, verified:88, ec:1910 },
+  { rank:4, name:'SupplyChainW', role:'Expert', level:'L5 Expert', avatar:'#5B21B6', initial:'W', answers:84, verified:76, ec:1680 },
+  { rank:5, name:'ListingHelper', role:'Member', level:'L4 Advanced', avatar:'#4C1D95', initial:'L', answers:72, verified:58, ec:1320 },
+  { rank:6, name:'NewCrossBorder', role:'Member', level:'L3 Advanced', avatar:'#7C3AED', initial:'N', answers:65, verified:52, ec:1150 },
+  { rank:7, name:'BrandBuildLisa', role:'Expert', level:'L5 Expert', avatar:'#A78BFA', initial:'L', answers:58, verified:49, ec:1040 },
+  { rank:8, name:'AccountSafetyG', role:'Expert', level:'L5 Expert', avatar:'#8B5CF6', initial:'A', answers:52, verified:44, ec:960 },
+  { rank:9, name:'DataAnalystTom', role:'Member', level:'L4 Advanced', avatar:'#6D28D9', initial:'T', answers:45, verified:38, ec:820 },
+  { rank:10, name:'FBALogisticsX', role:'Expert', level:'L5 Expert', avatar:'#4C1D95', initial:'F', answers:40, verified:35, ec:750 }
+];
+
+const rankClass = (r) => r===1?'gold':(r===2?'silver':(r===3?'bronze':'normal'));
+const leaderboardBody = document.getElementById('leaderboardBody');
+leaderboard.forEach(l => {
+  leaderboardBody.innerHTML += `
+    <tr>
+      <td><span class="rank-num ${rankClass(l.rank)}">${l.rank}</span></td>
+      <td>
+        <div class="user-cell">
+          <div class="user-avatar" style="background:${l.avatar};">${l.initial}</div>
+          <div><div class="user-name">${l.name}</div><div class="user-role">${l.role} · ${l.level}</div></div>
+        </div>
+      </td>
+      <td><span class="tag tag-purple">${l.level}</span></td>
+      <td>${l.answers}</td>
+      <td>${l.verified}</td>
+      <td><strong style="color:var(--accent);">${l.ec.toLocaleString()} EC力</strong></td>
+    </tr>`;
+});
+
+// ───── 8. Activity Feed ─────
+const activities = [
+  { type:'verify', text:"<strong>AmazonVet</strong>'s answer on ACOS optimization was <strong>verified by 3 members</strong>", time:'2 min ago' },
+  { type:'qa', text:'<strong>NewCrossBorder</strong> asked: Why is my new listing getting zero impressions on Day 3?', time:'8 min ago' },
+  { type:'ec', text:'<strong>SourcingLeo</strong> earned <strong>+50 EC力</strong> — 5 consecutive verified answers', time:'15 min ago' },
+  { type:'join', text:'<strong>5 new members</strong> joined the community via Discord discovery', time:'22 min ago' },
+  { type:'qa', text:'<strong>AdGuruAmy</strong> answered: How to evaluate keyword bid competitiveness?', time:'35 min ago' },
+  { type:'verify', text:"<strong>SupplyChainW</strong>'s answer on FBA freight selection was verified", time:'48 min ago' },
+  { type:'ec', text:'<strong>ListingHelper</strong> promoted to <strong>L4 Advanced</strong> — EC力 surpassed 1,200', time:'1 hour ago' },
+  { type:'qa', text:'<strong>BrandBuildLisa</strong> shared the latest Brand Registry policy update', time:'1 hour ago' },
+  { type:'join', text:'<strong>3 new members</strong> joined via WeChat group referral', time:'1.5 hours ago' },
+  { type:'qa', text:'<strong>DataAnalystTom</strong> asked: How to analyze competitor pricing with Keepa?', time:'2 hours ago' }
+];
+
+const typeClass = { qa:'qa', verify:'verify', join:'join', ec:'ec' };
+const activityFeed = document.getElementById('activityFeed');
+activities.forEach(a => {
+  activityFeed.innerHTML += `
+    <div class="activity-item">
+      <div class="activity-dot ${typeClass[a.type]}"></div>
+      <div class="activity-body">
+        <div class="activity-text">${a.text}</div>
+        <div class="activity-time">${a.time}</div>
+      </div>
+    </div>`;
+});
+
+// ───── 9. Funnel ─────
+const funnel = [
+  { label:'Page Visitors', val:'8,420', pct:'100%', color:accent, bg:'rgba(124,58,237,0.06)' },
+  { label:'Joined Discord', val:'1,247', pct:'14.8%', color:accentLight, bg:'rgba(139,92,246,0.06)' },
+  { label:'First Question', val:'586', pct:'47.0%', color:'#6D28D9', bg:'rgba(109,40,217,0.06)' },
+  { label:'Active Members', val:'487', pct:'83.1%', color:'#5B21B6', bg:'rgba(91,33,182,0.06)' },
+  { label:'Core Contributors', val:'142', pct:'29.2%', color:'#4C1D95', bg:'rgba(76,29,149,0.06)' }
+];
+
+const funnelGrid = document.getElementById('funnelGrid');
+funnel.forEach((f,i) => {
+  funnelGrid.innerHTML += `
+    <div style="background:${f.bg};border-radius:14px;padding:20px;text-align:center;border:1px solid var(--border);">
+      <div style="font-size:11px;color:var(--t3);font-weight:600;margin-bottom:4px;">${f.label}</div>
+      <div style="font-size:28px;font-weight:700;color:${f.color};letter-spacing:-0.02em;">${f.val}</div>
+      <div style="font-size:12px;color:var(--t3);margin-top:4px;">${i===0?'':(i===1?'Join Rate '+f.pct:'Conv. Rate '+f.pct)}</div>
+      ${i<funnel.length-1 ? `<div style="margin-top:10px;font-size:16px;color:var(--t3);">↓</div>` : ''}
+    </div>`;
+});
+
+// ───── Scroll-triggered animations ─────
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.chart-card, .metric-card').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(16px)';
+  el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>

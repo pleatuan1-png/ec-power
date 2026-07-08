@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAQ · EC Power</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F8F8FB; --bg2: #F0F0F5; --card: #FFFFFF; --card2: #F5F5FA;
+  --border: rgba(0,0,0,0.06); --border-strong: rgba(0,0,0,0.1);
+  --t1: #18181B; --t2: #52525B; --t3: #A1A1AA;
+  --accent: #7C3AED; --accent2: #6D28D9;
+  --grad: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 50%, #6D28D9 100%);
+  --green: #16A34A; --blue: #2563EB;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: 'Inter', -apple-system, sans-serif; background: var(--bg); color: var(--t2); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+
+.nav { position: fixed; top:0; left:0; right:0; z-index:100; background: rgba(255,255,255,0.85); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); }
+.nav-inner { max-width: 1200px; margin:0 auto; padding:0 24px; display:flex; align-items:center; justify-content:space-between; height:60px; }
+.nav-logo { display:flex; align-items:center; gap:10px; text-decoration:none; }
+.nav-logo-icon { width:34px; height:34px; border-radius:10px; background: var(--grad); display:flex; align-items:center; justify-content:center; color:#fff; font-size:16px; font-weight:800; }
+.nav-logo-text { font-size:16px; font-weight:700; color:var(--t1); }
+.nav-links { display:flex; align-items:center; gap:32px; }
+.nav-links a { font-size:13px; font-weight:500; color:var(--t2); text-decoration:none; }
+.nav-links a:hover { color:var(--t1); } .nav-links a.active { color:var(--accent2); font-weight:600; }
+.nav-cta { padding:8px 18px; border-radius:100px; font-size:13px; font-weight:600; background: var(--grad); color:#fff; text-decoration:none; }
+
+.page-header { padding:120px 24px 56px; text-align:center; background: radial-gradient(ellipse 60% 50% at 50% 30%, rgba(167,139,250,0.06) 0%, transparent 70%); }
+.page-header .badge { display:inline-block; font-size:12px; font-weight:600; color:var(--accent2); letter-spacing:0.06em; text-transform:uppercase; background:rgba(167,139,250,0.1); padding:5px 16px; border-radius:100px; margin-bottom:16px; border:1px solid rgba(167,139,250,0.2); }
+.page-header h1 { font-size:clamp(28px,5vw,48px); font-weight:900; color:var(--t1); letter-spacing:-0.04em; margin-bottom:12px; }
+.page-header h1 span { background:var(--grad); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+.page-header p { font-size:16px; color:var(--t3); max-width:600px; margin:0 auto; }
+
+.section { padding:64px 24px; }
+.section-inner { max-width:800px; margin:0 auto; }
+.section-label { font-size:12px; font-weight:600; color:var(--accent2); letter-spacing:0.06em; text-transform:uppercase; margin-bottom:10px; }
+.section-title { font-size:clamp(24px,3vw,32px); font-weight:800; color:var(--t1); letter-spacing:-0.03em; margin-bottom:12px; }
+.section-sub { font-size:16px; color:var(--t3); margin-bottom:40px; line-height:1.6; }
+
+.faq-list { display:flex; flex-direction:column; gap:8px; }
+.faq-item { background:var(--card); border:1px solid var(--border); border-radius:14px; overflow:hidden; transition:border-color 0.2s; }
+.faq-item:hover { border-color:var(--border-strong); }
+.faq-q { width:100%; padding:20px 24px; display:flex; align-items:flex-start; gap:14px; background:none; border:none; cursor:pointer; font-size:15px; font-weight:600; color:var(--t1); text-align:left; font-family:inherit; line-height:1.5; }
+.faq-q:hover { color:var(--accent2); }
+.faq-q .icon { font-size:20px; flex-shrink:0; margin-top:1px; transition:transform 0.3s; color:var(--accent); }
+.faq-a { padding:0 24px; max-height:0; overflow:hidden; transition:max-height 0.4s ease, padding 0.4s ease; font-size:14px; color:var(--t2); line-height:1.8; }
+.faq-item.open .faq-a { max-height:600px; padding:0 24px 20px; }
+.faq-item.open .faq-q .icon { transform:rotate(45deg); }
+
+.cta-section { background:var(--card2); border-top:1px solid var(--border); border-bottom:1px solid var(--border); text-align:center; }
+.cta-inner { max-width:700px; margin:0 auto; }
+.cta-inner h2 { font-size:clamp(22px,3vw,28px); font-weight:800; color:var(--t1); margin-bottom:12px; }
+.cta-inner p { font-size:15px; color:var(--t3); margin-bottom:24px; }
+.btn { padding:14px 28px; border-radius:100px; font-size:15px; font-weight:600; text-decoration:none; display:inline-flex; align-items:center; gap:8px; }
+.btn-primary { background:var(--grad); color:#fff; }
+.btn-primary:hover { opacity:0.9; transform:translateY(-2px); box-shadow:0 8px 30px rgba(167,139,250,0.3); }
+
+.footer { padding:48px 24px 32px; }
+.footer-inner { max-width:1100px; margin:0 auto; display:flex; justify-content:space-between; flex-wrap:wrap; gap:32px; }
+.footer-col h4 { font-size:11px; font-weight:600; color:var(--t3); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:12px; }
+.footer-col a, .footer-col span { display:block; font-size:13px; color:var(--t2); text-decoration:none; margin-bottom:6px; }
+.footer-bottom { max-width:1100px; margin:40px auto 0; padding-top:20px; border-top:1px solid var(--border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; font-size:12px; color:var(--t3); }
+
+@keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+.anim { animation:fadeUp 0.6s ease both; } .anim-d1{animation-delay:0.1s} .anim-d2{animation-delay:0.2s}
+@media(max-width:768px){ .nav-links{display:none;} }
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav"><div class="nav-inner"><a class="nav-logo" href="index.html"><div class="nav-logo-icon">EC</div><span class="nav-logo-text">EC Power</span></a><div class="nav-links"><a href="landing.html#features">Features</a><a href="landing.html#how">How</a><a href="membership.html">Membership</a><a href="rules.html">Rules</a><a href="faq.html" class="active">FAQ</a><a href="about.html">About</a></div><a class="nav-cta" href="landing.html#join">Join Free</a></div></nav>
+
+<section class="page-header"><div class="badge anim">Frequently Asked Questions</div><h1 class="anim anim-d1"><span>FAQ</span></h1><p class="anim anim-d2">Everything you need to know about the community</p></section>
+
+<section class="section"><div class="section-inner">
+
+  <div class="section-label">Getting Started</div><h2 class="section-title">Joining & Getting Started</h2>
+  <div class="faq-list">
+    <div class="faq-item"><button class="faq-q"><span class="icon">+</span>What is EC Power?</button><div class="faq-a">EC Power is a mutual-help community for cross-border e-commerce sellers (especially Amazon). Our core mechanism is the "Triangle Incentive Flywheel": Newbies ask → Experts answer → Members verify. Through the EC Power points system, everyone who participates seriously earns growth and rewards. Currently 100% free, hosted on Discord.</div></div>
+    <div class="faq-item"><button class="faq-q"><span class="icon">+</span>How do I join?</button><div class="faq-a">Click any "Join on Discord" button on our pages, or visit our Discord invite link directly. After joining, post a quick intro in the «👋 Welcome» channel to unlock all public channels. Completely free — no approval needed, no payment required.</div></div>
+    <div class="faq-item"><button class="faq-q"><span class="icon">+</span>Is Discord accessible from China?</button><div class="faq-a">Discord requires a VPN in mainland China. If you can't use a VPN, we're exploring alternative platforms like WeChat + 知识星球. For now, Discord is our recommended platform to join and experience the community.</div></div>
+    <div class="faq-item"><button class="faq-q"><span class="icon">+</span>Do I need to pay?</button><div class="faq-a">No. The community is completely free. In the future (Phase 3+), we'll introduce Pro ($19/mo) and Elite ($49/mo) plans, but the free tier will always retain the full core experience. Paid means "better," never "required."</div></div>
+    <div class="faq-item"><button class="faq-q"><span class="icon">+</span>I'm a complete beginner. Is this for me?</button><div class="faq-a">Absolutely. EC Power was designed so that newcomers have a place to ask, get answers, and trust those answers. We have a dedicated «🎓 Newbie Q&A» channel with structured templates. Your first question is free every day.</div></div>
+  </div>
+
+  <div style="margin-top:56px;"><div class="section-label">EC Power System</div><h2 class="section-title">EC Power & Points</h2></div>
+  <div class="faq-list">
+    <div class="faq-item"><button class="faq-q"><span class="icon">+</span>What is EC Power, and how do I earn it?</button><div class="faq-a">EC Power (E-Commerce Power) is the community's core point currency. You earn it by: daily check-in (+2), answering questions (+10, Lv.5+), having answers accepted (+30), verifying answers (+5), posting articles (+20), getting featured (+50), and inviting friends (+20). Full details on the <a href="rules.html" style="color:var(--accent2);">Rules</a> page.</div></div>
+    <div class="faq-item"><button class="faq-q"><span class="icon">+</span>What can I do with EC Power?</button><div class="faq-a">EC Power determines your level (Lv.1-8), which unlocks different perks. You can also spend it to: pin posts (100), get homepage featured (300), broadcast to a channel (200), unlock private traffic rights (500), open paid consulting (1,000), etc. Full catalog on the <a href="membership.html" style="color:var(--accent2);">Membership</a> page.</div></div>
+    <div class="faq-item"><button class="faq-q"><span class="icon">+</span>Why does asking questions cost EC Power?</button><div class="faq-a">To prevent freeloading — people who only ask without contributing, draining expert time. But we built in "first question free every day" so newcomers aren't blocked. This controls spam without hurting those who genuinely need help.</div></div>
+    <div class="faq-item"><button class="faq-q"><span class="icon">+</span>Does EC Power expire?</button><div class="faq-a">No. EC Power is permanent and doesn't expire. However, if you're banned for violations, your balance will be reset. Once you reach a level, you won't be demoted (unless penalized for rule violations).</div></div>
+  </div>
+
+  <div style="margin-top:56px;"><div class="section-label">Q&A</div><h2 class="section-title">Asking & Answering</h2></div>
+  <div class="faq-list">
+    <div class="faq-item"><button class="faq-q"><span class="icon">+</span>Where should I post my question?</button><div class="faq-a">Match your question to the right zone: Product research → «🔍 Product Research», Operations → «📊 Operations», Supply chain → «🏭 Supply Chain», Finance → «💰 Finance & Risk», General/newbie → «🎓 Newbie Q&A». Not sure? Use «Newbie Q&A» and a mod will move it.</div></div>
+    <div class="faq-item"><button class="faq-q"><span class="icon">+</span>How do I ask a question that actually gets answered?</button><div class="faq-a">Use our question templates: category, ASIN (optional), what you tried, specific data, where you're stuck. Vague questions get ignored. See templates at the bottom of the <a href="rules.html" style="color:var(--accent2);">Rules</a> page.</div></div>
+    <div class="faq-item"><button class="faq-q"><span class="icon">+</span>What does "verified" mean on an answer?</button><div class="faq-a">Verification is our quality gate. After someone answers, Lv.5+ members can vote: ✅ Verified / ❓ Doubtful / ➕ Needs More. After at least 3 votes converge, the answer's status is set. Verified answers carry a quality guarantee, and the answerer earns bonus EC Power.</div></div>
+    <div class="faq-item"><button class="faq-q"><span class="icon">+</span>Can I answer other people's questions?</button><div class="faq-a">Answer privileges are currently for Lv.5 (Verified Expert) and above. This ensures professional quality. To level up faster: post articles (+20 EC Power each), invite friends (+20 each), check in daily. You can post articles starting at Lv.3.</div></div>
+  </div>
+
+  <div style="margin-top:56px;"><div class="section-label">Privacy & Safety</div><h2 class="section-title">Privacy & Trust</h2></div>
+  <div class="faq-list">
+    <div class="faq-item"><button class="faq-q"><span class="icon">+</span>Can I keep my ASIN private?</button><div class="faq-a">Yes. Sharing your ASIN is never required, but it reduces diagnostic accuracy. Without specifics, experts can only give general advice. If you're concerned about competitors, you can DM trusted experts privately.</div></div>
+    <div class="faq-item"><button class="faq-q"><span class="icon">+</span>How does the community prevent fake information?</button><div class="faq-a">Through three layers: ① Verification votes (Lv.5+ members act as quality gatekeepers); ② Verifier progression (accurate verifiers get higher vote weight); ③ Penalties (false info: −50 EC Power, severe cases get demoted or banned).</div></div>
+    <div class="faq-item"><button class="faq-q"><span class="icon">+</span>What if I encounter a scammer or spam?</button><div class="faq-a">Use Discord's built-in report function on the offending post, or report in the «🛡️ Community Feedback» channel. Moderators respond within 24 hours. Valid reports earn +5 EC Power.</div></div>
+  </div>
+
+  <div style="margin-top:56px;"><div class="section-label">More</div><h2 class="section-title">Other Questions</h2></div>
+  <div class="faq-list">
+    <div class="faq-item"><button class="faq-q"><span class="icon">+</span>Where is the community hosted?</button><div class="faq-a">Currently on Discord with 12 categories and 42 channels. In the future, we may migrate to Circle or a custom platform as we grow. Discord is our cold-start choice — it's free, feature-rich, and users already have it.</div></div>
+    <div class="faq-item"><button class="faq-q"><span class="icon">+</span>Can I invite friends?</button><div class="faq-a">Absolutely! Before Phase 3, just share the invite link. In Phase 3+, we'll launch an invite code system — each referral that registers and completes their first question earns both you and your friend +20 EC Power.</div></div>
+    <div class="faq-item"><button class="faq-q"><span class="icon">+</span>Do you have a WeChat or QQ group?</button><div class="faq-a">Currently Discord only. WeChat/QQ groups don't retain information well for knowledge communities — content gets buried in days. Discord's channel architecture, role system, and bot ecosystem are better suited for EC Power.</div></div>
+    <div class="faq-item"><button class="faq-q"><span class="icon">+</span>I want to volunteer as a mod. How?</button><div class="faq-a">Post in the «🛡️ Community Feedback» channel expressing your interest, mentioning your expertise and availability. We're especially looking for verifiers (helping audit answer quality) and content contributors during this cold start phase.</div></div>
+  </div>
+
+</div></section>
+
+<section class="section cta-section"><div class="section-inner"><div class="cta-inner"><h2>Still Have Questions?</h2><p>Come ask directly — we're online to help</p><a class="btn btn-primary" href="https://discord.gg/your-invite-link" target="_blank" rel="noopener" target="_blank">🚀 Join & Ask</a></div></div></section>
+
+<footer class="footer"><div class="footer-inner"><div><div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;"><div class="nav-logo-icon">EC</div><span style="font-weight:700;color:var(--t1);font-size:16px;">EC Power</span></div><p style="font-size:13px;color:var(--t3);">The cross-border seller community</p></div><div class="footer-col"><h4>Navigate</h4><a href="index.html">Home</a><a href="about.html">About</a><a href="membership.html">Membership</a></div><div class="footer-col"><h4>Resources</h4><a href="rules.html">Rules</a><a href="faq.html">FAQ</a><a href="https://discord.com" target="_blank">Discord</a></div><div class="footer-col"><h4>Contact</h4><span>Discord: EC Power</span><span>hello@ecpower.com</span></div></div><div class="footer-bottom"><span>© 2026 EC Power. Built for cross-border sellers.</span><span>Made with 💜 by the community</span></div></footer>
+<script>
+document.querySelectorAll('.faq-q').forEach(btn=>{btn.addEventListener('click',()=>{const item=btn.parentElement;const wasOpen=item.classList.contains('open');document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));if(!wasOpen)item.classList.add('open');});});
+window.addEventListener('scroll',()=>{const n=document.getElementById('nav');n.style.background=window.scrollY>20?'rgba(255,255,255,0.95)':'rgba(255,255,255,0.85)';n.style.boxShadow=window.scrollY>20?'0 1px 8px rgba(0,0,0,0.06)':'none';});
+</script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+    <html lang="en">
+    <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>EC Power · Growth System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+    :root{--bg:#F5F5F8;--card:#FFF;--card2:#FAFAFC;--border:rgba(0,0,0,0.05);--t1:#18181B;--t2:#3F3F46;--t3:#A1A1AA;--accent:#7C3AED;--accent-bg:rgba(124,58,237,0.06);--green:#16A34A;--green-bg:rgba(22,163,74,0.07);--amber:#D97706;--amber-bg:rgba(217,119,6,0.07);--blue:#2563EB;--grad:linear-gradient(135deg,#8B5CF6,#7C3AED,#6D28D9)}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Inter',-apple-system,sans-serif;background:var(--bg);color:var(--t1);min-height:100vh;line-height:1.5}
+    body::before{content:'';position:fixed;top:0;left:0;right:0;height:340px;background:linear-gradient(180deg,rgba(124,58,237,0.04)0%,transparent 100%);pointer-events:none;z-index:0}
+    .top-nav{position:sticky;top:0;z-index:100;backdrop-filter:blur(20px);background:rgba(255,255,255,0.78);border-bottom:1px solid var(--border);padding:0 24px;height:56px;display:flex;align-items:center;justify-content:space-between}
+    .nav-brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;color:var(--accent);text-decoration:none}
+    .nav-brand .dot{width:10px;height:10px;border-radius:50%;background:var(--grad)}
+    .nav-links{display:flex;gap:24px;align-items:center}
+    .nav-links a{font-size:14px;color:var(--t2);text-decoration:none;font-weight:500;padding:6px 0;border-bottom:2px solid transparent}
+    .nav-links a:hover,.nav-links a.active{color:var(--accent);border-bottom-color:var(--accent)}
+    .main-w{position:relative;z-index:1;max-width:1000px;margin:0 auto;padding:24px}
+    .hero{text-align:center;padding:40px 24px}.hero h1{font-size:32px;font-weight:900}.hero p{font-size:15px;color:var(--t3);max-width:480px;margin:12px auto 0}
+    .lv-banner{background:var(--grad);border-radius:20px;padding:28px 32px;color:#fff;margin-bottom:24px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;position:relative;overflow:hidden}
+    .lv-banner::after{content:'';position:absolute;top:-50px;right:-50px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,0.06)}
+    .lv-badge{width:68px;height:68px;border-radius:16px;background:rgba(255,255,255,0.15);border:3px solid rgba(255,255,255,0.25);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;flex-shrink:0;position:relative;z-index:1}
+    .lv-info{flex:1;min-width:160px;position:relative;z-index:1}.lv-name{font-size:20px;font-weight:800}.lv-desc{font-size:12px;opacity:0.8;margin-top:4px}
+    .lv-bar-wrap{height:8px;background:rgba(255,255,255,0.2);border-radius:4px;overflow:hidden;margin-top:10px}.lv-bar-fill{height:100%;background:#fff;border-radius:4px}.lv-meta{display:flex;justify-content:space-between;font-size:11px;opacity:0.7;margin-top:4px}
+    .section-card{background:var(--card);border-radius:18px;border:1px solid var(--border);box-shadow:0 1px 3px rgba(0,0,0,0.03);overflow:hidden;margin-bottom:20px}
+    .section-header{padding:20px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+    .section-title{font-size:16px;font-weight:700}
+    .ladder-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:24px}
+    .lc{background:var(--card2);border-radius:14px;padding:18px;border:1px solid var(--border);text-align:center}.lc.cur{border-color:var(--accent);border-width:2px;box-shadow:0 0 0 4px var(--accent-bg)}.lc.locked{opacity:0.5}.lc-badge{position:absolute;top:10px;right:10px;background:var(--accent);color:#fff;font-size:9px;font-weight:700;padding:2px 8px;border-radius:100px}.lc-icon{font-size:28px;margin-bottom:6px}.lc-lv{font-size:11px;font-weight:700;color:var(--accent)}.lc-name{font-size:16px;font-weight:800}.lc-range{font-size:11px;color:var(--t3);margin-bottom:8px}.lc-rwd{font-size:11px;color:var(--t2);line-height:1.5}
+    .badge-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:24px}
+    .bc{text-align:center;padding:16px 10px;border-radius:12px;border:1px solid var(--border);background:var(--card2)}.bc.locked{opacity:0.45;filter:grayscale(0.3)}.bc-icon{font-size:34px;margin-bottom:6px}.bc-name{font-size:13px;font-weight:700}.bc-desc{font-size:10px;color:var(--t3)}.bc-tag{display:inline-block;padding:2px 8px;border-radius:100px;font-size:10px;font-weight:600;margin-top:4px}.bc-tag.got{background:var(--green-bg);color:var(--green)}.bc-tag.need{background:var(--bg);color:var(--t3)}
+    @media(max-width:800px){.ladder-grid,.badge-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:500px){.ladder-grid,.badge-grid{grid-template-columns:1fr}.nav-links{display:none}}
+    </style></head>
+    <body>
+    <nav class="top-nav"><a href="index.html" class="nav-brand"><span class="dot"></span>EC Power</a><div class="nav-links"><a href="index.html">Home</a><a href="community.html">Community</a><a href="onboarding.html">Start</a><a href="expert-dashboard.html">Expert</a><a href="growth.html" class="active">Growth</a><a href="../">中文</a></div></nav>
+    <div class="main-w">
+    <div class="hero"><h1>⚡ Growth System</h1><p>Every contribution counts. Ask, answer, verify — all your activity fuels your growth through 8 levels.</p></div>
+
+    <div class="lv-banner"><div class="lv-badge">L4</div><div class="lv-info"><div class="lv-name">Adept · Level 4</div><div class="lv-desc">Community pillar · Unlocked topic creation</div><div class="lv-bar-wrap"><div class="lv-bar-fill" style="width:66%"></div></div><div class="lv-meta"><span>1,320 EC Power</span><span>680 to L5 Expert</span></div></div></div>
+
+    <div class="section-card"><div class="section-header"><div class="section-title">🏔️ Level Ladder</div><span style="font-size:12px;color:var(--t3);">EC Power = your community energy</span></div>
+    <div class="ladder-grid">
+    <div class="lc locked"><div class="lc-icon">🌱</div><div class="lc-lv">L1</div><div class="lc-name">Newbie</div><div class="lc-range">0–199</div><div class="lc-rwd">1 question/day<br>+50 signup bonus</div></div>
+    <div class="lc locked"><div class="lc-icon">📖</div><div class="lc-lv">L2</div><div class="lc-name">Apprentice</div><div class="lc-range">200–499</div><div class="lc-rwd">3 questions/day<br>Bounty unlocked</div></div>
+    <div class="lc locked"><div class="lc-icon">🚶</div><div class="lc-lv">L3</div><div class="lc-name">Walker</div><div class="lc-range">500–999</div><div class="lc-rwd">Voting rights<br>Priority display</div></div>
+    <div class="lc cur"><span class="lc-badge">You</span><div class="lc-icon">⭐</div><div class="lc-lv">L4</div><div class="lc-name">Adept</div><div class="lc-range">1,000–1,999</div><div class="lc-rwd">Create topics<br>Invite members</div></div>
+    <div class="lc"><div class="lc-icon">🎯</div><div class="lc-lv">L5</div><div class="lc-name">Expert</div><div class="lc-range">2,000–3,999</div><div class="lc-rwd">Expert badge<br>Revenue share</div></div>
+    <div class="lc"><div class="lc-icon">💎</div><div class="lc-lv">L6</div><div class="lc-name">Master</div><div class="lc-range">4,000–6,999</div><div class="lc-rwd">Featured slot<br>+50% bounty bonus</div></div>
+    <div class="lc"><div class="lc-icon">👑</div><div class="lc-lv">L7</div><div class="lc-name">Grandmaster</div><div class="lc-range">7,000–11,999</div><div class="lc-rwd">Mentor status<br>Profit sharing</div></div>
+    <div class="lc"><div class="lc-icon">🐉</div><div class="lc-lv">L8</div><div class="lc-name">Legend</div><div class="lc-range">12,000+</div><div class="lc-rwd">Governance rights<br>Lifetime honor seat</div></div>
+    </div></div>
+
+    <div class="section-card"><div class="section-header"><div class="section-title">🏆 Achievement Badges · 12/24</div></div>
+    <div class="badge-grid">
+    <div class="bc"><div class="bc-icon">🎤</div><div class="bc-name">First Question</div><div class="bc-desc">Ask your first question</div><div class="bc-tag got">✅ Earned</div></div>
+    <div class="bc"><div class="bc-icon">💡</div><div class="bc-name">First Answer</div><div class="bc-desc">Answer your first question</div><div class="bc-tag got">✅ Earned</div></div>
+    <div class="bc"><div class="bc-icon">💎</div><div class="bc-name">50 Answers</div><div class="bc-desc">50 total answers</div><div class="bc-tag got">✅ Earned</div></div>
+    <div class="bc"><div class="bc-icon">🎯</div><div class="bc-name">100 Likes</div><div class="bc-desc">100 total likes</div><div class="bc-tag got">✅ Earned</div></div>
+    <div class="bc"><div class="bc-icon">🔥</div><div class="bc-name">7-Day Streak</div><div class="bc-desc">7 consecutive active days</div><div class="bc-tag got">✅ Earned</div></div>
+    <div class="bc locked"><div class="bc-icon">👑</div><div class="bc-name">Monthly #1</div><div class="bc-desc">Top monthly leaderboard</div><div class="bc-tag need">🔒 Locked</div></div>
+    <div class="bc locked"><div class="bc-icon">🔥🔥🔥</div><div class="bc-name">30-Day Streak</div><div class="bc-desc">30 consecutive days</div><div class="bc-tag need">🔒 12/30</div></div>
+    <div class="bc locked"><div class="bc-icon">💯</div><div class="bc-name">500 Answers</div><div class="bc-desc">500 total answers</div><div class="bc-tag need">🔒 128/500</div></div>
+    </div></div>
+    </div></body></html>

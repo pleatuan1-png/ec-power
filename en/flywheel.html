@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flywheel Deep Dive · EC Power</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F8F8FB; --bg2: #F0F0F5; --card: #FFFFFF; --card2: #F5F5FA;
+  --border: rgba(0,0,0,0.06); --border-strong: rgba(0,0,0,0.1);
+  --t1: #18181B; --t2: #52525B; --t3: #A1A1AA;
+  --accent: #7C3AED; --accent2: #6D28D9;
+  --grad: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 50%, #6D28D9 100%);
+  --green: #16A34A; --amber: #D97706; --red: #DC2626; --blue: #2563EB;
+  --green-bg: #ECFDF5; --amber-bg: #FFFBEB; --red-bg: #FEF2F2; --blue-bg: #EFF6FF; --purple-bg: #F5F3FF;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: 'Inter', -apple-system, sans-serif; background: var(--bg); color: var(--t2); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+
+.nav { position: fixed; top:0; left:0; right:0; z-index:100; background: rgba(255,255,255,0.85); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); }
+.nav-inner { max-width: 1200px; margin:0 auto; padding:0 24px; display:flex; align-items:center; justify-content:space-between; height:60px; }
+.nav-logo { display:flex; align-items:center; gap:10px; text-decoration:none; }
+.nav-logo-icon { width:34px; height:34px; border-radius:10px; background: var(--grad); display:flex; align-items:center; justify-content:center; color:#fff; font-size:16px; font-weight:800; }
+.nav-logo-text { font-size:16px; font-weight:700; color:var(--t1); }
+.nav-links { display:flex; align-items:center; gap:32px; }
+.nav-links a { font-size:13px; font-weight:500; color:var(--t2); text-decoration:none; }
+.nav-links a:hover { color:var(--t1); }
+.nav-cta { padding:8px 18px; border-radius:100px; font-size:13px; font-weight:600; background: var(--grad); color:#fff; text-decoration:none; }
+
+.page-header { padding:120px 24px 56px; text-align:center; background: radial-gradient(ellipse 60% 50% at 50% 30%, rgba(167,139,250,0.06) 0%, transparent 70%); }
+.page-header .badge { display:inline-block; font-size:12px; font-weight:600; color:var(--accent2); letter-spacing:0.06em; text-transform:uppercase; background:rgba(167,139,250,0.1); padding:5px 16px; border-radius:100px; margin-bottom:16px; border:1px solid rgba(167,139,250,0.2); }
+.page-header h1 { font-size:clamp(28px,5vw,48px); font-weight:900; color:var(--t1); letter-spacing:-0.04em; margin-bottom:12px; }
+.page-header h1 span { background:var(--grad); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+.page-header p { font-size:16px; color:var(--t3); max-width:650px; margin:0 auto; }
+
+.section { padding:64px 24px; } .section-alt { background:var(--bg2); }
+.section-inner { max-width:1000px; margin:0 auto; }
+.section-label { font-size:12px; font-weight:600; color:var(--accent2); letter-spacing:0.06em; text-transform:uppercase; margin-bottom:10px; }
+.section-title { font-size:clamp(24px,3vw,32px); font-weight:800; color:var(--t1); letter-spacing:-0.03em; margin-bottom:12px; }
+.section-sub { font-size:16px; color:var(--t3); margin-bottom:40px; line-height:1.6; }
+
+.flywheel-visual { display:flex; justify-content:center; padding:40px 20px; }
+.flywheel-ring { position:relative; width:340px; height:340px; }
+@media(max-width:500px){ .flywheel-ring{width:260px;height:260px;} }
+.flywheel-node { position:absolute; width:100px; height:100px; border-radius:50%; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; box-shadow:0 4px 20px rgba(0,0,0,0.06); }
+@media(max-width:500px){ .flywheel-node{width:80px;height:80px;} }
+.flywheel-node .icon { font-size:28px; margin-bottom:4px; }
+.flywheel-node .label { font-size:12px; font-weight:700; color:#fff; }
+.fn-top { top:0; left:50%; transform:translateX(-50%); background:var(--amber); }
+.fn-right { top:50%; right:0; transform:translateY(-50%); background:var(--accent); }
+.fn-left { top:50%; left:0; transform:translateY(-50%); background:var(--green); }
+
+.layer-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:24px 0; }
+@media(max-width:768px){ .layer-grid{grid-template-columns:1fr;} }
+.layer-card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:28px; position:relative; }
+.layer-card .layer-num { position:absolute; top:16px; right:20px; font-size:48px; font-weight:900; color:var(--border); line-height:1; pointer-events:none; }
+.layer-card h3 { font-size:18px; font-weight:700; color:var(--t1); margin-bottom:8px; }
+.layer-card p { font-size:13px; color:var(--t2); line-height:1.8; }
+.loop { margin-top:12px; padding:10px 14px; border-radius:10px; font-size:12px; font-weight:600; line-height:1.7; }
+.loop-amber{background:var(--amber-bg);color:var(--amber)} .loop-blue{background:var(--blue-bg);color:var(--blue)} .loop-green{background:var(--green-bg);color:var(--green)} .loop-purple{background:var(--purple-bg);color:var(--accent2)}
+
+.fw-stack { display:flex; flex-direction:column; gap:24px; margin:32px 0; }
+.fw-layer { display:flex; align-items:center; gap:20px; padding:24px; border-radius:16px; border:1px solid var(--border); background:var(--card); }
+@media(max-width:600px){ .fw-layer{flex-direction:column;text-align:center;} }
+.fw-layer-icon { font-size:36px; width:60px; height:60px; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.fw-layer-body { flex:1; }
+.fw-layer-body h4 { font-size:16px; font-weight:700; color:var(--t1); margin-bottom:4px; }
+.fw-layer-body p { font-size:13px; color:var(--t2); line-height:1.7; }
+.fw-layer-arrow { font-size:24px; color:var(--accent); flex-shrink:0; }
+@media(max-width:600px){ .fw-layer-arrow{transform:rotate(90deg);} }
+
+.evo-table-wrap { overflow-x:auto; margin:20px 0; border-radius:12px; border:1px solid var(--border); }
+.evo-table { width:100%; border-collapse:collapse; font-size:13px; }
+.evo-table thead th { font-size:12px; font-weight:600; color:var(--t3); text-align:left; padding:12px 16px; background:var(--card2); border-bottom:1px solid var(--border-strong); white-space:nowrap; }
+.evo-table tbody td { padding:12px 16px; border-bottom:1px solid var(--border); background:var(--card); line-height:1.7; }
+.evo-table tbody tr:last-child td { border-bottom:none; }
+
+.anti-card { border-radius:14px; padding:20px 24px; margin-bottom:12px; }
+.anti-card { background:var(--red-bg); border:1px solid rgba(220,38,38,0.2); }
+.anti-card.good { background:var(--green-bg); border-color:rgba(22,163,74,0.2); }
+.anti-card h4 { font-size:15px; font-weight:700; color:var(--t1); margin-bottom:6px; }
+.anti-card p { font-size:13px; color:var(--t2); line-height:1.7; }
+
+.cta-section { background:var(--card2); border-top:1px solid var(--border); border-bottom:1px solid var(--border); text-align:center; }
+.cta-inner { max-width:700px; margin:0 auto; }
+.cta-inner h2 { font-size:clamp(22px,3vw,28px); font-weight:800; color:var(--t1); margin-bottom:12px; }
+.cta-inner p { font-size:15px; color:var(--t3); margin-bottom:24px; }
+.btn { padding:14px 28px; border-radius:100px; font-size:15px; font-weight:600; text-decoration:none; display:inline-flex; align-items:center; gap:8px; }
+.btn-primary { background:var(--grad); color:#fff; }
+.btn-primary:hover { opacity:0.9; transform:translateY(-2px); box-shadow:0 8px 30px rgba(167,139,250,0.3); }
+
+.footer { padding:48px 24px 32px; }
+.footer-inner { max-width:1100px; margin:0 auto; display:flex; justify-content:space-between; flex-wrap:wrap; gap:32px; }
+.footer-col h4 { font-size:11px; font-weight:600; color:var(--t3); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:12px; }
+.footer-col a, .footer-col span { display:block; font-size:13px; color:var(--t2); text-decoration:none; margin-bottom:6px; }
+.footer-bottom { max-width:1100px; margin:40px auto 0; padding-top:20px; border-top:1px solid var(--border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; font-size:12px; color:var(--t3); }
+
+@keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+.anim { animation:fadeUp 0.6s ease both; } .anim-d1{animation-delay:0.1s} .anim-d2{animation-delay:0.2s}
+@media(max-width:768px){ .nav-links{display:none;} }
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav"><div class="nav-inner"><a class="nav-logo" href="index.html"><div class="nav-logo-icon">EC</div><span class="nav-logo-text">EC Power</span></a><div class="nav-links"><a href="landing.html#features">Features</a><a href="landing.html#how">How</a><a href="membership.html">Membership</a><a href="rules.html">Rules</a><a href="faq.html">FAQ</a><a href="about.html">About</a></div><a class="nav-cta" href="landing.html#join">Join Free</a></div></nav>
+
+<section class="page-header"><div class="badge anim">Flywheel Deep Dive</div><h1 class="anim anim-d1">Triangle Flywheel <span>Deep Dive</span></h1><p class="anim anim-d2">Three roles on the surface. Four nested flywheels underneath. Each layer powers the one above.</p></section>
+
+<section class="section"><div class="section-inner">
+  <div class="section-label">Layer 1 · Core</div><h2 class="section-title">The Core Triangle Flywheel</h2><p class="section-sub">Three roles, three actions — the community's foundational engine</p>
+  <div class="flywheel-visual"><div class="flywheel-ring"><div class="flywheel-node fn-top"><div class="icon">🙋</div><div class="label">Newbies Ask</div></div><div class="flywheel-node fn-right"><div class="icon">🧠</div><div class="label">Experts Answer</div></div><div class="flywheel-node fn-left"><div class="icon">✅</div><div class="label">Members Verify</div></div></div></div>
+  <div class="layer-grid">
+    <div class="layer-card"><div class="layer-num">①</div><h3>Why Questions Cost EC Power</h3><p>Free-question communities become "Yahoo Answers" — low quality questions, no serious answers. EC Power's "first question free + 5 EC Power beyond" ensures <strong>every question is thought through.</strong></p><div class="loop loop-amber">🔄 Loop: Thoughtful questions → Experts willing to answer → Valuable answers → More thoughtful questions</div></div>
+    <div class="layer-card"><div class="layer-num">②</div><h3>Why Experts Answer</h3><p>Goodwill doesn't last. The EC Power system makes every quality answer <strong>a quantifiable asset</strong>: +10 for answering, +30 if accepted, +50 if featured. Points unlock homepage features, private traffic, and paid consulting eligibility.</p><div class="loop loop-blue">🔄 Loop: Answer → Earn EC Power → Unlock perks → More motivation to answer</div></div>
+    <div class="layer-card"><div class="layer-num">③</div><h3>Why Verification Is Essential</h3><p>Without verification, fake gurus thrive. The three-vote system (✅ Verified / ❓ Doubtful / ➕ Needs More) makes <strong>every answer auditable.</strong> Accurate verifiers become Certified Authenticators with 2× vote weight.</p><div class="loop loop-green">🔄 Loop: Verifiers gatekeep → Answer quality rises → Community trust grows → More verifiers join</div></div>
+  </div>
+</div></section>
+
+<section class="section section-alt"><div class="section-inner">
+  <div class="section-label">Layer 2 · Content</div><h2 class="section-title">The Content Accumulation Flywheel</h2><p class="section-sub">Every spin of the core triangle builds content assets. More content → newcomers self-serve → experts focus on new questions.</p>
+  <div class="fw-stack">
+    <div class="fw-layer"><div class="fw-layer-icon" style="background:var(--blue-bg);">💬</div><div class="fw-layer-body"><h4>Verified Q&As → Curated Case Library</h4><p>Every ✅ Verified answer automatically enters the community's curated case library. Newcomers searching get these high-quality answers first, <strong>reducing repeat questions and freeing expert time.</strong></p></div><div class="fw-layer-arrow">→</div></div>
+    <div class="fw-layer"><div class="fw-layer-icon" style="background:var(--purple-bg);">📚</div><div class="fw-layer-body"><h4>Case Library → Self-Serve Learning</h4><p>Cases auto-categorized by niche and problem type. Newcomers search before asking. The community evolves from <strong>"Q&A machine" to "knowledge base."</strong></p></div><div class="fw-layer-arrow">→</div></div>
+    <div class="fw-layer"><div class="fw-layer-icon" style="background:var(--amber-bg);">🎓</div><div class="fw-layer-body"><h4>Knowledge Base → Training Content</h4><p>Curated cases become training camp materials. Camp instructors are the same Lv.7+ Masters active in the community. <strong>Community content becomes monetizable teaching assets.</strong></p></div><div class="fw-layer-arrow">→</div></div>
+    <div class="fw-layer"><div class="fw-layer-icon" style="background:var(--green-bg);">🔄</div><div class="fw-layer-body"><h4>Revenue → Content Incentives</h4><p>Training camp and consulting revenue (20% platform + 55% course split) funds content creator rewards. <strong>Better content → more revenue → stronger incentives → better content.</strong></p></div></div>
+  </div>
+</div></section>
+
+<section class="section"><div class="section-inner">
+  <div class="section-label">Layer 3 · Reputation</div><h2 class="section-title">The Reputation & Power Flywheel</h2><p class="section-sub">EC Power isn't just a number — it's political capital. Higher reputation = more voice, more pull, more opportunity.</p>
+  <div class="layer-grid">
+    <div class="layer-card"><div class="layer-num">Lv</div><h3>Level = Trust Signal</h3><p>In EC Power, levels aren't vanity titles. Lv.5 to answer, Lv.7 for homepage feature, Lv.8 for paid consulting. <strong>Each level unlocks real, tangible benefits.</strong> Users seeing a Lv.8 Master know the answers have been battle-tested.</p><div class="loop loop-purple">🔄 Loop: High level → More exposure → Greater influence → More answering → Higher level</div></div>
+    <div class="layer-card"><div class="layer-num">🎖</div><h3>Certified Authenticator: Elite Status</h3><p>Members with ≥70% verification accuracy AND ≥50 verifications earn this role with 2× vote weight. They're the <strong>quality gatekeepers</strong> — and the most respected members. The role itself is social currency.</p><div class="loop loop-green">🔄 Loop: Become Authenticator → 2× vote weight → More EC Power → Higher prestige</div></div>
+    <div class="layer-card"><div class="layer-num">👑</div><h3>Master = Community Brand</h3><p>Lv.8 Masters aren't just members — they're the <strong>community's public-facing brand ambassadors.</strong> Annual awards, homepage features, exclusive consulting channels — the best resources flow to the top contributors.</p><div class="loop loop-amber">🔄 Loop: Masters gain visibility → Community recognition grows → Attracts new users → New users become new Masters</div></div>
+  </div>
+</div></section>
+
+<section class="section section-alt"><div class="section-inner">
+  <div class="section-label">Layer 4 · Growth</div><h2 class="section-title">The Community Growth Flywheel</h2><p class="section-sub">All three inner layers combine to drive the outermost flywheel — exponential growth in scale and impact.</p>
+  <div class="fw-stack">
+    <div class="fw-layer"><div class="fw-layer-icon" style="background:var(--blue-bg);">👥</div><div class="fw-layer-body"><h4>Community Value → Organic Word-of-Mouth</h4><p>When a newcomer gets a verified, high-quality answer to their question — for free — they tell their peers. <strong>Experience-driven referrals</strong> beat any ad.</p></div><div class="fw-layer-arrow">→</div></div>
+    <div class="fw-layer"><div class="fw-layer-icon" style="background:var(--purple-bg);">📈</div><div class="fw-layer-body"><h4>User Growth → Content Density</h4><p>More users = more questions, more answers, more verifications. Higher density means faster response times and better answers due to competition. The community goes from "nice to have" to <strong>"can't live without."</strong></p></div><div class="fw-layer-arrow">→</div></div>
+    <div class="fw-layer"><div class="fw-layer-icon" style="background:var(--amber-bg);">💰</div><div class="fw-layer-body"><h4>Density → Commercialization Value</h4><p>At 150+ daily posts and 1,000+ MAU, conversion rates for ads, training camps, consulting, and supply chain matchmaking <strong>improve dramatically.</strong> Scale becomes the commercialization infrastructure.</p></div><div class="fw-layer-arrow">→</div></div>
+    <div class="fw-layer"><div class="fw-layer-icon" style="background:var(--green-bg);">🔄</div><div class="fw-layer-body"><h4>Revenue → Infrastructure Upgrade</h4><p>Revenue reinvested: Discord Premium, better bots, expert incentive bonuses, offline events. <strong>Better infrastructure attracts better users, closing the growth loop.</strong></p></div></div>
+  </div>
+</div></section>
+
+<section class="section"><div class="section-inner">
+  <div class="section-label">Evolution</div><h2 class="section-title">Flywheel Focus by Phase</h2>
+  <div class="evo-table-wrap"><table class="evo-table"><thead><tr><th>Phase</th><th>Dominant Flywheel</th><th>Key Actions</th><th>Bottleneck</th><th>Breakthrough</th></tr></thead><tbody>
+    <tr><td style="font-weight:700;color:var(--amber);">P1 · Seed</td><td>Content (Layer 2)</td><td>Pre-fill 80+ posts; 3 posts per seed</td><td>Empty content — nothing for newcomers to see</td><td>Founder personally creates quality, not quantity</td></tr>
+    <tr><td style="font-weight:700;color:var(--blue);">P2 · Beta</td><td>Core Triangle (Layer 1)</td><td>Invite beta newbies; validate points system</td><td>Low Q&A match rate — questions unanswered</td><td>Seeds carry early answering load; manual matching</td></tr>
+    <tr><td style="font-weight:700;color:var(--accent2);">P3 · Growth</td><td>Reputation (Layer 3)</td><td>Launch leaderboards; open verifier progression</td><td>Expert fatigue — too many questions, too few verifiers</td><td>Boost verifier incentives; open paid consulting</td></tr>
+    <tr><td style="font-weight:700;color:var(--green);">P4 · Scale</td><td>Growth (Layer 4)</td><td>Open registration; membership tiers; social media</td><td>Quality dilution — answer quality drops with volume</td><td>Strict verification guardrail; expand Authenticator ranks</td></tr>
+  </tbody></table></div>
+</div></section>
+
+<section class="section section-alt"><div class="section-inner">
+  <div class="section-label">Anti-Patterns</div><h2 class="section-title">Why Other Communities Die</h2>
+  <div class="anti-card"><h4>❌ All Questions, No Answers — "The Q&A Graveyard"</h4><p>Typical symptom: community full of question posts with zero responses. Cause: experts have no incentive; question quality is too poor. EC Power solution: EC Power cost filters quality; EC Power rewards incentivize answering; level perks bind expert retention.</p></div>
+  <div class="anti-card"><h4>❌ All Answers, No Verification — "Fake Guru Paradise"</h4><p>Anyone can claim expertise. Wrong answers spread. Trust collapses. EC Power solution: verifiers earn EC Power; accurate verifiers become Authenticators; 3-vote convergence prevents manipulation.</p></div>
+  <div class="anti-card"><h4>❌ Premature Monetization — "Killing the Golden Goose"</h4><p>Community starts charging before trust is built. Users flee. EC Power solution: P1-P2 zero monetization; P3 light monetization pilot; P4 full commercialization. Free tier always fully functional.</p></div>
+  <div class="anti-card"><h4>❌ Quantity Over Quality — "The Spam Playground"</h4><p>Chasing daily post KPIs, tolerating meaningless spam. Professional community degrades into chat room. Quality users leave. EC Power solution: EC Power penalties for spam (-10/post); verification naturally filters low-quality content.</p></div>
+  <div class="anti-card good" style="margin-top:16px;"><h4>✅ EC Power's Flywheel Won't Stop — Because</h4><p>Every role has a "lose if I don't participate" motivation: Newbies can't solve problems without asking. Experts lose EC Power and reputation without answering. Verifiers can't become Authenticators without voting. <strong>Incentives are structurally bound, not goodwill-driven.</strong> That's the flywheel's ultimate insurance.</p></div>
+</div></section>
+
+<section class="section"><div class="section-inner">
+  <div style="background:var(--card);border:1px solid var(--border);border-radius:16px;padding:32px;text-align:center;">
+    <p style="font-size:14px;color:var(--t2);line-height:2;">
+      <strong style="color:var(--amber);">Layer 1</strong> keeps the community alive — daily ask, answer, verify<br>
+      <strong style="color:var(--blue);">Layer 2</strong> keeps the community growing — content assets compound over time<br>
+      <strong style="color:var(--accent2);">Layer 3</strong> keeps the community stable — elite gatekeepers, trust never breaks<br>
+      <strong style="color:var(--green);">Layer 4</strong> keeps the community scaling — network effects accelerate all flywheels<br><br>
+      <span style="font-size:16px;font-weight:700;color:var(--t1);">Four flywheels don't run independently —<br>they're nested dolls.<br>Each layer powers the one above.<br>Any layer's collapse stops the entire system.</span>
+    </p>
+  </div>
+</div></section>
+
+<section class="section cta-section"><div class="section-inner"><div class="cta-inner"><h2>Understand the Flywheel. Come Spin It.</h2><p>The community needs your first question, first answer, first verification.</p><a class="btn btn-primary" href="https://discord.gg/your-invite-link" target="_blank" rel="noopener" target="_blank">🚀 Join the Community</a></div></div></section>
+
+<footer class="footer"><div class="footer-inner"><div><div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;"><div class="nav-logo-icon">EC</div><span style="font-weight:700;color:var(--t1);font-size:16px;">EC Power</span></div><p style="font-size:13px;color:var(--t3);">The cross-border seller community</p></div><div class="footer-col"><h4>Navigate</h4><a href="index.html">Home</a><a href="about.html">About</a><a href="membership.html">Membership</a></div><div class="footer-col"><h4>Resources</h4><a href="rules.html">Rules</a><a href="faq.html">FAQ</a><a href="flywheel.html">Flywheel</a></div><div class="footer-col"><h4>Contact</h4><span>Discord: EC Power</span><span>hello@ecpower.com</span></div></div><div class="footer-bottom"><span>© 2026 EC Power. Built for cross-border sellers.</span><span>Made with 💜 by the community</span></div></footer>
+<script>window.addEventListener('scroll',()=>{const n=document.getElementById('nav');n.style.background=window.scrollY>20?'rgba(255,255,255,0.95)':'rgba(255,255,255,0.85)';n.style.boxShadow=window.scrollY>20?'0 1px 8px rgba(0,0,0,0.06)':'none';});</script>
+</body>
+</html>

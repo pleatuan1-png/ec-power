@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>社区规则 · EC Power</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F8F8FB;
+  --bg2: #F0F0F5;
+  --card: #FFFFFF;
+  --card2: #F5F5FA;
+  --border: rgba(0,0,0,0.06);
+  --border-strong: rgba(0,0,0,0.1);
+  --t1: #18181B;
+  --t2: #52525B;
+  --t3: #A1A1AA;
+  --accent: #7C3AED;
+  --accent2: #6D28D9;
+  --grad: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 50%, #6D28D9 100%);
+  --green: #16A34A; --green-bg: #ECFDF5;
+  --amber: #D97706; --amber-bg: #FFFBEB;
+  --red: #DC2626; --red-bg: #FEF2F2;
+  --blue: #2563EB; --blue-bg: #EFF6FF;
+  --purple: #7C3AED; --purple-bg: #F5F3FF;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', -apple-system, sans-serif;
+  background: var(--bg); color: var(--t2);
+  line-height: 1.6; -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.nav {
+  position: fixed; top:0; left:0; right:0; z-index:100;
+  background: rgba(255,255,255,0.85); backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-inner {
+  max-width: 1200px; margin:0 auto; padding:0 24px;
+  display:flex; align-items:center; justify-content:space-between; height:60px;
+}
+.nav-logo { display:flex; align-items:center; gap:10px; text-decoration:none; }
+.nav-logo-icon {
+  width:34px; height:34px; border-radius:10px;
+  background: var(--grad); display:flex; align-items:center;
+  justify-content:center; color:#fff; font-size:16px; font-weight:800;
+}
+.nav-logo-text { font-size:16px; font-weight:700; color:var(--t1); letter-spacing:-0.01em; }
+.nav-links { display:flex; align-items:center; gap:32px; }
+.nav-links a {
+  font-size:13px; font-weight:500; color:var(--t2); text-decoration:none; transition:color 0.15s;
+}
+.nav-links a:hover { color:var(--t1); }
+.nav-links a.active { color:var(--accent2); font-weight:600; }
+.nav-cta {
+  padding:8px 18px; border-radius:100px; font-size:13px; font-weight:600;
+  background: var(--grad); color:#fff; text-decoration:none;
+  transition: opacity 0.2s, transform 0.2s;
+}
+.nav-cta:hover { opacity:0.9; transform:translateY(-1px); }
+
+.page-header {
+  padding:120px 24px 56px; text-align:center;
+  background: radial-gradient(ellipse 60% 50% at 50% 30%, rgba(167,139,250,0.06) 0%, transparent 70%);
+}
+.page-header .badge {
+  display:inline-block; font-size:12px; font-weight:600; color:var(--accent2);
+  letter-spacing:0.06em; text-transform:uppercase;
+  background:rgba(167,139,250,0.1); padding:5px 16px; border-radius:100px;
+  margin-bottom:16px; border:1px solid rgba(167,139,250,0.2);
+}
+.page-header h1 {
+  font-size:clamp(28px, 5vw, 48px); font-weight:900; color:var(--t1);
+  letter-spacing:-0.04em; margin-bottom:12px;
+}
+.page-header h1 span { background:var(--grad); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+.page-header p { font-size:16px; color:var(--t3); max-width:600px; margin:0 auto; }
+
+.section { padding:64px 24px; }
+.section-alt { background:var(--bg2); }
+.section-inner { max-width:900px; margin:0 auto; }
+.section-label {
+  font-size:12px; font-weight:600; color:var(--accent2);
+  letter-spacing:0.06em; text-transform:uppercase; margin-bottom:10px;
+}
+.section-title {
+  font-size:clamp(24px, 3vw, 32px); font-weight:800; color:var(--t1);
+  letter-spacing:-0.03em; margin-bottom:12px;
+}
+.section-sub { font-size:16px; color:var(--t3); margin-bottom:40px; line-height:1.6; }
+
+/* ───── EC力 Table ───── */
+.ec-table-wrap { overflow-x:auto; margin:24px 0; border-radius:12px; border:1px solid var(--border); }
+.ec-table { width:100%; border-collapse:collapse; font-size:13px; }
+.ec-table thead th {
+  font-size:12px; font-weight:600; color:var(--t3); text-align:left;
+  padding:12px 16px; background:var(--card2); border-bottom:1px solid var(--border-strong);
+  text-transform:uppercase; letter-spacing:0.04em; white-space:nowrap;
+}
+.ec-table tbody td {
+  padding:12px 16px; border-bottom:1px solid var(--border); vertical-align:middle;
+  background:var(--card);
+}
+.ec-table tbody tr:last-child td { border-bottom:none; }
+.ec-table .reward { color:var(--green); font-weight:600; }
+.ec-table .cost { color:var(--red); font-weight:600; }
+.ec-table .info { color:var(--blue); font-weight:600; }
+
+/* ───── Alert ───── */
+.alert {
+  border-radius:12px; padding:16px 20px; margin:20px 0; font-size:14px; line-height:1.7;
+}
+.alert-title { font-weight:700; margin-bottom:6px; font-size:15px; }
+.alert-info { background:var(--purple-bg); color:var(--t1); border:1px solid rgba(124,58,237,0.2); }
+.alert-warning { background:var(--amber-bg); color:var(--t1); border:1px solid rgba(217,119,6,0.2); }
+.alert-danger { background:var(--red-bg); color:var(--t1); border:1px solid rgba(220,38,38,0.2); }
+
+/* ───── Rules Card ───── */
+.rules-card {
+  background:var(--card); border:1px solid var(--border);
+  border-radius:16px; padding:28px; margin-bottom:16px;
+}
+.rules-card h3 {
+  font-size:17px; font-weight:700; color:var(--t1); margin-bottom:6px;
+  display:flex; align-items:center; gap:10px;
+}
+.rules-card h3 .num {
+  width:28px; height:28px; border-radius:50%; flex-shrink:0;
+  display:flex; align-items:center; justify-content:center;
+  font-size:14px; font-weight:800; color:#fff; background:var(--grad);
+}
+.rules-card p { font-size:14px; color:var(--t2); line-height:1.8; }
+.rules-card ul { margin-top:10px; padding-left:20px; }
+.rules-card li { font-size:14px; color:var(--t2); line-height:2; }
+
+/* ───── Level Grid ───── */
+.level-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:24px 0; }
+@media(max-width:768px){ .level-grid{grid-template-columns:1fr 1fr;} }
+.level-item {
+  background:var(--card); border:1px solid var(--border);
+  border-radius:12px; padding:16px; text-align:center;
+}
+.level-item .lv { font-size:22px; font-weight:700; color:var(--t1); }
+.level-item .name { font-size:12px; color:var(--t3); margin:4px 0; }
+.level-item .range { font-size:12px; color:var(--accent2); font-weight:600; }
+
+/* ───── Quote Template ───── */
+.template-box {
+  background:var(--card); border:1px solid var(--border); border-left:3px solid var(--accent);
+  border-radius:0 12px 12px 0; padding:20px; margin:16px 0; font-family:monospace;
+}
+.template-box h4 { font-size:13px; font-weight:600; color:var(--t1); margin-bottom:8px; }
+.template-box code { font-size:13px; color:var(--t2); white-space:pre-wrap; line-height:1.8; display:block; }
+
+.cta-section {
+  background:var(--card2); border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border); text-align:center;
+}
+.cta-inner { max-width:700px; margin:0 auto; }
+.cta-inner h2 { font-size:clamp(22px,3vw,28px); font-weight:800; color:var(--t1); letter-spacing:-0.03em; margin-bottom:12px; }
+.cta-inner p { font-size:15px; color:var(--t3); margin-bottom:24px; }
+.btn {
+  padding:14px 28px; border-radius:100px; font-size:15px; font-weight:600;
+  text-decoration:none; transition:all 0.2s; display:inline-flex; align-items:center; gap:8px;
+}
+.btn-primary { background:var(--grad); color:#fff; }
+.btn-primary:hover { opacity:0.9; transform:translateY(-2px); box-shadow:0 8px 30px rgba(167,139,250,0.3); }
+
+.footer { padding:48px 24px 32px; }
+.footer-inner { max-width:1100px; margin:0 auto; display:flex; justify-content:space-between; flex-wrap:wrap; gap:32px; }
+.footer-col h4 { font-size:11px; font-weight:600; color:var(--t3); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:12px; }
+.footer-col a, .footer-col span { display:block; font-size:13px; color:var(--t2); text-decoration:none; margin-bottom:6px; }
+.footer-col a:hover { color:var(--t1); }
+.footer-bottom {
+  max-width:1100px; margin:40px auto 0; padding-top:20px;
+  border-top:1px solid var(--border); display:flex; justify-content:space-between;
+  flex-wrap:wrap; gap:12px; font-size:12px; color:var(--t3);
+}
+
+@keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+.anim { animation:fadeUp 0.6s ease both; }
+.anim-d1{animation-delay:0.1s} .anim-d2{animation-delay:0.2s} .anim-d3{animation-delay:0.3s}
+
+@media(max-width:768px){
+  .nav-links{display:none;}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="nav-logo" href="index.html">
+      <div class="nav-logo-icon">EC</div>
+      <span class="nav-logo-text">EC Power</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html#features">功能</a>
+      <a href="index.html#how">机制</a>
+      <a href="membership.html">会员</a>
+      <a href="rules.html" class="active">规则</a>
+      <a href="faq.html">FAQ</a>
+      <a href="about.html">关于</a>
+    </div>
+    <a class="nav-cta" href="index.html#join">加入社区</a>
+  </div>
+</nav>
+
+<section class="page-header">
+  <div class="badge anim">Community Rules</div>
+  <h1 class="anim anim-d1">社区<span>规则</span></h1>
+  <p class="anim anim-d2">规则不是限制，是保护——保护每一个愿意认真参与的人</p>
+</section>
+
+<!-- ═══════ EC力完整规则 ═══════ -->
+<section class="section">
+  <div class="section-inner">
+    <div class="section-label">EC Power System</div>
+    <h2 class="section-title">EC力 · 积分规则</h2>
+    <p class="section-sub">EC力（E-Commerce Power）是社区的核心货币。你在这里的一举一动，都在积累你的专业声望。</p>
+
+    <div class="ec-table-wrap">
+      <table class="ec-table">
+        <thead>
+          <tr><th>行为</th><th>适用角色</th><th>EC力变动</th><th>每日上限</th><th>说明</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>💬 提问</td><td>全员</td><td class="cost">−5 EC力</td><td>—</td><td>每日首问免费，超出扣分防止灌水</td></tr>
+          <tr><td>✍️ 回答</td><td>达人及以上（Lv.5+）</td><td class="reward">+10 EC力</td><td>50/天</td><td>基础回答奖励</td></tr>
+          <tr><td>✅ 回答被采纳</td><td>达人及以上</td><td class="reward">+30 EC力</td><td>无上限</td><td>提问者采纳或被验证通过</td></tr>
+          <tr><td>🔍 验证回答</td><td>Lv.5+</td><td class="info">+5 EC力</td><td>25/天</td><td>对回答投票「已验证/存疑/需补充」</td></tr>
+          <tr><td>🎯 验证准确</td><td>Lv.5+</td><td class="reward">+15 EC力</td><td>无上限</td><td>验证结果被多数确认</td></tr>
+          <tr><td>📝 发布经验帖</td><td>Lv.3+</td><td class="reward">+20 EC力</td><td>40/天</td><td>原创选品/运营/供应链干货</td></tr>
+          <tr><td>⭐ 帖子被精选</td><td>Lv.3+</td><td class="reward">+50 EC力</td><td>无上限</td><td>管理员审核加精</td></tr>
+          <tr><td>📅 每日签到</td><td>全员</td><td class="reward">+2 EC力</td><td>1/天</td><td>连续签到有额外加成</td></tr>
+          <tr><td>👥 邀请好友</td><td>全员</td><td class="reward">+20 EC力</td><td>100/天</td><td>好友注册并完成首问</td></tr>
+          <tr><td>⚠️ 违规被举报</td><td>全员</td><td class="cost">−50 EC力</td><td>—</td><td>广告、灌水、虚假信息</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="alert alert-info">
+      <div class="alert-title">💡 积分设计原则</div>
+      提问有成本但首问免费（不给新手设太高门槛）；回答与验证形成闭环，双方都受益；内容贡献权重最高，鼓励深度输出而非灌水。
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ 等级体系 ═══════ -->
+<section class="section section-alt">
+  <div class="section-inner">
+    <div class="section-label">Level System</div>
+    <h2 class="section-title">8级等级体系</h2>
+    <p class="section-sub">从入门到精通，每个阶段都有明确的成长路径和权益解锁</p>
+
+    <div class="ec-table-wrap">
+      <table class="ec-table">
+        <thead>
+          <tr><th>等级</th><th>称号</th><th>EC力区间</th><th>解锁权益</th><th>角色定位</th></tr>
+        </thead>
+        <tbody>
+          <tr><td style="color:var(--t3);font-weight:700;">Lv.1</td><td>🌱 电商小白</td><td>0 – 50</td><td>每日1次免费提问</td><td>新手</td></tr>
+          <tr><td style="color:var(--t3);font-weight:700;">Lv.2</td><td>🌿 初入江湖</td><td>51 – 150</td><td>可发布评论</td><td>新手</td></tr>
+          <tr><td style="color:var(--t3);font-weight:700;">Lv.3</td><td>📚 学有所成</td><td>151 – 300</td><td>可发布经验帖</td><td>新手→达人</td></tr>
+          <tr><td style="color:var(--t3);font-weight:700;">Lv.4</td><td>⚔️ 实战先锋</td><td>301 – 500</td><td>可参与悬赏问答</td><td>新手→达人</td></tr>
+          <tr><td style="color:var(--blue);font-weight:700;">Lv.5</td><td>⭐ 认证达人</td><td>501 – 800</td><td>可回答 + 可验证</td><td>达人</td></tr>
+          <tr><td style="color:var(--blue);font-weight:700;">Lv.6</td><td>💎 资深达人</td><td>801 – 1500</td><td>帖子优先展示</td><td>达人</td></tr>
+          <tr><td style="color:var(--blue);font-weight:700;">Lv.7</td><td>👑 行业专家</td><td>1501 – 3000</td><td>首页推荐位</td><td>达人</td></tr>
+          <tr><td style="color:var(--red);font-weight:700;">Lv.8</td><td>🔥 电商大神</td><td>3000+</td><td>付费咨询 + 私域引流</td><td>大神</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ 行为准则 ═══════ -->
+<section class="section">
+  <div class="section-inner">
+    <div class="section-label">Code of Conduct</div>
+    <h2 class="section-title">行为准则</h2>
+    <p class="section-sub">三条红线，触犯即罚；三次严重违规，永久封禁</p>
+
+    <div class="rules-card">
+      <h3><span class="num">1</span>禁止广告与自我推销</h3>
+      <p>未经许可，不得在任何公开频道发布代运营、刷单、培训课程、物流货代等服务广告。资源对接请走「🤝 资源对接」专区，且需标注「合作推广」标签。</p>
+      <ul>
+        <li>首次违规：删帖 + 警告 + <span class="cost">−20 EC力</span></li>
+        <li>二次违规：禁言7天 + <span class="cost">−100 EC力</span></li>
+        <li>三次违规：永久封禁</li>
+      </ul>
+    </div>
+
+    <div class="rules-card">
+      <h3><span class="num">2</span>禁止虚假与误导信息</h3>
+      <p>不得发布虚假数据、捏造的「成功案例」、夸大产品效果的宣传内容。所有经验分享应基于真实操作经历。</p>
+      <ul>
+        <li>首次违规：删帖 + <span class="cost">−50 EC力</span></li>
+        <li>二次违规：降级处理 + <span class="cost">−200 EC力</span></li>
+        <li>三次违规：永久封禁 + 公开通报</li>
+      </ul>
+    </div>
+
+    <div class="rules-card">
+      <h3><span class="num">3</span>禁止人身攻击与灌水</h3>
+      <p>尊重每一位社区成员。禁止辱骂、歧视、恶意嘲讽。禁止无意义刷屏、重复发帖、纯表情回复。</p>
+      <ul>
+        <li>灌水：删帖 + <span class="cost">−10 EC力/条</span></li>
+        <li>人身攻击：禁言14天 + <span class="cost">−100 EC力</span></li>
+        <li>严重或屡犯：永久封禁</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ 提问模板 ═══════ -->
+<section class="section section-alt">
+  <div class="section-inner">
+    <div class="section-label">Question Templates</div>
+    <h2 class="section-title">提问模板</h2>
+    <p class="section-sub">好的问题才能得到好的回答。使用以下模板，提高你的被回答率。</p>
+
+    <div class="template-box">
+      <h4>📋 运营诊断类</h4>
+      <code>【类目】家居厨房 / 宠物用品 / ...
+【ASIN】（如需保密可不填，但会降低诊断精度）
+【问题描述】我的Listing转化率从15%降到了8%，持续了2周
+【已尝试方案】调整了主图顺序，优化了五点描述，开了自动广告
+【数据】CPC $1.20, CTR 0.4%, CVR 8%, ACOS 35%
+【期望】想确认是主图问题还是关键词精准度问题</code>
+    </div>
+
+    <div class="template-box">
+      <h4>🔍 选品评估类</h4>
+      <code>【品类】宠物饮水机替换滤芯
+【价格区间】$9.99 – $19.99
+【竞品分析】Top 3竞品ASIN: XXX, XXX, XXX；月均销量约800单
+【我的优势】1688工厂直供，成本$1.2/pc vs 竞品估计$1.8/pc
+【顾虑】类目评论壁垒高，头部Listing 5000+ reviews
+【问题】这个品类还值不值得进？如果进应该用什么策略？</code>
+    </div>
+
+    <div class="template-box">
+      <h4>🏭 供应链咨询类</h4>
+      <code>【产品类型】硅胶厨房手套
+【目标月量】3000件
+【工厂阶段】已联系3家1688工厂，报价差异大
+【问题】A厂$1.2/pc、B厂$0.9/pc、C厂$0.7/pc，差价大的原因是什么？
+【补充】是否需要实地验厂？验厂要注意哪些点？</code>
+    </div>
+
+    <div class="template-box">
+      <h4>💰 财务成本类</h4>
+      <code>【产品售价】$24.99
+【采购成本】$3.5/pc（含1688采购+国内物流）
+【头程物流】$1.2/pc（海运拼柜）
+【FBA费用】$5.8/pc（标准大件）
+【广告费占比】当前ACOS 28%
+【问题】这个成本结构下净利润率只有12%，有没有优化空间？</code>
+    </div>
+
+    <div class="alert alert-warning">
+      <div class="alert-title">⚠️ 提问避坑指南</div>
+      <strong>不要这样问：</strong>「怎么做亚马逊？」「什么产品好卖？」「怎么赚钱？」—— 问题太宽泛没人能回答。<br>
+      <strong>应该这样问：</strong>给出具体的类目、数据、已尝试方案、明确你卡在哪里。越具体的问题，得到的答案越精准。
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ 验证机制 ═══════ -->
+<section class="section">
+  <div class="section-inner">
+    <div class="section-label">Verification</div>
+    <h2 class="section-title">验证机制说明</h2>
+    <p class="section-sub">社区答案的「质量守门人」——让假大神无处遁形</p>
+
+    <div class="rules-card">
+      <h3><span class="num">✓</span>验证流程</h3>
+      <p>
+        ① 任何人在「🎓 新人问答」提问<br>
+        ② Lv.5+ 达人回答<br>
+        ③ 其他 Lv.5+ 会员对回答进行投票：<strong>✅ 已验证</strong> / <strong>❓ 存疑</strong> / <strong>➕ 需补充</strong><br>
+        ④ 投票收敛后（至少3票），标记最终状态<br>
+        ⑤ 被验证通过的答案，回答者 <span class="reward">+30 EC力</span>，验证准确的投票者 <span class="reward">+15 EC力</span>
+      </p>
+    </div>
+
+    <div class="rules-card">
+      <h3><span class="num">🎖</span>验证者升级路径</h3>
+      <p>
+        验证准确率 ≥ 70% 且验证次数 ≥ 50 → 获得「认证鉴定师」专属角色<br>
+        认证鉴定师的投票权重 ×2，且享有优先验证权<br>
+        验证者也是被验证的——你的每一次投票，都在影响你自己的EC力
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="section cta-section">
+  <div class="section-inner">
+    <div class="cta-inner">
+      <h2>规则清晰，才能玩得开心</h2>
+      <p>了解规则后，来社区发第一个帖子吧</p>
+      <a class="btn btn-primary" href="https://discord.gg/your-invite-link" target="_blank" rel="noopener" target="_blank">🚀 进入社区</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+        <div class="nav-logo-icon">EC</div>
+        <span style="font-weight:700;color:var(--t1);font-size:16px;">EC Power</span>
+      </div>
+      <p style="font-size:13px;color:var(--t3);">跨境电商人的互助社区</p>
+    </div>
+    <div class="footer-col">
+      <h4>导航</h4>
+      <a href="index.html">首页</a>
+      <a href="about.html">关于我们</a>
+      <a href="membership.html">会员体系</a>
+    </div>
+    <div class="footer-col">
+      <h4>资源</h4>
+      <a href="rules.html">社区规则</a>
+      <a href="faq.html">常见问题</a>
+      <a href="https://discord.com" target="_blank">Discord 平台</a>
+    </div>
+    <div class="footer-col">
+      <h4>联系</h4>
+      <span>Discord: EC Power</span>
+      <span>邮箱: hello@ecpower.com</span>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 EC Power. Built for cross-border sellers.</span>
+    <span>Made with 💜 by the community</span>
+  </div>
+</footer>
+
+<script>
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('nav');
+  nav.style.background = window.scrollY > 20 ? 'rgba(255,255,255,0.95)' : 'rgba(255,255,255,0.85)';
+  nav.style.boxShadow = window.scrollY > 20 ? '0 1px 8px rgba(0,0,0,0.06)' : 'none';
+});
+</script>
+</body>
+</html>

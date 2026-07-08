@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Promotion Kit · EC Power</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F8F8FB; --bg2: #F0F0F5; --card: #FFFFFF; --card2: #F5F5FA;
+  --border: rgba(0,0,0,0.06); --border-strong: rgba(0,0,0,0.1);
+  --t1: #18181B; --t2: #52525B; --t3: #A1A1AA;
+  --accent: #7C3AED; --accent2: #6D28D9;
+  --grad: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 50%, #6D28D9 100%);
+  --green: #16A34A; --amber: #D97706; --blue: #2563EB; --purple-bg: #F5F3FF;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: 'Inter', -apple-system, sans-serif; background: var(--bg); color: var(--t2); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+
+.nav { position: fixed; top:0; left:0; right:0; z-index:100; background: rgba(255,255,255,0.85); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); }
+.nav-inner { max-width: 1200px; margin:0 auto; padding:0 24px; display:flex; align-items:center; justify-content:space-between; height:60px; }
+.nav-logo { display:flex; align-items:center; gap:10px; text-decoration:none; }
+.nav-logo-icon { width:34px; height:34px; border-radius:10px; background: var(--grad); display:flex; align-items:center; justify-content:center; color:#fff; font-size:16px; font-weight:800; }
+.nav-logo-text { font-size:16px; font-weight:700; color:var(--t1); }
+.nav-links { display:flex; align-items:center; gap:32px; }
+.nav-links a { font-size:13px; font-weight:500; color:var(--t2); text-decoration:none; }
+.nav-links a:hover { color:var(--t1); }
+.nav-cta { padding:8px 18px; border-radius:100px; font-size:13px; font-weight:600; background: var(--grad); color:#fff; text-decoration:none; }
+
+.page-header { padding:120px 24px 56px; text-align:center; background: radial-gradient(ellipse 60% 50% at 50% 30%, rgba(167,139,250,0.06) 0%, transparent 70%); }
+.page-header .badge { display:inline-block; font-size:12px; font-weight:600; color:var(--accent2); letter-spacing:0.06em; text-transform:uppercase; background:rgba(167,139,250,0.1); padding:5px 16px; border-radius:100px; margin-bottom:16px; border:1px solid rgba(167,139,250,0.2); }
+.page-header h1 { font-size:clamp(28px,5vw,48px); font-weight:900; color:var(--t1); letter-spacing:-0.04em; margin-bottom:12px; }
+.page-header h1 span { background:var(--grad); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+.page-header p { font-size:16px; color:var(--t3); max-width:600px; margin:0 auto; }
+
+.section { padding:64px 24px; } .section-alt { background:var(--bg2); }
+.section-inner { max-width:900px; margin:0 auto; }
+.section-label { font-size:12px; font-weight:600; color:var(--accent2); letter-spacing:0.06em; text-transform:uppercase; margin-bottom:10px; }
+.section-title { font-size:clamp(24px,3vw,32px); font-weight:800; color:var(--t1); letter-spacing:-0.03em; margin-bottom:12px; }
+.section-sub { font-size:16px; color:var(--t3); margin-bottom:40px; line-height:1.6; }
+
+.copy-card { background:var(--card); border:1px solid var(--border); border-radius:16px; overflow:hidden; margin-bottom:20px; }
+.copy-card-header { padding:16px 24px; background:var(--card2); border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+.copy-card-title { font-size:16px; font-weight:700; color:var(--t1); }
+.copy-card-badge { font-size:12px; font-weight:600; padding:4px 12px; border-radius:100px; }
+.copy-card-body { padding:24px; }
+.copy-box { background:var(--card2); border:1px solid var(--border); border-radius:12px; padding:24px; font-size:15px; color:var(--t1); line-height:1.9; white-space:pre-wrap; font-family:inherit; }
+.copy-box h5 { font-size:16px; font-weight:700; margin:16px 0 8px; }
+.copy-box h5:first-child { margin-top:0; }
+.copy-box ul { padding-left:20px; margin:8px 0; }
+.copy-box .highlight { color:var(--accent2); font-weight:600; }
+.copy-box hr { border:none; border-top:1px dashed var(--border); margin:16px 0; }
+.copy-actions { padding:16px 24px; border-top:1px solid var(--border); display:flex; gap:8px; flex-wrap:wrap; }
+.btn-sm { padding:8px 16px; border-radius:8px; font-size:12px; font-weight:600; border:1px solid var(--border); background:var(--card); color:var(--t2); cursor:pointer; font-family:inherit; }
+.btn-sm:hover { background:var(--card2); }
+.btn-sm.copy-btn { background:var(--accent); color:#fff; border-color:var(--accent); }
+.copy-toast { position:fixed; bottom:30px; left:50%; transform:translateX(-50%); background:var(--t1); color:#fff; padding:12px 24px; border-radius:100px; font-size:14px; font-weight:500; opacity:0; transition:opacity 0.3s; z-index:999; }
+.copy-toast.show { opacity:1; }
+
+.channel-tag { display:inline-block; font-size:10px; font-weight:600; padding:2px 8px; border-radius:4px; }
+.ct-discord{background:#5865F2;color:#fff} .ct-twitter{background:#1DA1F2;color:#fff} .ct-reddit{background:#FF4500;color:#fff} .ct-email{background:var(--amber);color:#fff}
+
+.cta-section { background:var(--card2); border-top:1px solid var(--border); border-bottom:1px solid var(--border); text-align:center; }
+.cta-inner { max-width:700px; margin:0 auto; }
+.cta-inner h2 { font-size:clamp(22px,3vw,28px); font-weight:800; color:var(--t1); margin-bottom:12px; }
+.cta-inner p { font-size:15px; color:var(--t3); margin-bottom:24px; }
+.btn { padding:14px 28px; border-radius:100px; font-size:15px; font-weight:600; text-decoration:none; display:inline-flex; align-items:center; gap:8px; }
+.btn-primary { background:var(--grad); color:#fff; }
+.btn-primary:hover { opacity:0.9; transform:translateY(-2px); box-shadow:0 8px 30px rgba(167,139,250,0.3); }
+
+.footer { padding:48px 24px 32px; }
+.footer-inner { max-width:1100px; margin:0 auto; display:flex; justify-content:space-between; flex-wrap:wrap; gap:32px; }
+.footer-col h4 { font-size:11px; font-weight:600; color:var(--t3); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:12px; }
+.footer-col a, .footer-col span { display:block; font-size:13px; color:var(--t2); text-decoration:none; margin-bottom:6px; }
+.footer-bottom { max-width:1100px; margin:40px auto 0; padding-top:20px; border-top:1px solid var(--border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; font-size:12px; color:var(--t3); }
+
+@keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+.anim { animation:fadeUp 0.6s ease both; } .anim-d1{animation-delay:0.1s} .anim-d2{animation-delay:0.2s}
+@media(max-width:768px){ .nav-links{display:none;} }
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav"><div class="nav-inner"><a class="nav-logo" href="index.html"><div class="nav-logo-icon">EC</div><span class="nav-logo-text">EC Power</span></a><div class="nav-links"><a href="index.html">Home</a><a href="membership.html">Membership</a><a href="rules.html">Rules</a><a href="faq.html">FAQ</a><a href="about.html">About</a></div><a class="nav-cta" href="landing.html#join">Join Free</a></div></nav>
+
+<section class="page-header"><div class="badge anim">Promotion Kit</div><h1 class="anim anim-d1">External <span>Promotion</span> Copy</h1><p class="anim anim-d2">Multi-platform, ready-to-paste content for spreading the word</p></section>
+
+<section class="section"><div class="section-inner">
+  <div class="section-label">Core Copy</div><h2 class="section-title">Brand Positioning</h2>
+  <div class="copy-card"><div class="copy-card-header"><span class="copy-card-title">📌 One-Liner</span><span class="copy-card-badge">Universal</span></div><div class="copy-card-body"><div class="copy-box">EC Power — The cross-border seller community that doesn't suck. Newbies ask boldly. Experts share proudly. Members verify rigorously. Zero bullshit.</div></div></div>
+  <div class="copy-card"><div class="copy-card-header"><span class="copy-card-title">📝 Three-Part Intro</span><span class="copy-card-badge">Website / Bio</span></div><div class="copy-card-body"><div class="copy-box"><h5>🔺 What We Are</h5>EC Power is a mutual-help community built by cross-border sellers, for cross-border sellers. No courses. No review manipulation. No farming. One thing: making e-commerce knowledge flow with dignity.<h5>🔺 How We Work</h5>The community runs on a <span class="highlight">Triangle Incentive Flywheel</span>: Newbies Ask → Experts Answer → Members Verify. Every interaction earns "EC Power" — the community currency that determines your level, perks, and influence.<h5>🔺 What You Get</h5>• Newbies: 1 free question/day, 8 zones covering the full workflow, structured question templates<br>• Experts: Earn EC Power for quality answers — redeemable for pins, features, private traffic, and paid consulting<br>• Everyone: A clean, professional, human community. No ads. No grifters.</div></div></div>
+</div></section>
+
+<section class="section section-alt"><div class="section-inner">
+  <div class="section-label">Channel Copy</div><h2 class="section-title">Multi-Platform Copy</h2>
+  <div class="copy-card"><div class="copy-card-header"><span class="copy-card-title">🐦 Twitter / X</span><span class="copy-card-badge"><span class="channel-tag ct-twitter">Twitter</span></span></div><div class="copy-card-body"><div class="copy-box">Tired of Amazon seller groups filled with ads and fake gurus?
+
+We built EC Power — a cross-border seller community that actually works:
+
+🔺 Newbies ask → Experts answer → Community verifies
+💎 Earn "EC Power" points for quality contributions
+🆓 100% free to join
+🎯 8 content zones covering the full Amazon workflow
+
+No courses. No spam. Just sellers helping sellers.
+
+Join us on Discord 👉 [invite link]</div></div></div>
+  <div class="copy-card"><div class="copy-card-header"><span class="copy-card-title">🤖 Discord Server Promo</span><span class="copy-card-badge"><span class="channel-tag ct-discord">Discord</span></span></div><div class="copy-card-body"><div class="copy-box">🚀 <span class="highlight">EC Power · The Cross-Border Seller Community</span>
+
+Still struggling with:
+• CPC tuning — no one to help analyze
+• Finding reliable factories among hundreds on 1688
+• Listing CVR stuck with no diagnosis
+• Finding a trustworthy freight forwarder in a sea of ads
+
+Come to EC Power. It's different.
+
+✅ <span class="highlight">Verification System</span> — Every answer voted ✅ Verified / ❓ Doubtful / ➕ Needs More
+✅ <span class="highlight">EC Power Points</span> — Earn points for answering, redeem for pins, features, consulting access
+✅ <span class="highlight">8 Content Zones</span> — Research, Ops, Supply Chain, Finance, Newbie Q&A, Case Studies, Tools, Network
+✅ <span class="highlight">100% Free</span> — First question free every day, zero barrier to entry
+
+No courses. No spam. No bullshit.
+
+🔗 Join: [Discord invite link]</div></div></div>
+  <div class="copy-card"><div class="copy-card-header"><span class="copy-card-title">📕 Reddit</span><span class="copy-card-badge"><span class="channel-tag ct-reddit">Reddit</span></span></div><div class="copy-card-body"><div class="copy-box"><span class="highlight">[Community Launch] EC Power — A Cross-Border Seller Community with Built-in Quality Verification</span>
+
+Hey r/AmazonSeller — sharing something we've been building.
+
+After years of frustration with seller groups (ads everywhere, fake success stories, no real help), we built a community that solves the trust problem.
+
+<span class="highlight">How it works:</span>
+1. New sellers ask structured questions (1 free/day)
+2. Experienced sellers answer and earn "EC Power" points
+3. Other Lv.5+ members verify answers with ✅ Verified / ❓ Doubtful / ➕ Needs More
+
+Every answer gets a quality stamp. Fake gurus get exposed fast.
+
+<span class="highlight">What's inside:</span>
+• 8 content zones covering the full Amazon workflow
+• EC Power point system with 8 levels and redeemable rewards
+• 100% free — paid tiers come later (Phase 3), free tier always remains fully functional
+
+We're in cold start on Discord. If you're an Amazon seller who wants real help and real community, come check it out.
+
+👉 Discord: [invite link]</div></div></div>
+  <div class="copy-card"><div class="copy-card-header"><span class="copy-card-title">📧 EDM / Email</span><span class="copy-card-badge"><span class="channel-tag ct-email">Email</span></span></div><div class="copy-card-body"><div class="copy-box"><span style="font-size:14px;color:var(--t3);">Subject: A cross-border seller community that actually works — EC Power invites you</span><hr>Hi [Name],
+
+I'm the founder of EC Power. We're building a mutual-help community for cross-border (especially Amazon) sellers, and I'd love for you to check it out.
+
+<span class="highlight">The short version:</span>
+Existing seller groups are 90% ads and courses, 10% actual help. We're flipping that ratio.
+
+EC Power runs on a <span class="highlight">Triangle Incentive Flywheel</span> — Newbies Ask → Experts Answer → Members Verify. Every answer gets voted on for quality. Fake gurus can't survive. Real contributors earn "EC Power" points they can redeem for features, private traffic, and paid consulting eligibility.
+
+<span class="highlight">What we have right now:</span>
+• 8 content zones covering every step of the Amazon journey
+• EC Power points system: 8 levels from Newbie to Master
+• Verification mechanism: Lv.5+ members vote on answer quality
+• 100% free — no courses, no spam, no bullshit
+
+<span class="highlight">Why I'm reaching out:</span>
+If you have hands-on Amazon experience, we'd love to have you as one of our <span class="highlight">Founding Masters</span> — helping seed the community with quality content and expertise. Founding Masters get a permanent exclusive badge, 1.5× EC Power multiplier, and early access to all monetization channels.
+
+If you're just starting out on Amazon — this is exactly where you should be. One free question every day. Real answers from real sellers.
+
+👉 <span class="highlight">Join on Discord</span>: [invite link]
+
+Even if it's just to browse and see if it fits. No pressure.
+
+— EC Power Team</div></div></div>
+  <div class="copy-card"><div class="copy-card-header"><span class="copy-card-title">✉️ Seed Expert DM</span><span class="copy-card-badge">1-on-1</span></div><div class="copy-card-body"><div class="copy-box">[Name], I've always respected your work in [their niche].
+
+I'm building EC Power — a cross-border seller community that works differently. Core mechanism: <span class="highlight">Newbies Ask → Experts Answer → Members Verify</span>. Every answer gets voted for quality. Fake gurus can't survive. Real contributors earn points they can redeem for homepage features, private traffic, and paid consulting access.
+
+We're in cold start, and I want to invite you as one of <span class="highlight">20 Founding Masters</span>. No commitment — just drop by when you can, answer a few questions, share some insights. Founding Masters get a permanent exclusive badge.
+
+Interested? I'll send the Discord link. Not interested? Totally fine — still friends 🤝</div></div></div>
+</div></section>
+
+<section class="section"><div class="section-inner">
+  <div class="section-label">Social Media Plan</div><h2 class="section-title">Ongoing Content Strategy (Phase 3+)</h2>
+  <div class="copy-card"><div class="copy-card-header"><span class="copy-card-title">📱 Content Pillars</span><span class="copy-card-badge">Twitter / Reddit / LinkedIn</span></div><div class="copy-card-body"><div class="copy-box"><h5>Pillar 1: Curated Q&A Highlights (2x/week)</h5>Extract high-quality Q&As from the community. Post as screenshots or text. Example: "A seller in our community asked: how to adjust ad strategy for pet water fountains during peak season? 3 Masters answered — here's the breakdown 👇"<h5>Pillar 2: Amazon Operations Insights (1x/week)</h5>Counter-intuitive tips from community experience. Short and punchy. Example: "Amazon ad ACOS isn't 'the lower the better.' Below 15% means your bids are too conservative — you're missing high-conversion traffic. The sweet spot is 20-35%."<h5>Pillar 3: Transparent Community Reports (1x/month)</h5>Publish monthly community data: registered users, Q&A match rate, hottest zones, EC Power leaderboard. Example: "EC Power June stats: 287 registered users, 68% Q&A match rate, hottest zone: Product Research (42 posts/week). EC Power MVP of the month: @username"<h5>Pillar 4: Member Testimonials (as available)</h5>Real feedback from real members. Screenshots or quotes. Example: "One member said: 'Posted a listing CVR question and got 4 answers in 3 days, 2 verified. This is the most reliable seller community I've found.'"</div></div></div>
+</div></section>
+
+<section class="section cta-section"><div class="section-inner"><div class="cta-inner"><h2>Copy Ready. Go Spread the Word.</h2><p>All copy above is ready to use. Start your first wave of promotion.</p><a class="btn btn-primary" href="https://discord.gg/your-invite-link" target="_blank" rel="noopener" target="_blank">🚀 Join Community</a></div></div></section>
+
+<footer class="footer"><div class="footer-inner"><div><div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;"><div class="nav-logo-icon">EC</div><span style="font-weight:700;color:var(--t1);font-size:16px;">EC Power</span></div><p style="font-size:13px;color:var(--t3);">The cross-border seller community</p></div><div class="footer-col"><h4>Navigate</h4><a href="index.html">Home</a><a href="about.html">About</a><a href="membership.html">Membership</a></div><div class="footer-col"><h4>Resources</h4><a href="rules.html">Rules</a><a href="faq.html">FAQ</a><a href="promotion.html">Promo Kit</a></div><div class="footer-col"><h4>Contact</h4><span>Discord: EC Power</span><span>hello@ecpower.com</span></div></div><div class="footer-bottom"><span>© 2026 EC Power. Built for cross-border sellers.</span><span>Made with 💜 by the community</span></div></footer>
+
+<div class="copy-toast" id="copyToast">✅ Copied to clipboard</div>
+<script>
+document.querySelectorAll('.copy-box').forEach(box=>{const card=box.closest('.copy-card');if(!card)return;const actions=card.querySelector('.copy-actions');if(!actions)return;const btn=document.createElement('button');btn.className='btn-sm copy-btn';btn.textContent='📋 Copy';btn.addEventListener('click',()=>{navigator.clipboard.writeText(box.innerText).then(()=>{const toast=document.getElementById('copyToast');toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),2000);});});actions.appendChild(btn);});
+window.addEventListener('scroll',()=>{const n=document.getElementById('nav');n.style.background=window.scrollY>20?'rgba(255,255,255,0.95)':'rgba(255,255,255,0.85)';n.style.boxShadow=window.scrollY>20?'0 1px 8px rgba(0,0,0,0.06)':'none';});
+</script>
+</body>
+</html>

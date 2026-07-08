@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+    <html lang="zh-CN">
+    <head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EC Power · 社区大厅</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+    :root{--bg:#F5F5F8;--card:#FFF;--card2:#FAFAFC;--border:rgba(0,0,0,0.05);--border-strong:rgba(0,0,0,0.08);--t1:#18181B;--t2:#3F3F46;--t3:#A1A1AA;--accent:#7C3AED;--accent-bg:rgba(124,58,237,0.06);--accent-bg2:rgba(124,58,237,0.12);--green:#16A34A;--green-bg:rgba(22,163,74,0.07);--amber:#D97706;--amber-bg:rgba(217,119,6,0.07);--red:#DC2626;--blue:#2563EB;--blue-bg:rgba(37,99,235,0.07);--grad:linear-gradient(135deg,#8B5CF6,#7C3AED,#6D28D9)}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Inter',-apple-system,sans-serif;background:var(--bg);color:var(--t2);line-height:1.5;-webkit-font-smoothing:antialiased}
+    body::before{content:'';position:fixed;top:0;left:0;right:0;height:320px;background:linear-gradient(180deg,rgba(124,58,237,0.03)0%,transparent 100%);pointer-events:none;z-index:0}
+    .top-nav{position:sticky;top:0;z-index:100;backdrop-filter:blur(20px);background:rgba(255,255,255,0.78);border-bottom:1px solid var(--border);padding:0 24px;height:56px;display:flex;align-items:center;justify-content:space-between}
+    .nav-brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;color:var(--accent);text-decoration:none}
+    .nav-brand .dot{width:10px;height:10px;border-radius:50%;background:var(--grad)}
+    .nav-links{display:flex;gap:24px;align-items:center}
+    .nav-links a{font-size:14px;color:var(--t2);text-decoration:none;font-weight:500;padding:6px 0;border-bottom:2px solid transparent;transition:all .15s}
+    .nav-links a:hover,.nav-links a.active{color:var(--accent);border-bottom-color:var(--accent)}
+    .main-w{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:24px;display:grid;grid-template-columns:1fr 300px;gap:20px}
+    .main-c{display:flex;flex-direction:column;gap:16px}
+    .sidebar{display:flex;flex-direction:column;gap:16px}
+
+    .stats-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+    .stat-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px 18px;display:flex;align-items:center;gap:12px}
+    .stat-icon{width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+    .stat-icon.p{background:var(--accent-bg);color:var(--accent)}
+    .stat-icon.g{background:var(--green-bg);color:var(--green)}
+    .stat-icon.b{background:var(--blue-bg);color:var(--blue)}
+    .stat-icon.a{background:var(--amber-bg);color:var(--amber)}
+    .stat-val{font-size:20px;font-weight:700;color:var(--t1)}
+    .stat-label{font-size:11px;color:var(--t3)}
+
+    .q-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;cursor:pointer;transition:all .15s}
+    .q-card:hover{border-color:var(--accent);box-shadow:0 4px 16px rgba(124,58,237,0.06)}
+    .q-top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+    .q-avatar{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;flex-shrink:0}
+    .q-user{font-size:12px;font-weight:600;color:var(--t1)}
+    .q-level{font-size:10px;color:var(--t3);padding:1px 6px;border-radius:4px;background:var(--bg)}
+    .q-cat{display:inline-flex;padding:2px 8px;border-radius:100px;font-size:10px;font-weight:600;margin-left:6px}
+    .q-cat.p{background:var(--accent-bg);color:var(--accent)}
+    .q-cat.g{background:var(--green-bg);color:var(--green)}
+    .q-cat.a{background:var(--amber-bg);color:var(--amber)}
+    .q-cat.b{background:var(--blue-bg);color:var(--blue)}
+    .q-time{font-size:11px;color:var(--t3);margin-left:auto}
+    .q-title{font-size:14px;font-weight:600;color:var(--t1);line-height:1.45;margin-bottom:4px}
+    .q-preview{font-size:12px;color:var(--t3);overflow:hidden;margin-bottom:10px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+    .q-footer{display:flex;align-items:center;gap:16px;font-size:11px;color:var(--t3)}
+    .q-ec{font-size:10px;color:var(--accent);font-weight:600;margin-left:auto}
+    .q-status{font-size:11px}.q-status.ok{color:var(--green);font-weight:600}.q-status.wait{color:var(--amber)}
+
+    .r-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px}
+    .r-title{font-size:13px;font-weight:700;color:var(--t1);margin-bottom:12px}
+    .hot-item{display:flex;align-items:flex-start;gap:8px;padding:8px 0;border-bottom:1px solid var(--border);cursor:pointer}
+    .hot-item:last-child{border-bottom:none}
+    .hot-item:hover .hot-title{color:var(--accent)}
+    .hot-rank{width:20px;height:20px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;margin-top:1px}
+    .hot-rank.t{background:var(--accent-bg);color:var(--accent)}
+    .hot-rank.n{background:var(--bg);color:var(--t3)}
+    .hot-title{font-size:12px;font-weight:500;color:var(--t1);line-height:1.4}
+    .hot-meta{font-size:10px;color:var(--t3);margin-top:2px}
+
+    .ex-row{display:flex;align-items:center;gap:8px;padding:6px 0}
+    .ex-avatar{width:26px;height:26px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff;position:relative;flex-shrink:0}
+    .ex-online{position:absolute;bottom:-1px;right:-1px;width:8px;height:8px;background:var(--green);border-radius:50%;border:2px solid var(--card)}
+    .ex-name{font-size:12px;font-weight:500;color:var(--t1)}
+    .ex-ec{margin-left:auto;font-size:11px;font-weight:600;color:var(--accent)}
+
+    .feed-tabs{display:flex;gap:4px;background:var(--card);border-radius:10px;padding:3px;border:1px solid var(--border);margin-bottom:14px}
+    .feed-tab{padding:6px 14px;border-radius:8px;font-size:12px;font-weight:500;border:none;background:none;color:var(--t3);cursor:pointer;transition:all .12s}
+    .feed-tab.active{background:var(--accent);color:#fff}
+
+    .ev-item{padding:8px 0;border-bottom:1px solid var(--border);cursor:pointer}
+    .ev-item:last-child{border-bottom:none}
+    .ev-date{font-size:10px;font-weight:600;color:var(--accent);margin-bottom:2px}
+    .ev-title{font-size:12px;font-weight:500;color:var(--t1)}
+    .ev-meta{font-size:10px;color:var(--t3)}
+
+    @media(max-width:900px){.main-w{grid-template-columns:1fr}.sidebar{display:none}.stats-bar{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:600px){.stats-bar{grid-template-columns:1fr 1fr}.nav-links{display:none}}
+    </style></head>
+    <body>
+    <nav class="top-nav"><a href="index.html" class="nav-brand"><span class="dot"></span>EC Power</a><div class="nav-links"><a href="index.html">首页</a><a href="community.html" class="active">社区</a><a href="onboarding.html">新人</a><a href="expert-dashboard.html">专家</a><a href="growth.html">成长</a><a href="../">EN</a></div></nav>
+
+    <div class="main-w"><div class="main-c">
+
+    <div class="feed-tabs"><button class="feed-tab active">最新</button><button class="feed-tab">热门</button><button class="feed-tab">待验证</button></div>
+
+    <div class="q-card"><div class="q-top"><div class="q-avatar" style="background:#7C3AED">王</div><span class="q-user">跨境新人小王</span><span class="q-level">L1</span><span class="q-cat p">Listing优化</span><span class="q-time">8分钟前</span></div><div class="q-title">新品上架第3天曝光为0，开了自动广告也没用，求指导</div><div class="q-preview">产品是蓝牙追踪器，关键词已经埋在标题和五点里了，主图也做了A+。但就是完全没有曝光...</div><div class="q-footer"><span>💬 12回答</span><span>👁 248浏览</span><span class="q-ec">⚡ +50 EC力悬赏</span><span class="q-status ok">✅ 已验证</span></div></div>
+
+    <div class="q-card"><div class="q-top"><div class="q-avatar" style="background:#8B5CF6">L</div><span class="q-user">选品达人Leo</span><span class="q-level">L6</span><span class="q-cat g">选品调研</span><span class="q-time">35分钟前</span></div><div class="q-title">分享：用Keepa做竞品价格分析的3个核心技巧（附模板）</div><div class="q-preview">很多新手不知道Keepa的价格历史曲线其实可以导出CSV。今天分享一套我用了两年的方法...</div><div class="q-footer"><span>💬 28回答</span><span>👁 1.2K浏览</span><span class="q-status ok">✅ 已验证</span></div></div>
+
+    <div class="q-card"><div class="q-top"><div class="q-avatar" style="background:#6D28D9">A</div><span class="q-user">广告优化师Amy</span><span class="q-level">L6</span><span class="q-cat a">广告投放</span><span class="q-time">1小时前</span></div><div class="q-title">新品期ACOS 80%正常吗？怎么判断什么时候该关广告？</div><div class="q-preview">新品每天广告预算$30，ACOS一直在80%左右，跑了2周了。求各位大神帮忙看看...</div><div class="q-footer"><span>💬 19回答</span><span>👁 560浏览</span><span class="q-ec">⚡ +30 EC力悬赏</span><span class="q-status wait">❓ 待验证</span></div></div>
+
+    <div class="q-card"><div class="q-top"><div class="q-avatar" style="background:#5B21B6">王</div><span class="q-user">供应链老王</span><span class="q-level">L5</span><span class="q-cat b">供应链</span><span class="q-time">2小时前</span></div><div class="q-title">FBA头程走海运还是空运？第一批500件货求建议</div><div class="q-preview">产品是智能标签，重量约200kg。想控制成本但怕断货，头程物流这块一直拿不准...</div><div class="q-footer"><span>💬 22回答</span><span>👁 445浏览</span><span class="q-status ok">✅ 已验证</span></div></div>
+
+    <div class="q-card"><div class="q-top"><div class="q-avatar" style="background:#A78BFA">L</div><span class="q-user">品牌策划Lisa</span><span class="q-level">L5</span><span class="q-cat p">品牌建设</span><span class="q-time">3小时前</span></div><div class="q-title">品牌备案被拒3次终于过了！分享我的踩坑经验</div><div class="q-preview">主要原因是商标类型选错+产品图片不符合要求。整理了完整的避坑清单...</div><div class="q-footer"><span>💬 31回答</span><span>👁 890浏览</span><span class="q-status ok">✅ 已验证</span></div></div>
+    </div>
+
+    <div class="sidebar">
+    <div class="r-card"><div class="r-title">🔥 今日热门</div>
+    <div class="hot-item"><div class="hot-rank t">1</div><div><div class="hot-title">新品曝光为0怎么办？</div><div class="hot-meta">12回答 · 248浏览</div></div></div>
+    <div class="hot-item"><div class="hot-rank t">2</div><div><div class="hot-title">Keepa竞品分析技巧分享</div><div class="hot-meta">28回答 · 1.2K浏览</div></div></div>
+    <div class="hot-item"><div class="hot-rank t">3</div><div><div class="hot-title">品牌备案被拒经验分享</div><div class="hot-meta">31回答 · 890浏览</div></div></div>
+    <div class="hot-item"><div class="hot-rank n">4</div><div><div class="hot-title">FBA头程海运vs空运</div><div class="hot-meta">22回答 · 445浏览</div></div></div>
+    </div>
+
+    <div class="r-card"><div class="r-title">🟢 在线专家</div>
+    <div class="ex-row"><div class="ex-avatar" style="background:var(--accent)">老</div><span class="ex-name">老李跨境</span><span class="ex-ec">L6</span></div>
+    <div class="ex-row"><div class="ex-avatar" style="background:var(--green)">A</div><span class="ex-name">广告Amy</span><span class="ex-ec">L6</span></div>
+    <div class="ex-row"><div class="ex-avatar" style="background:#D97706">王</div><span class="ex-name">供应链老王</span><span class="ex-ec">L5</span></div>
+    </div>
+
+    <div class="r-card"><div class="r-title">📅 近期活动</div>
+    <div class="ev-item"><div class="ev-date">7月12日 20:00</div><div class="ev-title">亚马逊选品圆桌会</div><div class="ev-meta">Discord语音 · 预计120人</div></div>
+    <div class="ev-item"><div class="ev-date">7月18日 19:30</div><div class="ev-title">广告投放实战Workshop</div><div class="ev-meta">Zoom · 限50人</div></div>
+    </div>
+    </div></div>
+    </body></html>

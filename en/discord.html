@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Discord Structure · EC Power</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F8F8FB; --bg2: #F0F0F5; --card: #FFFFFF; --card2: #F5F5FA;
+  --border: rgba(0,0,0,0.06); --border-strong: rgba(0,0,0,0.1);
+  --t1: #18181B; --t2: #52525B; --t3: #A1A1AA;
+  --accent: #7C3AED; --accent2: #6D28D9;
+  --grad: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 50%, #6D28D9 100%);
+  --green: #16A34A; --amber: #D97706; --blue: #2563EB;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: 'Inter', -apple-system, sans-serif; background: var(--bg); color: var(--t2); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+
+.nav { position: fixed; top:0; left:0; right:0; z-index:100; background: rgba(255,255,255,0.85); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); }
+.nav-inner { max-width: 1200px; margin:0 auto; padding:0 24px; display:flex; align-items:center; justify-content:space-between; height:60px; }
+.nav-logo { display:flex; align-items:center; gap:10px; text-decoration:none; }
+.nav-logo-icon { width:34px; height:34px; border-radius:10px; background: var(--grad); display:flex; align-items:center; justify-content:center; color:#fff; font-size:16px; font-weight:800; }
+.nav-logo-text { font-size:16px; font-weight:700; color:var(--t1); }
+.nav-links { display:flex; align-items:center; gap:32px; }
+.nav-links a { font-size:13px; font-weight:500; color:var(--t2); text-decoration:none; }
+.nav-links a:hover { color:var(--t1); }
+.nav-cta { padding:8px 18px; border-radius:100px; font-size:13px; font-weight:600; background: var(--grad); color:#fff; text-decoration:none; }
+
+.page-header { padding:120px 24px 56px; text-align:center; background: radial-gradient(ellipse 60% 50% at 50% 30%, rgba(167,139,250,0.06) 0%, transparent 70%); }
+.page-header .badge { display:inline-block; font-size:12px; font-weight:600; color:var(--accent2); letter-spacing:0.06em; text-transform:uppercase; background:rgba(167,139,250,0.1); padding:5px 16px; border-radius:100px; margin-bottom:16px; border:1px solid rgba(167,139,250,0.2); }
+.page-header h1 { font-size:clamp(28px,5vw,48px); font-weight:900; color:var(--t1); letter-spacing:-0.04em; margin-bottom:12px; }
+.page-header h1 span { background:var(--grad); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+.page-header p { font-size:16px; color:var(--t3); max-width:650px; margin:0 auto; }
+
+.section { padding:64px 24px; } .section-alt { background:var(--bg2); }
+.section-inner { max-width:1000px; margin:0 auto; }
+.section-label { font-size:12px; font-weight:600; color:var(--accent2); letter-spacing:0.06em; text-transform:uppercase; margin-bottom:10px; }
+.section-title { font-size:clamp(24px,3vw,32px); font-weight:800; color:var(--t1); letter-spacing:-0.03em; margin-bottom:12px; }
+.section-sub { font-size:16px; color:var(--t3); margin-bottom:40px; line-height:1.6; }
+
+.cat-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:20px 0; }
+@media(max-width:768px){ .cat-grid{grid-template-columns:1fr;} }
+.cat-card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:20px; }
+.cat-card h4 { font-size:15px; font-weight:700; color:var(--t1); margin-bottom:8px; }
+.cat-channels { display:flex; flex-wrap:wrap; gap:4px; }
+.cat-channel { font-size:11px; padding:3px 8px; border-radius:6px; background:var(--card2); color:var(--t2); font-weight:500; }
+
+.bot-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin:20px 0; }
+@media(max-width:768px){ .bot-grid{grid-template-columns:1fr;} }
+.bot-card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:20px; text-align:center; }
+.bot-card h4 { font-size:16px; font-weight:700; color:var(--t1); margin-bottom:4px; }
+.bot-card .bot-purpose { font-size:12px; color:var(--accent2); font-weight:600; margin-bottom:8px; }
+.bot-card p { font-size:12px; color:var(--t3); line-height:1.6; }
+
+.role-grid { display:flex; flex-wrap:wrap; gap:8px; margin:20px 0; }
+.role-item { padding:8px 16px; border-radius:10px; font-size:12px; font-weight:600; }
+.ri-f{background:rgba(217,119,6,0.12);color:var(--amber)} .ri-m{background:rgba(22,163,74,0.10);color:var(--green)}
+.ri-master{background:rgba(220,38,38,0.08);color:#DC2626} .ri-exp{background:rgba(37,99,235,0.08);color:var(--blue)}
+.ri-ver{background:rgba(124,58,237,0.08);color:var(--accent2)} .ri-elite{background:rgba(192,132,252,0.12);color:#C084FC}
+.ri-pro{background:rgba(249,115,22,0.10);color:#F97316} .ri-mem{background:rgba(109,111,120,0.10);color:#6D6F78}
+.ri-new{background:rgba(82,82,91,0.10);color:#52525B}
+
+.cta-section { background:var(--card2); border-top:1px solid var(--border); border-bottom:1px solid var(--border); text-align:center; }
+.cta-inner { max-width:700px; margin:0 auto; }
+.cta-inner h2 { font-size:clamp(22px,3vw,28px); font-weight:800; color:var(--t1); margin-bottom:12px; }
+.cta-inner p { font-size:15px; color:var(--t3); margin-bottom:24px; }
+.btn { padding:14px 28px; border-radius:100px; font-size:15px; font-weight:600; text-decoration:none; display:inline-flex; align-items:center; gap:8px; }
+.btn-primary { background:var(--grad); color:#fff; }
+.btn-primary:hover { opacity:0.9; transform:translateY(-2px); box-shadow:0 8px 30px rgba(167,139,250,0.3); }
+
+.footer { padding:48px 24px 32px; }
+.footer-inner { max-width:1100px; margin:0 auto; display:flex; justify-content:space-between; flex-wrap:wrap; gap:32px; }
+.footer-col h4 { font-size:11px; font-weight:600; color:var(--t3); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:12px; }
+.footer-col a, .footer-col span { display:block; font-size:13px; color:var(--t2); text-decoration:none; margin-bottom:6px; }
+.footer-bottom { max-width:1100px; margin:40px auto 0; padding-top:20px; border-top:1px solid var(--border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; font-size:12px; color:var(--t3); }
+
+@keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+.anim { animation:fadeUp 0.6s ease both; } .anim-d1{animation-delay:0.1s} .anim-d2{animation-delay:0.2s}
+@media(max-width:768px){ .nav-links{display:none;} }
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav"><div class="nav-inner"><a class="nav-logo" href="index.html"><div class="nav-logo-icon">EC</div><span class="nav-logo-text">EC Power</span></a><div class="nav-links"><a href="landing.html#features">Features</a><a href="landing.html#how">How</a><a href="membership.html">Membership</a><a href="rules.html">Rules</a><a href="faq.html">FAQ</a><a href="about.html">About</a></div><a class="nav-cta" href="landing.html#join">Join Free</a></div></nav>
+
+<section class="page-header"><div class="badge anim">Discord Setup</div><h1 class="anim anim-d1">Discord <span>Server Structure</span></h1><p class="anim anim-d2">12 categories, 42 channels, 9-tier role system — the complete Discord blueprint</p></section>
+
+<section class="section"><div class="section-inner">
+  <div class="section-label">Channel Architecture</div><h2 class="section-title">12 Categories · 42 Channels</h2>
+  <div class="cat-grid">
+    <div class="cat-card"><h4>👋 1. Welcome & Onboarding</h4><div class="cat-channels"><span class="cat-channel">#welcome</span><span class="cat-channel">#rules</span><span class="cat-channel">#announcements</span><span class="cat-channel">#introduce-yourself</span></div></div>
+    <div class="cat-card"><h4>🔍 2. Product Research</h4><div class="cat-channels"><span class="cat-channel">#sourcing-discussion</span><span class="cat-channel">#weekly-picks</span><span class="cat-channel">#competitor-analysis</span><span class="cat-channel">#pitfall-alerts</span></div></div>
+    <div class="cat-card"><h4>📊 3. Operations</h4><div class="cat-channels"><span class="cat-channel">#listing-optimization</span><span class="cat-channel">#ad-strategy</span><span class="cat-channel">#inventory-fba</span><span class="cat-channel">#ab-testing</span></div></div>
+    <div class="cat-card"><h4>🏭 4. Supply Chain</h4><div class="cat-channels"><span class="cat-channel">#factory-sourcing</span><span class="cat-channel">#quality-inspection</span><span class="cat-channel">#freight-logistics</span><span class="cat-channel">#3pl-warehouse</span></div></div>
+    <div class="cat-card"><h4>💰 5. Finance & Risk</h4><div class="cat-channels"><span class="cat-channel">#cost-modeling</span><span class="cat-channel">#profit-analysis</span><span class="cat-channel">#account-health</span><span class="cat-channel">#ip-compliance</span></div></div>
+    <div class="cat-card"><h4>🛠️ 6. Tools & Data</h4><div class="cat-channels"><span class="cat-channel">#keepa</span><span class="cat-channel">#helium10-junglescout</span><span class="cat-channel">#data-interpretation</span></div></div>
+    <div class="cat-card"><h4>🎓 7. Newbie Q&A</h4><div class="cat-channels"><span class="cat-channel">#ask-anything</span><span class="cat-channel">#verified-answers</span><span class="cat-channel">#question-templates</span></div></div>
+    <div class="cat-card"><h4>📖 8. Case Studies</h4><div class="cat-channels"><span class="cat-channel">#win-stories</span><span class="cat-channel">#fail-stories</span><span class="cat-channel">#zero-to-one</span></div></div>
+    <div class="cat-card"><h4>🤝 9. Network & Deals</h4><div class="cat-channels"><span class="cat-channel">#service-reviews</span><span class="cat-channel">#job-board</span><span class="cat-channel">#trade-shows</span><span class="cat-channel">#factory-connections</span></div></div>
+    <div class="cat-card"><h4>💎 10. Premium</h4><div class="cat-channels"><span class="cat-channel">#pro-lounge</span><span class="cat-channel">#elite-circle</span><span class="cat-channel">#paid-consulting</span><span class="cat-channel">#training-camps</span></div></div>
+    <div class="cat-card"><h4>🛡️ 11. Community</h4><div class="cat-channels"><span class="cat-channel">#feedback</span><span class="cat-channel">#mod-discussion</span><span class="cat-channel">#daily-checkin</span><span class="cat-channel">#off-topic</span></div></div>
+    <div class="cat-card"><h4>📊 12. Leaderboard & Stats</h4><div class="cat-channels"><span class="cat-channel">#weekly-top10</span><span class="cat-channel">#ec-power-log</span><span class="cat-channel">#community-stats</span></div></div>
+  </div>
+</div></section>
+
+<section class="section section-alt"><div class="section-inner">
+  <div class="section-label">Role System</div><h2 class="section-title">9-Tier Role Hierarchy</h2>
+  <div class="role-grid">
+    <span class="role-item ri-f">👑 Founder</span>
+    <span class="role-item ri-m">🛡️ Moderator</span>
+    <span class="role-item ri-master">🔥 Master (Lv.8)</span>
+    <span class="role-item ri-exp">⭐ Expert (Lv.5–7)</span>
+    <span class="role-item ri-ver">✅ Verifier</span>
+    <span class="role-item ri-elite">💎 Elite Member</span>
+    <span class="role-item ri-pro">💍 Pro Member</span>
+    <span class="role-item ri-mem">👤 Member</span>
+    <span class="role-item ri-new">🌱 Newbie</span>
+  </div>
+</div></section>
+
+<section class="section"><div class="section-inner">
+  <div class="section-label">Bot Setup</div><h2 class="section-title">Three Bots · Zero Custom Code</h2>
+  <div class="bot-grid">
+    <div class="bot-card"><h4>🤖 MEE6</h4><div class="bot-purpose">Points & Levels</div><p>Handles EC Power scoring, level progression, leaderboard display. Custom commands for point queries. Basic moderation filters.</p></div>
+    <div class="bot-card"><h4>🛡️ Dyno</h4><div class="bot-purpose">Moderation</div><p>Auto-moderation for spam, links, caps. Custom warning system. Ban/kick/mute commands. Audit logging.</p></div>
+    <div class="bot-card"><h4>🔧 Carl-bot</h4><div class="bot-purpose">Verification Workflow</div><p>Emoji reaction roles. Auto-role assignment when verification votes reach threshold (3 votes). Invite code management (P3+). Welcome DMs.</p></div>
+  </div>
+  <p style="text-align:center;margin-top:24px;font-size:14px;color:var(--t3);">Monthly bot cost: <strong>$0 (Free tier)</strong> → <strong>$22/mo (Full Premium at P3)</strong></p>
+</div></section>
+
+<section class="section section-alt"><div class="section-inner">
+  <div class="section-label">Onboarding</div><h2 class="section-title">4-Step Member Onboarding Flow</h2>
+  <div style="display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin:24px 0;">
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;text-align:center;min-width:140px;"><div style="font-size:28px;font-weight:800;color:var(--accent2);">1</div><div style="font-size:13px;font-weight:600;color:var(--t1);margin-top:8px;">Join Discord</div><div style="font-size:11px;color:var(--t3);margin-top:4px;">Click invite link</div></div>
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;text-align:center;min-width:140px;"><div style="font-size:28px;font-weight:800;color:var(--accent2);">2</div><div style="font-size:13px;font-weight:600;color:var(--t1);margin-top:8px;">Read Rules</div><div style="font-size:11px;color:var(--t3);margin-top:4px;">#rules channel</div></div>
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;text-align:center;min-width:140px;"><div style="font-size:28px;font-weight:800;color:var(--accent2);">3</div><div style="font-size:13px;font-weight:600;color:var(--t1);margin-top:8px;">Introduce Yourself</div><div style="font-size:11px;color:var(--t3);margin-top:4px;">#introduce-yourself</div></div>
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;text-align:center;min-width:140px;"><div style="font-size:28px;font-weight:800;color:var(--accent2);">4</div><div style="font-size:13px;font-weight:600;color:var(--t1);margin-top:8px;">Unlock All Channels</div><div style="font-size:11px;color:var(--t3);margin-top:4px;">Auto-role assigned</div></div>
+  </div>
+</div></section>
+
+<section class="section cta-section"><div class="section-inner"><div class="cta-inner"><h2>Structure Ready. Time to Build.</h2><p>This entire server can be set up in 30 minutes. Let's go.</p><a class="btn btn-primary" href="https://discord.gg/your-invite-link" target="_blank" rel="noopener" target="_blank">🚀 Join Discord</a></div></div></section>
+
+<footer class="footer"><div class="footer-inner"><div><div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;"><div class="nav-logo-icon">EC</div><span style="font-weight:700;color:var(--t1);font-size:16px;">EC Power</span></div><p style="font-size:13px;color:var(--t3);">The cross-border seller community</p></div><div class="footer-col"><h4>Navigate</h4><a href="index.html">Home</a><a href="about.html">About</a><a href="membership.html">Membership</a></div><div class="footer-col"><h4>Resources</h4><a href="rules.html">Rules</a><a href="faq.html">FAQ</a><a href="discord.html">Discord Setup</a></div><div class="footer-col"><h4>Contact</h4><span>Discord: EC Power</span><span>hello@ecpower.com</span></div></div><div class="footer-bottom"><span>© 2026 EC Power. Built for cross-border sellers.</span><span>Made with 💜 by the community</span></div></footer>
+<script>window.addEventListener('scroll',()=>{const n=document.getElementById('nav');n.style.background=window.scrollY>20?'rgba(255,255,255,0.95)':'rgba(255,255,255,0.85)';n.style.boxShadow=window.scrollY>20?'0 1px 8px rgba(0,0,0,0.06)':'none';});</script>
+</body>
+</html>

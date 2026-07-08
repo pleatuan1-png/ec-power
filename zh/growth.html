@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+    <html lang="zh-CN">
+    <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>EC Power · 成长体系</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+    :root{--bg:#F5F5F8;--card:#FFF;--card2:#FAFAFC;--border:rgba(0,0,0,0.05);--border-strong:rgba(0,0,0,0.08);--t1:#18181B;--t2:#3F3F46;--t3:#A1A1AA;--accent:#7C3AED;--accent-bg:rgba(124,58,237,0.06);--accent-bg2:rgba(124,58,237,0.12);--green:#16A34A;--green-bg:rgba(22,163,74,0.07);--amber:#D97706;--amber-bg:rgba(217,119,6,0.07);--red:#DC2626;--blue:#2563EB;--blue-bg:rgba(37,99,235,0.07);--cyan:#0891B2;--pink:#DB2777;--grad:linear-gradient(135deg,#8B5CF6,#7C3AED,#6D28D9)}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Inter',-apple-system,sans-serif;background:var(--bg);color:var(--t1);min-height:100vh;line-height:1.5}
+    body::before{content:'';position:fixed;top:0;left:0;right:0;height:380px;background:linear-gradient(180deg,rgba(124,58,237,0.04)0%,transparent 100%);pointer-events:none;z-index:0}
+    .top-nav{position:sticky;top:0;z-index:100;backdrop-filter:blur(20px);background:rgba(255,255,255,0.78);border-bottom:1px solid var(--border);padding:0 24px;height:56px;display:flex;align-items:center;justify-content:space-between}
+    .nav-brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;color:var(--accent);text-decoration:none}
+    .nav-brand .dot{width:10px;height:10px;border-radius:50%;background:var(--grad)}
+    .nav-links{display:flex;gap:24px;align-items:center}
+    .nav-links a{font-size:14px;color:var(--t2);text-decoration:none;font-weight:500;padding:6px 0;border-bottom:2px solid transparent;transition:all .15s}
+    .nav-links a:hover,.nav-links a.active{color:var(--accent);border-bottom-color:var(--accent)}
+    .main-w{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:24px}
+    .hero{text-align:center;padding:40px 24px 30px}
+    .hero h1{font-size:32px;font-weight:900;letter-spacing:-0.5px;margin-bottom:8px}
+    .hero p{font-size:15px;color:var(--t3);max-width:520px;margin:0 auto}
+
+    .lv-banner{background:var(--grad);border-radius:20px;padding:28px 32px;color:#fff;position:relative;overflow:hidden;margin-bottom:24px}
+    .lv-banner::after{content:'';position:absolute;top:-50px;right:-50px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,0.06)}
+    .lv-inner{position:relative;z-index:1;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+    .lv-badge{width:72px;height:72px;border-radius:18px;background:rgba(255,255,255,0.15);border:3px solid rgba(255,255,255,0.25);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;flex-shrink:0}
+    .lv-info{flex:1;min-width:180px}
+    .lv-name{font-size:22px;font-weight:800}.lv-desc{font-size:12px;opacity:0.8;margin-top:4px}
+    .lv-bar-wrap{height:8px;background:rgba(255,255,255,0.2);border-radius:4px;overflow:hidden;margin-top:10px}
+    .lv-bar-fill{height:100%;background:#fff;border-radius:4px}
+    .lv-meta{display:flex;justify-content:space-between;font-size:11px;opacity:0.75;margin-top:4px}
+    .lv-stats{display:flex;gap:28px}
+    .lv-stat{text-align:center}.lv-stat-val{font-size:24px;font-weight:800}.lv-stat-label{font-size:11px;opacity:0.7;margin-top:2px}
+
+    .section-card{background:var(--card);border-radius:18px;border:1px solid var(--border);box-shadow:0 1px 3px rgba(0,0,0,0.03);overflow:hidden;margin-bottom:20px}
+    .section-header{padding:20px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+    .section-title{font-size:16px;font-weight:700;display:flex;align-items:center;gap:8px}
+
+    .ladder-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:24px}
+    .lc{background:var(--card2);border-radius:14px;padding:18px;border:1px solid var(--border);text-align:center;transition:all .2s}
+    .lc:hover{transform:translateY(-2px);box-shadow:0 4px 16px rgba(0,0,0,0.05)}
+    .lc.cur{border-color:var(--accent);border-width:2px;box-shadow:0 0 0 4px var(--accent-bg);position:relative}
+    .lc.locked{opacity:0.5}
+    .lc-badge{position:absolute;top:10px;right:10px;background:var(--accent);color:#fff;font-size:9px;font-weight:700;padding:2px 8px;border-radius:100px}
+    .lc-icon{font-size:28px;margin-bottom:8px}.lc-lv{font-size:11px;font-weight:700;color:var(--accent);margin-bottom:4px}.lc-name{font-size:16px;font-weight:800}.lc-range{font-size:11px;color:var(--t3);margin-bottom:8px}.lc-rwd{font-size:11px;color:var(--t2);line-height:1.5}.lc-rwd strong{color:var(--accent)}
+
+    .task-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:24px}
+    .tc{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--card2);border-radius:12px;border:1px solid var(--border);transition:all .15s}
+    .tc:hover{border-color:var(--accent-light)}.tc.done{opacity:0.5;text-decoration:line-through;text-decoration-color:var(--t3)}
+    .tc-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+    .tc-icon.p{background:var(--accent-bg)}.tc-icon.g{background:var(--green-bg)}.tc-icon.a{background:var(--amber-bg)}.tc-icon.b{background:var(--blue-bg)}
+    .tc-info{flex:1}.tc-title{font-size:13px;font-weight:600;margin-bottom:2px}.tc-desc{font-size:11px;color:var(--t3)}
+    .tc-r{text-align:center;flex-shrink:0}.tc-rv{font-size:16px;font-weight:800;color:var(--accent)}.tc-rl{font-size:9px;color:var(--t3)}
+    .tc-btn{padding:7px 14px;border-radius:7px;font-size:11px;font-weight:600;border:none;cursor:pointer;background:var(--grad);color:#fff;margin-left:8px}.tc-btn.d{background:var(--t4);color:var(--t3)}
+
+    .badge-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:24px}
+    .bc{text-align:center;padding:18px 10px;border-radius:12px;border:1px solid var(--border);background:var(--card2);transition:all .2s}
+    .bc:hover{transform:translateY(-2px);box-shadow:0 4px 16px rgba(0,0,0,0.05)}.bc.locked{opacity:0.45;filter:grayscale(0.3)}
+    .bc-icon{font-size:36px;margin-bottom:6px}.bc-icon.locked{filter:grayscale(1);opacity:0.5}
+    .bc-name{font-size:13px;font-weight:700;margin-bottom:2px}.bc-desc{font-size:10px;color:var(--t3);line-height:1.4}.bc-tag{display:inline-block;padding:2px 8px;border-radius:100px;font-size:10px;font-weight:600;margin-top:6px}.bc-tag.got{background:var(--green-bg);color:var(--green)}.bc-tag.need{background:var(--bg);color:var(--t3)}
+
+    .lb-row{display:flex;align-items:center;gap:12px;padding:12px 24px;border-bottom:1px solid var(--border)}.lb-row:last-child{border-bottom:none}
+    .lb-rank{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex-shrink:0}
+    .lb-rank.g{background:#FEF3C7;color:#D97706}.lb-rank.s{background:#F1F5F9;color:#64748B}.lb-rank.b{background:#FEF2F2;color:#DC2626}.lb-rank.n{background:var(--bg);color:var(--t3)}
+    .lb-av{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;color:#fff;flex-shrink:0}
+    .lb-info{flex:1}.lb-name{font-size:13px;font-weight:600}.lb-lv{font-size:10px;color:var(--t3)}
+    .lb-stat{text-align:center;min-width:50px}.lb-sv{font-size:15px;font-weight:700;color:var(--accent)}.lb-sl{font-size:9px;color:var(--t3)}
+
+    @media(max-width:900px){.ladder-grid,.badge-grid{grid-template-columns:repeat(2,1fr)}.task-grid{grid-template-columns:1fr}}
+    @media(max-width:600px){.ladder-grid,.badge-grid{grid-template-columns:1fr}.nav-links{display:none}.hero h1{font-size:26px}}
+    </style></head>
+    <body>
+    <nav class="top-nav"><a href="index.html" class="nav-brand"><span class="dot"></span>EC Power</a><div class="nav-links"><a href="index.html">首页</a><a href="community.html">社区</a><a href="onboarding.html">新人</a><a href="expert-dashboard.html">专家</a><a href="growth.html" class="active">成长</a><a href="../">EN</a></div></nav>
+    <div class="main-w">
+    <div class="hero"><h1>⚡ 成长体系</h1><p>从新手到传说，每一步都有明确路径。提问、回答、验证——所有贡献都会转化为成长。</p></div>
+
+    <div class="lv-banner"><div class="lv-inner"><div class="lv-badge">L4</div><div class="lv-info"><div class="lv-name">达人 · 第4级</div><div class="lv-desc">社区中坚力量 · 解锁话题创建权限</div><div class="lv-bar-wrap"><div class="lv-bar-fill" style="width:66%"></div></div><div class="lv-meta"><span>1,320 EC力</span><span>距离 L5 还需 680 EC力</span></div></div><div class="lv-stats"><div class="lv-stat"><div class="lv-stat-val">47</div><div class="lv-stat-label">提问</div></div><div class="lv-stat"><div class="lv-stat-val">128</div><div class="lv-stat-label">回答</div></div><div class="lv-stat"><div class="lv-stat-val">89%</div><div class="lv-stat-label">采纳率</div></div><div class="lv-stat"><div class="lv-stat-val">12</div><div class="lv-stat-label">勋章</div></div></div></div></div>
+
+    <div class="section-card"><div class="section-header"><div class="section-title">🏔️ 等级阶梯</div><span style="font-size:12px;color:var(--t3);">EC力 = 你的社区能量值</span></div>
+    <div class="ladder-grid">
+    <div class="lc locked"><div class="lc-icon">🌱</div><div class="lc-lv">L1</div><div class="lc-name">新手</div><div class="lc-range">0–199 EC力</div><div class="lc-rwd"><strong>解锁：</strong>每日提问1次<br><strong>奖励：</strong>注册+50 EC力</div></div>
+    <div class="lc locked"><div class="lc-icon">📖</div><div class="lc-lv">L2</div><div class="lc-name">学徒</div><div class="lc-range">200–499 EC力</div><div class="lc-rwd"><strong>解锁：</strong>每日提问3次<br><strong>奖励：</strong>悬赏功能开放</div></div>
+    <div class="lc locked"><div class="lc-icon">🚶</div><div class="lc-lv">L3</div><div class="lc-name">行者</div><div class="lc-range">500–999 EC力</div><div class="lc-rwd"><strong>解锁：</strong>验证投票权<br><strong>奖励：</strong>提问优先展示</div></div>
+    <div class="lc cur"><div class="lc-badge">当前</div><div class="lc-icon">⭐</div><div class="lc-lv">L4</div><div class="lc-name">达人</div><div class="lc-range">1,000–1,999</div><div class="lc-rwd"><strong>解锁：</strong>创建话题<br><strong>奖励：</strong>邀请成员权限</div></div>
+    <div class="lc"><div class="lc-icon">🎯</div><div class="lc-lv">L5</div><div class="lc-name">专家</div><div class="lc-range">2,000–3,999</div><div class="lc-rwd"><strong>解锁：</strong>专家标签<br><strong>奖励：</strong>收入分成</div></div>
+    <div class="lc"><div class="lc-icon">💎</div><div class="lc-lv">L6</div><div class="lc-name">大师</div><div class="lc-range">4,000–6,999</div><div class="lc-rwd"><strong>解锁：</strong>精选推荐位<br><strong>奖励：</strong>悬赏加成50%</div></div>
+    <div class="lc"><div class="lc-icon">👑</div><div class="lc-lv">L7</div><div class="lc-name">宗师</div><div class="lc-range">7,000–11,999</div><div class="lc-rwd"><strong>解锁：</strong>导师身份<br><strong>奖励：</strong>社区收益分红</div></div>
+    <div class="lc"><div class="lc-icon">🐉</div><div class="lc-lv">L8</div><div class="lc-name">传说</div><div class="lc-range">12,000+</div><div class="lc-rwd"><strong>解锁：</strong>社区治理权<br><strong>奖励：</strong>终身荣誉席位</div></div>
+    </div></div>
+
+    <div class="section-card"><div class="section-header"><div class="section-title">📋 每日任务</div><span style="font-size:12px;color:var(--t3);">每天00:00刷新</span></div>
+    <div class="task-grid">
+    <div class="tc done"><div class="tc-icon p">❓</div><div class="tc-info"><div class="tc-title">提出一个问题</div><div class="tc-desc">分享你的疑惑，让社区帮你解决</div></div><div class="tc-r"><div class="tc-rv">+5</div><div class="tc-rl">EC力</div></div><button class="tc-btn d">✓</button></div>
+    <div class="tc"><div class="tc-icon g">💬</div><div class="tc-info"><div class="tc-title">回答一个问题</div><div class="tc-desc">用你的经验帮助其他卖家</div></div><div class="tc-r"><div class="tc-rv">+20</div><div class="tc-rl">EC力</div></div><button class="tc-btn">去回答</button></div>
+    <div class="tc"><div class="tc-icon a">✅</div><div class="tc-info"><div class="tc-title">验证3个答案</div><div class="tc-desc">参与社区质量维护</div></div><div class="tc-r"><div class="tc-rv">+6</div><div class="tc-rl">EC力</div></div><button class="tc-btn">去验证</button></div>
+    <div class="tc done"><div class="tc-icon b">📖</div><div class="tc-info"><div class="tc-title">浏览10条问答</div><div class="tc-desc">保持学习，了解最新动态</div></div><div class="tc-r"><div class="tc-rv">+3</div><div class="tc-rl">EC力</div></div><button class="tc-btn d">✓</button></div>
+    </div></div>
+
+    <div class="section-card"><div class="section-header"><div class="section-title">🏆 成就勋章 · 12/24 已获得</div></div>
+    <div class="badge-grid">
+    <div class="bc"><div class="bc-icon">🎤</div><div class="bc-name">首次提问</div><div class="bc-desc">提出你的第一个问题</div><div class="bc-tag got">✅ 已获得</div></div>
+    <div class="bc"><div class="bc-icon">💡</div><div class="bc-name">首次回答</div><div class="bc-desc">回答别人的第一个问题</div><div class="bc-tag got">✅ 已获得</div></div>
+    <div class="bc"><div class="bc-icon">💎</div><div class="bc-name">50次回答</div><div class="bc-desc">累计回答50个问题</div><div class="bc-tag got">✅ 已获得</div></div>
+    <div class="bc"><div class="bc-icon">🎯</div><div class="bc-name">百赞达人</div><div class="bc-desc">累计获得100个赞</div><div class="bc-tag got">✅ 已获得</div></div>
+    <div class="bc"><div class="bc-icon">🔥</div><div class="bc-name">连续活跃7天</div><div class="bc-desc">连续7天完成每日任务</div><div class="bc-tag got">✅ 已获得</div></div>
+    <div class="bc"><div class="bc-icon">✅</div><div class="bc-name">采纳率70%+</div><div class="bc-desc">回答采纳率超过70%</div><div class="bc-tag got">✅ 已获得</div></div>
+    <div class="bc"><div class="bc-icon">📋</div><div class="bc-name">精选回答</div><div class="bc-desc">入选本周精选</div><div class="bc-tag got">✅ 已获得</div></div>
+    <div class="bc"><div class="bc-icon">👥</div><div class="bc-name">邀请达人</div><div class="bc-desc">成功邀请3位成员</div><div class="bc-tag got">✅ 已获得</div></div>
+    <div class="bc locked"><div class="bc-icon locked">💯</div><div class="bc-name">100次回答</div><div class="bc-desc">累计回答100个问题</div><div class="bc-tag need">🔒 128/100</div></div>
+    <div class="bc locked"><div class="bc-icon locked">🏆</div><div class="bc-name">采纳率90%+</div><div class="bc-desc">回答采纳率超90%</div><div class="bc-tag need">🔒 89%</div></div>
+    <div class="bc locked"><div class="bc-icon locked">🔥🔥🔥</div><div class="bc-name">连续活跃30天</div><div class="bc-desc">连续30天完成每日任务</div><div class="bc-tag need">🔒 12/30</div></div>
+    <div class="bc locked"><div class="bc-icon locked">👑</div><div class="bc-name">月度榜首</div><div class="bc-desc">月度EC力排行榜第1</div><div class="bc-tag need">🔒 未解锁</div></div>
+    </div></div>
+
+    <div class="section-card"><div class="section-header"><div class="section-title">📊 本月排行榜</div></div>
+    <div class="lb-row"><div class="lb-rank g">🥇</div><div class="lb-av" style="background:var(--accent);">老</div><div class="lb-info"><div class="lb-name">老李跨境</div><div class="lb-lv">L6 大师</div></div><div class="lb-stat"><div class="lb-sv">1,280</div><div class="lb-sl">本月EC力</div></div><div class="lb-stat"><div class="lb-sv">42</div><div class="lb-sl">回答</div></div></div>
+    <div class="lb-row"><div class="lb-rank s">🥈</div><div class="lb-av" style="background:#6D28D9;">A</div><div class="lb-info"><div class="lb-name">广告Amy</div><div class="lb-lv">L6 大师</div></div><div class="lb-stat"><div class="lb-sv">1,150</div><div class="lb-sl">本月EC力</div></div><div class="lb-stat"><div class="lb-sv">38</div><div class="lb-sl">回答</div></div></div>
+    <div class="lb-row"><div class="lb-rank b">🥉</div><div class="lb-av" style="background:#5B21B6;">王</div><div class="lb-info"><div class="lb-name">供应链老王</div><div class="lb-lv">L5 专家</div></div><div class="lb-stat"><div class="lb-sv">980</div><div class="lb-sl">本月EC力</div></div><div class="lb-stat"><div class="lb-sv">31</div><div class="lb-sl">回答</div></div></div>
+    <div class="lb-row" style="background:var(--accent-bg);border-radius:6px;margin:0 8px;padding:10px 24px;"><div class="lb-rank" style="background:var(--accent);color:#fff;">8</div><div class="lb-av" style="background:#A78BFA;">征</div><div class="lb-info"><div class="lb-name">陶征南</div><div class="lb-lv">L4 达人</div></div><div class="lb-stat"><div class="lb-sv">420</div><div class="lb-sl">本月EC力</div></div><div class="lb-stat"><div class="lb-sv">16</div><div class="lb-sl">回答</div></div></div>
+    </div></div>
+    </body></html>

@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>关于我们 · EC Power</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F8F8FB;
+  --bg2: #F0F0F5;
+  --card: #FFFFFF;
+  --card2: #F5F5FA;
+  --border: rgba(0,0,0,0.06);
+  --border-strong: rgba(0,0,0,0.1);
+  --t1: #18181B;
+  --t2: #52525B;
+  --t3: #A1A1AA;
+  --accent: #7C3AED;
+  --accent2: #6D28D9;
+  --grad: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 50%, #6D28D9 100%);
+  --green: #16A34A;
+  --amber: #D97706;
+  --red: #DC2626;
+  --blue: #2563EB;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', -apple-system, sans-serif;
+  background: var(--bg); color: var(--t2);
+  line-height: 1.6; -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ───── Nav ───── */
+.nav {
+  position: fixed; top:0; left:0; right:0; z-index:100;
+  background: rgba(255,255,255,0.85); backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-inner {
+  max-width: 1200px; margin:0 auto; padding:0 24px;
+  display:flex; align-items:center; justify-content:space-between; height:60px;
+}
+.nav-logo { display:flex; align-items:center; gap:10px; text-decoration:none; }
+.nav-logo-icon {
+  width:34px; height:34px; border-radius:10px;
+  background: var(--grad); display:flex; align-items:center;
+  justify-content:center; color:#fff; font-size:16px; font-weight:800;
+}
+.nav-logo-text { font-size:16px; font-weight:700; color:var(--t1); letter-spacing:-0.01em; }
+.nav-links { display:flex; align-items:center; gap:32px; }
+.nav-links a {
+  font-size:13px; font-weight:500; color:var(--t2); text-decoration:none;
+  transition:color 0.15s;
+}
+.nav-links a:hover { color:var(--t1); }
+.nav-links a.active { color:var(--accent2); font-weight:600; }
+.nav-cta {
+  padding:8px 18px; border-radius:100px; font-size:13px; font-weight:600;
+  background: var(--grad); color:#fff; text-decoration:none;
+  transition: opacity 0.2s, transform 0.2s;
+}
+.nav-cta:hover { opacity:0.9; transform:translateY(-1px); }
+
+/* ───── Page Header ───── */
+.page-header {
+  padding:120px 24px 56px; text-align:center;
+  background: radial-gradient(ellipse 60% 50% at 50% 30%, rgba(167,139,250,0.06) 0%, transparent 70%);
+}
+.page-header .badge {
+  display:inline-block; font-size:12px; font-weight:600; color:var(--accent2);
+  letter-spacing:0.06em; text-transform:uppercase;
+  background:rgba(167,139,250,0.1); padding:5px 16px; border-radius:100px;
+  margin-bottom:16px; border:1px solid rgba(167,139,250,0.2);
+}
+.page-header h1 {
+  font-size:clamp(28px, 5vw, 48px); font-weight:900; color:var(--t1);
+  letter-spacing:-0.04em; margin-bottom:12px;
+}
+.page-header h1 span { background:var(--grad); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+.page-header p {
+  font-size:16px; color:var(--t3); max-width:600px; margin:0 auto;
+}
+
+/* ───── Section ───── */
+.section { padding:64px 24px; }
+.section-alt { background:var(--bg2); }
+.section-inner { max-width:900px; margin:0 auto; }
+.section-label {
+  font-size:12px; font-weight:600; color:var(--accent2);
+  letter-spacing:0.06em; text-transform:uppercase; margin-bottom:10px;
+}
+.section-title {
+  font-size:clamp(24px, 3vw, 32px); font-weight:800; color:var(--t1);
+  letter-spacing:-0.03em; margin-bottom:12px;
+}
+.section-sub {
+  font-size:16px; color:var(--t3); margin-bottom:40px; line-height:1.6;
+}
+
+/* ───── Story ───── */
+.story-card {
+  background:var(--card); border:1px solid var(--border);
+  border-radius:16px; padding:32px; margin-bottom:16px;
+}
+.story-card h3 { font-size:18px; font-weight:700; color:var(--t1); margin-bottom:12px; }
+.story-card p { font-size:14px; color:var(--t2); line-height:1.8; }
+
+/* ───── Values Grid ───── */
+.values-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+@media(max-width:600px){ .values-grid{grid-template-columns:1fr;} }
+.value-card {
+  background:var(--card); border:1px solid var(--border);
+  border-radius:14px; padding:24px;
+}
+.value-icon { font-size:32px; margin-bottom:12px; }
+.value-title { font-size:16px; font-weight:700; color:var(--t1); margin-bottom:6px; }
+.value-desc { font-size:13px; color:var(--t3); line-height:1.6; }
+
+/* ───── Team Placeholder ───── */
+.team-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; }
+@media(max-width:768px){ .team-grid{grid-template-columns:1fr 1fr;} }
+@media(max-width:480px){ .team-grid{grid-template-columns:1fr;} }
+.team-card {
+  background:var(--card); border:1px solid var(--border);
+  border-radius:16px; padding:24px; text-align:center;
+}
+.team-avatar {
+  width:64px; height:64px; border-radius:50%; margin:0 auto 12px;
+  background:var(--grad); display:flex; align-items:center; justify-content:center;
+  color:#fff; font-size:24px; font-weight:700;
+}
+.team-name { font-size:15px; font-weight:600; color:var(--t1); }
+.team-role { font-size:12px; color:var(--accent2); margin-top:2px; font-weight:500; }
+.team-desc { font-size:13px; color:var(--t3); margin-top:8px; line-height:1.5; }
+
+/* ───── CTA ───── */
+.cta-section {
+  background:var(--card2); border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border); text-align:center;
+}
+.cta-inner { max-width:700px; margin:0 auto; }
+.cta-inner h2 { font-size:clamp(22px,3vw,28px); font-weight:800; color:var(--t1); letter-spacing:-0.03em; margin-bottom:12px; }
+.cta-inner p { font-size:15px; color:var(--t3); margin-bottom:24px; }
+.btn {
+  padding:14px 28px; border-radius:100px; font-size:15px; font-weight:600;
+  text-decoration:none; transition:all 0.2s; display:inline-flex; align-items:center; gap:8px;
+}
+.btn-primary { background:var(--grad); color:#fff; }
+.btn-primary:hover { opacity:0.9; transform:translateY(-2px); box-shadow:0 8px 30px rgba(167,139,250,0.3); }
+.btn-ghost {
+  background:transparent; color:var(--t1); border:1px solid var(--border-strong);
+}
+.btn-ghost:hover { background:var(--card); border-color:var(--t3); }
+
+/* ───── Footer ───── */
+.footer { padding:48px 24px 32px; }
+.footer-inner { max-width:1100px; margin:0 auto; display:flex; justify-content:space-between; flex-wrap:wrap; gap:32px; }
+.footer-col h4 { font-size:11px; font-weight:600; color:var(--t3); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:12px; }
+.footer-col a, .footer-col span {
+  display:block; font-size:13px; color:var(--t2); text-decoration:none; margin-bottom:6px;
+}
+.footer-col a:hover { color:var(--t1); }
+.footer-bottom {
+  max-width:1100px; margin:40px auto 0; padding-top:20px;
+  border-top:1px solid var(--border); display:flex; justify-content:space-between;
+  flex-wrap:wrap; gap:12px; font-size:12px; color:var(--t3);
+}
+
+/* ───── Animations ───── */
+@keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+.anim { animation:fadeUp 0.6s ease both; }
+.anim-d1{animation-delay:0.1s} .anim-d2{animation-delay:0.2s} .anim-d3{animation-delay:0.3s}
+</style>
+</head>
+<body>
+
+<!-- ═══════ NAV ═══════ -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="nav-logo" href="index.html">
+      <div class="nav-logo-icon">EC</div>
+      <span class="nav-logo-text">EC Power</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html#features">功能</a>
+      <a href="index.html#how">机制</a>
+      <a href="membership.html">会员</a>
+      <a href="rules.html">规则</a>
+      <a href="faq.html">FAQ</a>
+      <a href="about.html" class="active">关于</a>
+    </div>
+    <a class="nav-cta" href="index.html#join">加入社区</a>
+  </div>
+</nav>
+
+<!-- ═══════ PAGE HEADER ═══════ -->
+<section class="page-header">
+  <div class="badge anim">About EC Power</div>
+  <h1 class="anim anim-d1">关于<span>我们</span></h1>
+  <p class="anim anim-d2">一个由跨境电商卖家发起、为卖家服务的互助社区</p>
+</section>
+
+<!-- ═══════ STORY ═══════ -->
+<section class="section">
+  <div class="section-inner">
+    <div class="section-label">Our Story</div>
+    <h2 class="section-title">为什么做这个社区？</h2>
+    <p class="section-sub">从一个卖家的真实痛点出发，到一群人的共同答案</p>
+
+    <div class="story-card">
+      <h3>💡 一个卖家的孤独</h3>
+      <p>做亚马逊跨境的人，多少都经历过这种时刻：深夜对着广告报表发愁，不知道CPC该调高还是调低；1688上看着几百家工厂，不知道哪家靠谱；Listing转化率死活上不去，却找不到人帮你看看问题出在哪里。</p>
+      <p style="margin-top:12px;">现有的「跨境电商社群」呢？要么是培训机构拉人头割韭菜，要么是服务商广告刷屏，要么群里问了三天没人回。真正能帮你解决问题的社区，几乎没有。</p>
+    </div>
+
+    <div class="story-card">
+      <h3>🔄 知识需要流动</h3>
+      <p>但真相是：你踩过的坑，可能正是别人明天的路。你花三个月摸索出的广告优化方法，能让一个新手少走弯路。你合作的靠谱货代，能让十个卖家省去被坑的烦恼。</p>
+      <p style="margin-top:12px;">跨境电商业内不缺知识，缺的是让知识有尊严地流动的机制。高手愿意分享但不是免费劳动力，新手需要帮助但不该被割韭菜，旁观者能判断好坏但缺乏参与的理由。</p>
+    </div>
+
+    <div class="story-card">
+      <h3>🔺 三角飞轮</h3>
+      <p>EC Power 的设计核心，就是解决这个问题。我们建立了一个三角激励飞轮：<strong>新手提问</strong>触发需求 → <strong>达人回答</strong>赢得积分与声望 → <strong>会员验证</strong>确保质量并获得参与感。三条腿互相支撑，社区自己就能跑起来。</p>
+      <p style="margin-top:12px;">不靠情怀绑架，不靠信息差收割。靠机制让人人都有理由参与。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ VALUES ═══════ -->
+<section class="section section-alt">
+  <div class="section-inner">
+    <div class="section-label">Core Values</div>
+    <h2 class="section-title">我们的价值观</h2>
+    <p class="section-sub">不是口号，是写进规则里的底层逻辑</p>
+
+    <div class="values-grid">
+      <div class="value-card">
+        <div class="value-icon">🛡️</div>
+        <div class="value-title">不割韭菜</div>
+        <div class="value-desc">拒绝代运营、刷单、培训贷等一切灰色广告。社区可验证、可追溯，假大神待不住。</div>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">🔬</div>
+        <div class="value-title">验证文化</div>
+        <div class="value-desc">不要求你「相信」谁。每一条回答都经过社区验证投票，对错由实践和数据说了算。</div>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">🤝</div>
+        <div class="value-title">互助共赢</div>
+        <div class="value-desc">帮助别人就是帮助自己。每一次优质回答都是在积累你的EC力、声望和未来变现资格。</div>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">🌱</div>
+        <div class="value-title">新人友好</div>
+        <div class="value-desc">每日首问免费、模板化提问降低门槛。每个人都有从0到1的权利，社区陪你走完这段路。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ TEAM ═══════ -->
+<section class="section">
+  <div class="section-inner">
+    <div class="section-label">Founding Team</div>
+    <h2 class="section-title">创始团队</h2>
+    <p class="section-sub">来自跨境电商一线的实操者，而非培训机构讲师</p>
+
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-avatar">🧑‍💼</div>
+        <div class="team-name">社区创始人</div>
+        <div class="team-role">Founder</div>
+        <div class="team-desc">亚马逊北美站卖家，从0到1亲历选品、运营、供应链全流程。8年跨境电商实战经验。</div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">📊</div>
+        <div class="team-name">运营合伙人</div>
+        <div class="team-role">Operations</div>
+        <div class="team-desc">前大卖运营总监，擅长广告架构与数据分析。负责社区内容质量把控和达人认证。</div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">🏭</div>
+        <div class="team-name">供应链顾问</div>
+        <div class="team-role">Supply Chain</div>
+        <div class="team-desc">10年1688采购经验，熟悉工厂验厂标准和质检流程。负责供应链频道的专业内容输出。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ CTA ═══════ -->
+<section class="section cta-section" id="join">
+  <div class="section-inner">
+    <div class="cta-inner">
+      <h2>加入我们，成为社区的一部分</h2>
+      <p>无论你是刚注册亚马逊账号的新手，还是年销百万的大卖，EC Power 都有你的位置。</p>
+      <a class="btn btn-primary" href="https://discord.gg/your-invite-link" target="_blank" rel="noopener" target="_blank">🚀 加入 Discord 社区</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ FOOTER ═══════ -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+        <div class="nav-logo-icon">EC</div>
+        <span style="font-weight:700;color:var(--t1);font-size:16px;">EC Power</span>
+      </div>
+      <p style="font-size:13px;color:var(--t3);">跨境电商人的互助社区</p>
+    </div>
+    <div class="footer-col">
+      <h4>导航</h4>
+      <a href="index.html">首页</a>
+      <a href="about.html">关于我们</a>
+      <a href="membership.html">会员体系</a>
+    </div>
+    <div class="footer-col">
+      <h4>资源</h4>
+      <a href="rules.html">社区规则</a>
+      <a href="faq.html">常见问题</a>
+      <a href="https://discord.com" target="_blank">Discord 平台</a>
+    </div>
+    <div class="footer-col">
+      <h4>联系</h4>
+      <span>Discord: EC Power</span>
+      <span>邮箱: hello@ecpower.com</span>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 EC Power. Built for cross-border sellers.</span>
+    <span>Made with 💜 by the community</span>
+  </div>
+</footer>
+
+<script>
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('nav');
+  nav.style.background = window.scrollY > 20 ? 'rgba(255,255,255,0.95)' : 'rgba(255,255,255,0.85)';
+  nav.style.boxShadow = window.scrollY > 20 ? '0 1px 8px rgba(0,0,0,0.06)' : 'none';
+});
+</script>
+</body>
+</html>

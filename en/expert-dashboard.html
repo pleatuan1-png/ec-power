@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+    <html lang="en">
+    <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EC Power · Expert Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+    :root{--bg:#F5F5F8;--card:#FFF;--card2:#FAFAFC;--border:rgba(0,0,0,.05);--t1:#18181B;--t2:#3F3F46;--t3:#A1A1AA;--accent:#7C3AED;--accent-bg:rgba(124,58,237,.06);--green:#16A34A;--amber:#D97706;--grad:linear-gradient(135deg,#8B5CF6,#7C3AED,#6D28D9)}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Inter',-apple-system,sans-serif;background:var(--bg);color:var(--t1);min-height:100vh}
+    body::before{content:'';position:fixed;top:0;left:0;right:0;height:280px;background:linear-gradient(180deg,rgba(124,58,237,.04)0%,transparent 100%);pointer-events:none;z-index:0}
+    .top-nav{position:sticky;top:0;z-index:100;backdrop-filter:blur(20px);background:rgba(255,255,255,.75);border-bottom:1px solid var(--border);padding:0 24px;height:56px;display:flex;align-items:center;justify-content:space-between}
+    .nav-brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;color:var(--accent);text-decoration:none}
+    .nav-brand .dot{width:10px;height:10px;border-radius:50%;background:var(--grad)}
+    .nav-links{display:flex;gap:24px;align-items:center}
+    .nav-links a{font-size:14px;color:var(--t2);text-decoration:none;font-weight:500}.nav-links a:hover,.nav-links a.active{color:var(--accent)}
+    .main-content{position:relative;z-index:1;max-width:960px;margin:0 auto;padding:24px;display:flex;flex-direction:column;gap:24px}
+    .metrics-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .metric-card{background:var(--card);border-radius:16px;border:1px solid var(--border);padding:20px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+    .mc-icon{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:12px;background:var(--accent-bg)}
+    .mc-val{font-size:28px;font-weight:800}.mc-label{font-size:13px;color:var(--t3);margin-top:2px}.mc-change{font-size:12px;margin-top:6px;font-weight:600;color:var(--green)}
+    .section-card{background:var(--card);border-radius:20px;border:1px solid var(--border);box-shadow:0 1px 3px rgba(0,0,0,.04)}
+    .section-header{padding:20px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+    .section-title{font-size:16px;font-weight:700}
+    .queue-item{padding:16px 24px;border-bottom:1px solid var(--border);display:flex;gap:14px;align-items:center}.queue-item:last-child{border-bottom:none}
+    .qi-bounty{width:50px;height:50px;border-radius:12px;background:var(--accent-bg);color:var(--accent);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;flex-shrink:0}.qi-bounty .val{font-size:16px}.qi-bounty .lbl{font-size:9px}
+    .qi-body{flex:1;min-width:0}.qi-title{font-size:14px;font-weight:600;margin-bottom:4px}.qi-meta{font-size:12px;color:var(--t3)}
+    .qi-btn{padding:10px 20px;border-radius:10px;background:var(--grad);color:#fff;font-size:13px;font-weight:600;border:none;cursor:pointer;white-space:nowrap}
+    .points-section{padding:24px}.point-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}.point-row:last-child{border-bottom:none}.point-val{font-weight:700}.point-val.green{color:var(--green)}.point-val.accent{color:var(--accent)}
+    @media(max-width:700px){.metrics-row{grid-template-columns:repeat(2,1fr)}}
+    </style></head>
+    <body>
+    <nav class="top-nav"><a href="index.html" class="nav-brand"><span class="dot"></span>EC Power</a><div class="nav-links"><a href="index.html">Home</a><a href="onboarding.html">Onboarding</a><a href="expert-dashboard.html" class="active">Expert</a><a href="../">中文</a></div></nav>
+    <div class="main-content">
+    <div class="metrics-row"><div class="metric-card"><div class="mc-icon">💰</div><div class="mc-val">$1,280</div><div class="mc-label">Monthly Earnings</div><div class="mc-change">↑ 18% vs last month</div></div><div class="metric-card"><div class="mc-icon">✅</div><div class="mc-val">347</div><div class="mc-label">Total Answers</div><div class="mc-change">↑ 42 this month</div></div><div class="metric-card"><div class="mc-icon">⭐</div><div class="mc-val">94%</div><div class="mc-label">Acceptance Rate</div><div class="mc-change">↑ 2% vs last month</div></div><div class="metric-card"><div class="mc-icon">📊</div><div class="mc-val">12.8K</div><div class="mc-label">Total Likes</div><div class="mc-change">↑ 856 this week</div></div></div>
+    <div class="section-card"><div class="section-header"><div class="section-title">🎯 Questions Waiting</div></div>
+    <div class="queue-item"><div class="qi-bounty"><span class="val">50</span><span class="lbl">EC力</span></div><div class="qi-body"><div class="qi-title">Bluetooth tracker CTR stuck at 0.3% — what else besides main image?</div><div class="qi-meta">2 hours ago · 238 views · 0 answers</div></div><button class="qi-btn">Answer</button></div>
+    <div class="queue-item"><div class="qi-bounty"><span class="val">80</span><span class="lbl">EC力</span></div><div class="qi-body"><div class="qi-title">Pet water fountain category: how to compete with 4.8-star rivals?</div><div class="qi-meta">6 hours ago · 412 views · 3 answers</div></div><button class="qi-btn">Answer</button></div>
+    <div class="queue-item"><div class="qi-bounty"><span class="val">100</span><span class="lbl">EC力</span></div><div class="qi-body"><div class="qi-title">Premium lacquer products: evidence chain for $30→$50 pricing?</div><div class="qi-meta">12 hours ago · 587 views · 5 answers</div></div><button class="qi-btn">Answer</button></div>
+    </div>
+    <div class="section-card"><div class="section-header"><div class="section-title">💵 Income Summary</div></div>
+    <div class="points-section"><div class="point-row"><span>Settled This Month</span><span class="point-val green">$980</span></div><div class="point-row"><span>Pending</span><span class="point-val accent">$300</span></div><div class="point-row"><span>Lifetime Total</span><span class="point-val">$8,450</span></div><div class="point-row"><span>Average Per Answer</span><span class="point-val accent">$23.33</span></div></div></div>
+    </div></body></html>

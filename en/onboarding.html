@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+    <html lang="en">
+    <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EC Power · New Member Onboarding</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+    :root{--bg:#F5F5F8;--card:#FFF;--border:rgba(0,0,0,0.05);--t1:#18181B;--t2:#3F3F46;--t3:#A1A1AA;--accent:#7C3AED;--green:#16A34A;--grad:linear-gradient(135deg,#8B5CF6,#7C3AED,#6D28D9)}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Inter',-apple-system,sans-serif;background:var(--bg);color:var(--t1);min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px}
+    body::before{content:'';position:fixed;top:0;left:0;right:0;height:320px;background:linear-gradient(180deg,rgba(124,58,237,0.04)0%,transparent 100%);pointer-events:none;z-index:0}
+    .top-nav{position:fixed;top:0;left:0;right:0;z-index:100;backdrop-filter:blur(20px);background:rgba(255,255,255,0.75);border-bottom:1px solid var(--border);padding:0 24px;height:56px;display:flex;align-items:center;justify-content:space-between}
+    .nav-brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;color:var(--accent);text-decoration:none}
+    .nav-brand .dot{width:10px;height:10px;border-radius:50%;background:var(--grad)}
+    .nav-links{display:flex;gap:24px;align-items:center}
+    .nav-links a{font-size:14px;color:var(--t2);text-decoration:none;font-weight:500}.nav-links a:hover{color:var(--accent)}
+    .wizard-container{position:relative;z-index:1;width:100%;max-width:640px;margin-top:80px}
+    .wizard-card{background:var(--card);border-radius:24px;border:1px solid var(--border);box-shadow:0 1px 3px rgba(0,0,0,.04),0 8px 40px rgba(0,0,0,.06)}
+    .celebration{text-align:center;padding:48px}.celebration .big-emoji{font-size:64px;margin-bottom:16px}
+    .celebration h1{font-size:28px;font-weight:800;color:var(--t1);margin-bottom:12px}
+    .celebration p{font-size:15px;color:var(--t3);line-height:1.7;margin-bottom:28px;max-width:440px;margin-left:auto;margin-right:auto}
+    .celebration .steps{text-align:left;margin:0 auto;max-width:380px}
+    .celebration .step{display:flex;align-items:flex-start;gap:12px;padding:16px;margin-bottom:8px;background:#FAFAFC;border-radius:12px;border:1px solid var(--border)}
+    .celebration .step-num{width:32px;height:32px;border-radius:50%;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex-shrink:0}
+    .celebration .step-info h4{font-size:14px;font-weight:600;color:var(--t1);margin-bottom:2px}
+    .celebration .step-info p{font-size:12px;color:var(--t3);margin:0}
+    .btn{display:inline-block;padding:14px 32px;border-radius:12px;background:var(--grad);color:#fff;font-size:15px;font-weight:600;text-decoration:none}.btn:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(124,58,237,.35)}
+    @media(max-width:640px){.wizard-container{margin-top:60px}}
+    </style></head>
+    <body>
+    <nav class="top-nav"><a href="index.html" class="nav-brand"><span class="dot"></span>EC Power</a><div class="nav-links"><a href="index.html">Home</a><a href="onboarding.html" style="color:var(--accent);font-weight:600">Onboarding</a><a href="expert-dashboard.html">Expert</a><a href="../">中文</a></div></nav>
+    <div class="wizard-container"><div class="wizard-card"><div class="celebration">
+    <div class="big-emoji">🚀</div><h1>Welcome to EC Power!</h1>
+    <p>The #1 cross-border e-commerce community. Get started in 6 simple steps and earn your first 50 EC Power points.</p>
+    <div class="steps">
+    <div class="step"><div class="step-num">1</div><div class="step-info"><h4>Join our Discord</h4><p>Connect with 1,000+ sellers in real-time chat</p></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-info"><h4>Create Your Profile</h4><p>Tell us about your selling experience and categories</p></div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-info"><h4>Ask Your First Question</h4><p>Set an EC Power bounty to attract expert answers</p></div></div>
+    <div class="step"><div class="step-num">4</div><div class="step-info"><h4>Get Verified Answers</h4><p>Community members verify the best responses</p></div></div>
+    <div class="step"><div class="step-num">5</div><div class="step-info"><h4>Earn EC Power Points</h4><p>Contribute, verify, and level up through 8 tiers</p></div></div>
+    <div class="step"><div class="step-num">6</div><div class="step-info"><h4>Start Your Journey</h4><p>Explore the community and grow your Amazon business</p></div></div>
+    </div><p style="margin-top:24px"><a href="#" class="btn">Join Discord →</a></p>
+    </div></div></div></body></html>

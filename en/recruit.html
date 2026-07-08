@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Expert Recruitment · EC Power</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F8F8FB; --bg2: #F0F0F5; --card: #FFFFFF; --card2: #F5F5FA;
+  --border: rgba(0,0,0,0.06); --border-strong: rgba(0,0,0,0.1);
+  --t1: #18181B; --t2: #52525B; --t3: #A1A1AA;
+  --accent: #7C3AED; --accent2: #6D28D9;
+  --grad: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 50%, #6D28D9 100%);
+  --green: #16A34A; --amber: #D97706; --red: #DC2626; --blue: #2563EB;
+  --green-bg: #ECFDF5; --amber-bg: #FFFBEB; --red-bg: #FEF2F2; --blue-bg: #EFF6FF;
+  --purple-bg: #F5F3FF;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: 'Inter', -apple-system, sans-serif; background: var(--bg); color: var(--t2); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+
+.nav { position: fixed; top:0; left:0; right:0; z-index:100; background: rgba(255,255,255,0.85); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); }
+.nav-inner { max-width: 1200px; margin:0 auto; padding:0 24px; display:flex; align-items:center; justify-content:space-between; height:60px; }
+.nav-logo { display:flex; align-items:center; gap:10px; text-decoration:none; }
+.nav-logo-icon { width:34px; height:34px; border-radius:10px; background: var(--grad); display:flex; align-items:center; justify-content:center; color:#fff; font-size:16px; font-weight:800; }
+.nav-logo-text { font-size:16px; font-weight:700; color:var(--t1); }
+.nav-links { display:flex; align-items:center; gap:32px; }
+.nav-links a { font-size:13px; font-weight:500; color:var(--t2); text-decoration:none; }
+.nav-links a:hover { color:var(--t1); }
+.nav-cta { padding:8px 18px; border-radius:100px; font-size:13px; font-weight:600; background: var(--grad); color:#fff; text-decoration:none; }
+
+.hero { min-height:90vh; display:flex; align-items:center; justify-content:center; padding:120px 24px 80px; position:relative; overflow:hidden; }
+.hero-bg { position:absolute; inset:0; pointer-events:none; background: radial-gradient(ellipse 70% 50% at 30% 20%, rgba(167,139,250,0.08) 0%, transparent 60%), radial-gradient(ellipse 40% 50% at 80% 70%, rgba(245,158,11,0.05) 0%, transparent 60%); }
+.hero-content { max-width:720px; text-align:center; position:relative; z-index:1; }
+.hero-badge { display:inline-block; font-size:12px; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; background:rgba(245,158,11,0.12); color:var(--amber); padding:5px 16px; border-radius:100px; margin-bottom:20px; border:1px solid rgba(245,158,11,0.2); }
+.hero h1 { font-size:clamp(30px,5vw,56px); font-weight:900; color:var(--t1); letter-spacing:-0.04em; line-height:1.1; margin-bottom:16px; }
+.hero h1 span { background:var(--grad); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+.hero p { font-size:clamp(15px,2vw,17px); color:var(--t3); max-width:520px; margin:0 auto 32px; line-height:1.7; }
+.hero-limited { display:inline-flex; align-items:center; gap:8px; padding:10px 20px; border-radius:100px; font-size:13px; font-weight:600; background:var(--card); border:1px solid var(--amber); color:var(--amber); margin-bottom:24px; }
+.btn { padding:16px 32px; border-radius:100px; font-size:16px; font-weight:600; text-decoration:none; display:inline-flex; align-items:center; gap:8px; }
+.btn-primary { background:var(--grad); color:#fff; }
+.btn-primary:hover { opacity:0.9; transform:translateY(-2px); box-shadow:0 8px 30px rgba(167,139,250,0.3); }
+
+.section { padding:64px 24px; } .section-alt { background:var(--bg2); } .section-dark { background:var(--t1); color:#fff; }
+.section-inner { max-width:1000px; margin:0 auto; }
+.section-label { font-size:12px; font-weight:600; color:var(--accent2); letter-spacing:0.06em; text-transform:uppercase; margin-bottom:10px; }
+.section-title { font-size:clamp(24px,3vw,32px); font-weight:800; color:var(--t1); letter-spacing:-0.03em; margin-bottom:12px; }
+.section-sub { font-size:16px; color:var(--t3); margin-bottom:40px; line-height:1.6; }
+.section-dark .section-title { color:#fff; } .section-dark .section-sub { color:var(--t3); } .section-dark .section-label { color:var(--amber); }
+
+.pain-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:24px 0; }
+@media(max-width:600px){ .pain-grid{grid-template-columns:1fr;} }
+.pain-card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:22px; display:flex; gap:14px; align-items:flex-start; }
+.pain-icon { font-size:28px; flex-shrink:0; }
+.pain-text h4 { font-size:14px; font-weight:700; color:var(--t1); margin-bottom:4px; }
+.pain-text p { font-size:13px; color:var(--t3); line-height:1.6; }
+
+.benefit-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; }
+@media(max-width:768px){ .benefit-grid{grid-template-columns:1fr;} }
+.benefit-card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:28px; text-align:center; transition:border-color 0.2s, transform 0.2s; }
+.benefit-card:hover { border-color:var(--border-strong); transform:translateY(-3px); }
+.benefit-icon { font-size:40px; margin-bottom:14px; }
+.benefit-title { font-size:16px; font-weight:700; color:var(--t1); margin-bottom:8px; }
+.benefit-desc { font-size:13px; color:var(--t3); line-height:1.6; }
+.benefit-highlight { display:inline-block; margin-top:10px; font-size:12px; font-weight:700; padding:4px 12px; border-radius:100px; }
+.bh-purple{background:var(--purple-bg);color:var(--accent2)} .bh-green{background:var(--green-bg);color:var(--green)} .bh-amber{background:var(--amber-bg);color:var(--amber)}
+
+.calc-card { background:var(--card); border:1px solid var(--accent); border-radius:16px; padding:32px; margin:24px 0; }
+.calc-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin:20px 0; }
+@media(max-width:600px){ .calc-grid{grid-template-columns:1fr;} }
+.calc-item { text-align:center; padding:16px; background:var(--card2); border-radius:12px; }
+.calc-item-label { font-size:12px; color:var(--t3); margin-bottom:6px; }
+.calc-item-val { font-size:28px; font-weight:800; color:var(--t1); letter-spacing:-0.03em; }
+.calc-item-sub { font-size:11px; color:var(--t3); margin-top:2px; }
+.calc-total { text-align:center; padding:20px; background:var(--grad); border-radius:12px; color:#fff; font-size:17px; font-weight:700; margin-top:12px; }
+.calc-total span { font-size:32px; font-weight:900; display:block; margin-top:4px; }
+
+.path-steps { display:flex; gap:0; margin:24px 0; }
+@media(max-width:768px){ .path-steps{flex-direction:column;} }
+.path-step { flex:1; padding:28px 20px; background:var(--card); border:1px solid var(--border); border-right:none; position:relative; }
+.path-step:first-child { border-radius:16px 0 0 16px; } .path-step:last-child { border-radius:0 16px 16px 0; border-right:1px solid var(--border); }
+@media(max-width:768px){ .path-step{border-right:1px solid var(--border);border-bottom:none;border-radius:0;} .path-step:first-child{border-radius:16px 16px 0 0;} .path-step:last-child{border-radius:0 0 16px 16px;border-bottom:1px solid var(--border);} }
+.path-num { width:40px; height:40px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:18px; font-weight:800; color:#fff; margin-bottom:12px; }
+.pn1{background:var(--amber)} .pn2{background:var(--blue)} .pn3{background:var(--accent)} .pn4{background:var(--green)}
+.path-title { font-size:15px; font-weight:700; color:var(--t1); margin-bottom:4px; }
+.path-desc { font-size:12px; color:var(--t3); line-height:1.6; }
+
+.ask-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+@media(max-width:600px){ .ask-grid{grid-template-columns:1fr;} }
+.ask-card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:22px; display:flex; gap:14px; align-items:flex-start; }
+.ask-check { font-size:22px; color:var(--green); flex-shrink:0; margin-top:2px; }
+.ask-content h4 { font-size:14px; font-weight:700; color:var(--t1); margin-bottom:4px; }
+.ask-content p { font-size:13px; color:var(--t3); line-height:1.6; }
+
+.faq-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:24px 0; }
+@media(max-width:600px){ .faq-grid{grid-template-columns:1fr;} }
+.faq-item { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:20px; }
+.faq-item h4 { font-size:14px; font-weight:700; color:var(--t1); margin-bottom:6px; }
+.faq-item p { font-size:13px; color:var(--t2); line-height:1.7; }
+
+.quote-section { padding:60px 24px; text-align:center; }
+.quote-text { font-size:clamp(18px,2.5vw,24px); font-weight:600; color:var(--t1); max-width:700px; margin:0 auto 16px; line-height:1.5; font-style:italic; }
+.quote-author { font-size:14px; color:var(--t3); }
+
+.cta-section { background:var(--t1); text-align:center; color:#fff; }
+.cta-inner { max-width:650px; margin:0 auto; }
+.cta-inner h2 { font-size:clamp(22px,3vw,32px); font-weight:800; letter-spacing:-0.03em; margin-bottom:12px; color:#fff; }
+.cta-inner p { font-size:15px; color:var(--t3); margin-bottom:28px; }
+.btn-ghost-white { padding:14px 28px; border-radius:100px; font-size:15px; font-weight:600; text-decoration:none; display:inline-flex; align-items:center; gap:8px; background:transparent; color:#fff; border:1px solid rgba(255,255,255,0.3); }
+.btn-ghost-white:hover { background:rgba(255,255,255,0.08); border-color:rgba(255,255,255,0.5); }
+
+.footer { padding:48px 24px 32px; }
+.footer-inner { max-width:1100px; margin:0 auto; display:flex; justify-content:space-between; flex-wrap:wrap; gap:32px; }
+.footer-col h4 { font-size:11px; font-weight:600; color:var(--t3); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:12px; }
+.footer-col a, .footer-col span { display:block; font-size:13px; color:var(--t2); text-decoration:none; margin-bottom:6px; }
+.footer-bottom { max-width:1100px; margin:40px auto 0; padding-top:20px; border-top:1px solid var(--border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; font-size:12px; color:var(--t3); }
+
+@keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+.anim { animation:fadeUp 0.6s ease both; } .anim-d1{animation-delay:0.1s} .anim-d2{animation-delay:0.2s} .anim-d3{animation-delay:0.3s} .anim-d4{animation-delay:0.4s}
+@media(max-width:768px){ .nav-links{display:none;} }
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav"><div class="nav-inner"><a class="nav-logo" href="index.html"><div class="nav-logo-icon">EC</div><span class="nav-logo-text">EC Power</span></a><div class="nav-links"><a href="index.html">Home</a><a href="membership.html">Membership</a><a href="about.html">About</a></div><a class="nav-cta" href="#apply">Apply Now</a></div></nav>
+
+<section class="hero"><div class="hero-bg"></div><div class="hero-content">
+  <div class="hero-badge anim">Invite Only · 20 Spots</div>
+  <h1 class="anim anim-d1">Your Experience<br><span>Deserves Better</span></h1>
+  <p class="anim anim-d2">We're recruiting 20 experienced Amazon sellers as EC Power Founding Masters. This isn't free labor — it's a place where your expertise becomes reputation, visibility, and income.</p>
+  <div class="hero-limited anim anim-d3">🔥 Only 20 Founding Master spots · First come, first served</div>
+  <div class="anim anim-d4"><a class="btn btn-primary" href="#apply">⚡ Apply as Founding Master</a></div>
+</div></section>
+
+<section class="section section-alt"><div class="section-inner">
+  <div class="section-label">We See You</div><h2 class="section-title">Do Any of These Sound Familiar?</h2><p class="section-sub">If you check two or more, you're exactly who we're looking for</p>
+  <div class="pain-grid">
+    <div class="pain-card"><div class="pain-icon">😤</div><div class="pain-text"><h4>Your expertise is exploited</h4><p>You write 1,000 words analyzing someone's listing in a group chat. They reply "thanks" and disappear. Your time matters.</p></div></div>
+    <div class="pain-card"><div class="pain-icon">🤷</div><div class="pain-text"><h4>You want to share but nowhere fits</h4><p>WeChat messages disappear in three days. Posting on social media feels like bragging. What you write deserves to be found and remembered.</p></div></div>
+    <div class="pain-card"><div class="pain-icon">💰</div><div class="pain-text"><h4>Your knowledge is monetizable</h4><p>Ad optimization, product selection, supply chain management — these skills are worth $50-200/hour in consulting fees. You just haven't had the channel.</p></div></div>
+    <div class="pain-card"><div class="pain-icon">😶</div><div class="pain-text"><h4>Cross-border e-commerce is lonely</h4><p>Nobody to discuss business with. Nobody who understands the stress. You want peers — not just contacts, but real fellow travelers.</p></div></div>
+  </div>
+</div></section>
+
+<section class="section"><div class="section-inner">
+  <div class="section-label">What You Get</div><h2 class="section-title">As a Founding Master, You'll Receive</h2><p class="section-sub">Not "honor" — actual, tangible things</p>
+  <div class="benefit-grid">
+    <div class="benefit-card"><div class="benefit-icon">🏅</div><div class="benefit-title">Founding Master Badge</div><div class="benefit-desc">Permanent, non-transferable community honor. Everyone who joins after will know: you built this.</div><span class="benefit-highlight bh-purple">Permanent</span></div>
+    <div class="benefit-card"><div class="benefit-icon">📈</div><div class="benefit-title">EC Power Accelerator</div><div class="benefit-desc">Start at 200 EC Power (Lv.3). 1.5× multiplier on all answer points. Level up faster than anyone else.</div><span class="benefit-highlight bh-green">1.5× Points</span></div>
+    <div class="benefit-card"><div class="benefit-icon">🏠</div><div class="benefit-title">Homepage Feature</div><div class="benefit-desc">Your articles appear on the community homepage featured section. Seen by every new and existing member.</div><span class="benefit-highlight bh-purple">Permanent Display</span></div>
+    <div class="benefit-card"><div class="benefit-icon">🔗</div><div class="benefit-title">Private Traffic Rights</div><div class="benefit-desc">Place your social media, store, or service links in your profile signature. The community vouches for you.</div><span class="benefit-highlight bh-amber">Phase 3+</span></div>
+    <div class="benefit-card"><div class="benefit-icon">💼</div><div class="benefit-title">Paid Consulting Access</div><div class="benefit-desc">At Lv.8, open your paid consulting channel. Set your own rates ($50-200/h suggested). Platform takes only 20%.</div><span class="benefit-highlight bh-green">$50-200/hr</span></div>
+    <div class="benefit-card"><div class="benefit-icon">🤝</div><div class="benefit-title">Private Inner Circle</div><div class="benefit-desc">Access to the Founding Masters private group (≤20 members). Deep connections with 19 other top sellers.</div><span class="benefit-highlight bh-purple">≤20 Members</span></div>
+    <div class="benefit-card"><div class="benefit-icon">🎓</div><div class="benefit-title">Camp Instructor Priority</div><div class="benefit-desc">Founding Masters get first pick as training camp instructors. 55% revenue share on courses you teach.</div><span class="benefit-highlight bh-green">55% Revenue Share</span></div>
+    <div class="benefit-card"><div class="benefit-icon">🏭</div><div class="benefit-title">Supply Chain Priority</div><div class="benefit-desc">First access to community-verified factories, freight forwarders, and service providers.</div><span class="benefit-highlight bh-amber">Priority Access</span></div>
+    <div class="benefit-card"><div class="benefit-icon">🎤</div><div class="benefit-title">Monthly Roundtable Guest</div><div class="benefit-desc">Rotating guest spot at monthly online roundtables. Your insights archived and referenced by the community.</div><span class="benefit-highlight bh-purple">Brand Exposure</span></div>
+  </div>
+</div></section>
+
+<section class="section section-alt"><div class="section-inner">
+  <div class="section-label">The Math</div><h2 class="section-title">What Is Your Expertise Worth?</h2><p class="section-sub">Not a fantasy — conservative estimate for an active Master at Phase 4 maturity</p>
+  <div class="calc-card">
+    <div class="calc-grid">
+      <div class="calc-item"><div class="calc-item-label">💰 Paid Consulting</div><div class="calc-item-val">$480<span style="font-size:14px;font-weight:400;">/mo</span></div><div class="calc-item-sub">3 sessions × $200/hr × 80%</div></div>
+      <div class="calc-item"><div class="calc-item-label">🎓 Training Camps</div><div class="calc-item-val">$550<span style="font-size:14px;font-weight:400;">/season</span></div><div class="calc-item-sub">10 students × $99 × 55%</div></div>
+      <div class="calc-item"><div class="calc-item-label">🏭 Supply Chain</div><div class="calc-item-val">$200<span style="font-size:14px;font-weight:400;">/mo</span></div><div class="calc-item-sub">Factory/forwarder referrals</div></div>
+    </div>
+    <div class="calc-total">Founding Master Monthly Potential<span>$680 – $1,500+</span>(depending on your activity and niche)</div>
+    <p style="text-align:center;margin-top:16px;font-size:13px;color:var(--t3);">This isn't "maybe." At Phase 4 scale (1,000+ MAU), these are conservative estimates. And — you don't do the marketing. The community brings the audience. You deliver the expertise.</p>
+  </div>
+</div></section>
+
+<section class="section"><div class="section-inner">
+  <div class="section-label">Your Journey</div><h2 class="section-title">From Joining to Master: Your Growth Path</h2><p class="section-sub">Every stage has clear milestones and unlocked perks</p>
+  <div class="path-steps">
+    <div class="path-step"><div class="path-num pn1">1</div><div class="path-title">Join · Day 1</div><div class="path-desc">Receive Founding Master badge + 200 EC Power (Lv.3 start). Publish your first article — featured on homepage.</div></div>
+    <div class="path-step"><div class="path-num pn2">2</div><div class="path-title">Active · Weeks 1-2</div><div class="path-desc">Answer newbie questions to earn EC Power. Hit 15+ answers in month one for +100 bonus EC Power. Enter private inner circle.</div></div>
+    <div class="path-step"><div class="path-num pn3">3</div><div class="path-title">Rise · Phase 3</div><div class="path-desc">Reach Lv.7. Unlock homepage feature + private traffic rights. Become a weekly leaderboard regular. Invited as roundtable guest.</div></div>
+    <div class="path-step"><div class="path-num pn4">4</div><div class="path-title">Master · Phase 4</div><div class="path-desc">Reach Lv.8. Open paid consulting channel. Invited as camp instructor (55% rev share). Participate in community strategy decisions.</div></div>
+  </div>
+</div></section>
+
+<section class="section section-alt"><div class="section-inner">
+  <div class="section-label">What We Ask</div><h2 class="section-title">What We Expect From You</h2><p class="section-sub">Not much, but important — community quality depends on everyone's input</p>
+  <div class="ask-grid">
+    <div class="ask-card"><div class="ask-check">📝</div><div class="ask-content"><h4>Post 3 articles upon joining</h4><p>Product research, operations, supply chain — write what you know best. We provide content templates to lower the barrier.</p></div></div>
+    <div class="ask-card"><div class="ask-check">💬</div><div class="ask-content"><h4>At least 3 interactions per week</h4><p>Answer questions, join discussions, upvote good content. You don't need to be here all day — but the community should feel your presence.</p></div></div>
+    <div class="ask-card"><div class="ask-check">✅</div><div class="ask-content"><h4>Participate in verification votes</h4><p>Vote on other experts' answers. This is the core of community quality — and your path to becoming a Certified Authenticator.</p></div></div>
+    <div class="ask-card"><div class="ask-check">🛡️</div><div class="ask-content"><h4>Don't do what the community prohibits</h4><p>No private course selling. No spam ads. No false information. Three red lines. Violations will be penalized.</p></div></div>
+  </div>
+</div></section>
+
+<section class="section"><div class="section-inner">
+  <div class="section-label">Your Questions</div><h2 class="section-title">You Might Be Wondering</h2>
+  <div class="faq-grid">
+    <div class="faq-item"><h4>💭 I'm busy. Is the time commitment manageable?</h4><p>Yes. We expect about 3 interactions per week, roughly 1-2 hours total. You're not an employee — you're a seller with your own business. We value quality over quantity. One deep analysis beats ten one-liners.</p></div>
+    <div class="faq-item"><h4>💭 The community is small right now. Is it worth my time?</h4><p>That's exactly why you should join now. Being the 5,001st member in a 5,000-person community vs. being one of 20 founders — completely different status. Early investment pays off long-term.</p></div>
+    <div class="faq-item"><h4>💭 I'm not sure I'm "Master" material.</h4><p>If you've gone from zero to one on Amazon — listed products, run ads, handled supply chain — you're already an expert in the eyes of 90% of sellers. You may not realize it: every pitfall you've survived is scarce knowledge to a newcomer.</p></div>
+    <div class="faq-item"><h4>💭 I'm not a good writer.</h4><p>You don't need literary talent. The community wants practical experience, not prose. We provide structured templates (category/problem/data/conclusion). Just fill in the blanks. The more straightforward, the better — that's what users want.</p></div>
+    <div class="faq-item"><h4>💭 Won't competitors see my methods?</h4><p>You control the depth of what you share. Sharing methodology and frameworks without exposing specific ASINs and ad data is perfectly fine. Your competitive edge won't disappear because you share — but your professional reputation will grow.</p></div>
+    <div class="faq-item"><h4>💭 What if it's not a fit?</h4><p>Zero lock-in. Founding Master is an identity, not a contract. If it's not right for you, reduce your activity or step back anytime. The badge is earned — it won't be taken away for inactivity.</p></div>
+  </div>
+</div></section>
+
+<section class="section section-alt"><div class="section-inner">
+  <div class="section-label">Why Not Others</div><h2 class="section-title">EC Power vs. Other "Seller Groups"</h2><p class="section-sub">We really are different</p>
+  <div style="overflow-x:auto;border-radius:12px;border:1px solid var(--border);">
+    <table style="width:100%;border-collapse:collapse;font-size:13px;">
+      <thead><tr><th style="text-align:left;padding:14px 16px;background:var(--card2);border-bottom:1px solid var(--border-strong);font-size:12px;font-weight:600;color:var(--t3);">Dimension</th><th style="padding:14px 16px;background:var(--card2);border-bottom:1px solid var(--border-strong);font-size:12px;font-weight:600;color:var(--t3);text-align:center;">Course Groups</th><th style="padding:14px 16px;background:var(--card2);border-bottom:1px solid var(--border-strong);font-size:12px;font-weight:600;color:var(--t3);text-align:center;">Free Seller Groups</th><th style="padding:14px 16px;background:var(--card);border-bottom:2px solid var(--accent);font-size:12px;font-weight:700;color:var(--accent2);text-align:center;">🌟 EC Power</th></tr></thead>
+      <tbody>
+        <tr><td style="padding:12px 16px;font-weight:500;">Content Quality</td><td style="text-align:center;padding:12px 16px;color:var(--t3);">Course-pushing</td><td style="text-align:center;padding:12px 16px;color:var(--t3);">Uneven</td><td style="text-align:center;padding:12px 16px;color:var(--green);font-weight:600;">Verification-gated</td></tr>
+        <tr><td style="padding:12px 16px;font-weight:500;">Expert Incentives</td><td style="text-align:center;padding:12px 16px;color:var(--t3);">None</td><td style="text-align:center;padding:12px 16px;color:var(--t3);">None</td><td style="text-align:center;padding:12px 16px;color:var(--green);font-weight:600;">EC Power + Monetization</td></tr>
+        <tr><td style="padding:12px 16px;font-weight:500;">Ad Control</td><td style="text-align:center;padding:12px 16px;color:var(--red);">Flooded</td><td style="text-align:center;padding:12px 16px;color:var(--red);">Heavy</td><td style="text-align:center;padding:12px 16px;color:var(--green);font-weight:600;">Strictly Prohibited</td></tr>
+        <tr><td style="padding:12px 16px;font-weight:500;">Content Retention</td><td style="text-align:center;padding:12px 16px;color:var(--t3);">Gone in 3 days</td><td style="text-align:center;padding:12px 16px;color:var(--t3);">Gone in 3 days</td><td style="text-align:center;padding:12px 16px;color:var(--green);font-weight:600;">Permanent & searchable</td></tr>
+        <tr><td style="padding:12px 16px;font-weight:500;">Fake Gurus</td><td style="text-align:center;padding:12px 16px;color:var(--red);">Rampant</td><td style="text-align:center;padding:12px 16px;color:var(--red);">Present</td><td style="text-align:center;padding:12px 16px;color:var(--green);font-weight:600;">Verification eliminates</td></tr>
+        <tr><td style="padding:12px 16px;font-weight:500;">Your Status</td><td style="text-align:center;padding:12px 16px;color:var(--t3);">Customer</td><td style="text-align:center;padding:12px 16px;color:var(--t3);">Stranger</td><td style="text-align:center;padding:12px 16px;color:var(--accent2);font-weight:700;">Founder</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div></section>
+
+<section class="section"><div class="section-inner"><div class="quote-section"><p class="quote-text">"It's not that you're not good enough. It's that you haven't been in the right place. Every insight, every pitfall, every late-night breakthrough — at EC Power, they'll be taken seriously."</p><p class="quote-author">— EC Power</p></div></div></section>
+
+<section class="section cta-section" id="apply"><div class="section-inner"><div class="cta-inner">
+  <h2>20 Spots. First Come, First Served.</h2>
+  <p>This isn't a job posting. It's an invitation to be a founder.<br>Your expertise deserves a better home.</p>
+  <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+    <a class="btn btn-primary" href="https://discord.gg/your-invite-link" target="_blank" rel="noopener" target="_blank">⚡ Join Discord · Become a Founding Master</a>
+    <a class="btn-ghost-white" href="about.html">Learn More →</a>
+  </div>
+  <p style="margin-top:20px;font-size:13px;color:var(--t3);">After joining, post in «👋 Welcome» — a mod will assign your Founding Master role within 24 hours</p>
+</div></div></section>
+
+<footer class="footer"><div class="footer-inner"><div><div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;"><div class="nav-logo-icon">EC</div><span style="font-weight:700;color:var(--t1);font-size:16px;">EC Power</span></div><p style="font-size:13px;color:var(--t3);">The cross-border seller community</p></div><div class="footer-col"><h4>Navigate</h4><a href="index.html">Home</a><a href="about.html">About</a><a href="recruit.html">Recruitment</a></div><div class="footer-col"><h4>Resources</h4><a href="rules.html">Rules</a><a href="faq.html">FAQ</a><a href="https://discord.com" target="_blank">Discord</a></div><div class="footer-col"><h4>Contact</h4><span>Discord: EC Power</span><span>hello@ecpower.com</span></div></div><div class="footer-bottom"><span>© 2026 EC Power. Built for cross-border sellers.</span><span>Made with 💜 by the community</span></div></footer>
+<script>window.addEventListener('scroll',()=>{const n=document.getElementById('nav');n.style.background=window.scrollY>20?'rgba(255,255,255,0.95)':'rgba(255,255,255,0.85)';n.style.boxShadow=window.scrollY>20?'0 1px 8px rgba(0,0,0,0.06)':'none';});</script>
+</body>
+</html>

@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>宣发文案 · EC Power</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F8F8FB;
+  --bg2: #F0F0F5;
+  --card: #FFFFFF;
+  --card2: #F5F5FA;
+  --border: rgba(0,0,0,0.06);
+  --border-strong: rgba(0,0,0,0.1);
+  --t1: #18181B;
+  --t2: #52525B;
+  --t3: #A1A1AA;
+  --accent: #7C3AED;
+  --accent2: #6D28D9;
+  --grad: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 50%, #6D28D9 100%);
+  --green: #16A34A;
+  --amber: #D97706;
+  --red: #DC2626;
+  --blue: #2563EB;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', -apple-system, sans-serif;
+  background: var(--bg); color: var(--t2);
+  line-height: 1.6; -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.nav {
+  position: fixed; top:0; left:0; right:0; z-index:100;
+  background: rgba(255,255,255,0.85); backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-inner {
+  max-width: 1200px; margin:0 auto; padding:0 24px;
+  display:flex; align-items:center; justify-content:space-between; height:60px;
+}
+.nav-logo { display:flex; align-items:center; gap:10px; text-decoration:none; }
+.nav-logo-icon {
+  width:34px; height:34px; border-radius:10px;
+  background: var(--grad); display:flex; align-items:center;
+  justify-content:center; color:#fff; font-size:16px; font-weight:800;
+}
+.nav-logo-text { font-size:16px; font-weight:700; color:var(--t1); letter-spacing:-0.01em; }
+.nav-links { display:flex; align-items:center; gap:32px; }
+.nav-links a { font-size:13px; font-weight:500; color:var(--t2); text-decoration:none; transition:color 0.15s; }
+.nav-links a:hover { color:var(--t1); }
+.nav-cta {
+  padding:8px 18px; border-radius:100px; font-size:13px; font-weight:600;
+  background: var(--grad); color:#fff; text-decoration:none;
+  transition: opacity 0.2s, transform 0.2s;
+}
+.nav-cta:hover { opacity:0.9; transform:translateY(-1px); }
+
+.page-header {
+  padding:120px 24px 56px; text-align:center;
+  background: radial-gradient(ellipse 60% 50% at 50% 30%, rgba(167,139,250,0.06) 0%, transparent 70%);
+}
+.page-header .badge {
+  display:inline-block; font-size:12px; font-weight:600; color:var(--accent2);
+  letter-spacing:0.06em; text-transform:uppercase;
+  background:rgba(167,139,250,0.1); padding:5px 16px; border-radius:100px;
+  margin-bottom:16px; border:1px solid rgba(167,139,250,0.2);
+}
+.page-header h1 {
+  font-size:clamp(28px, 5vw, 48px); font-weight:900; color:var(--t1);
+  letter-spacing:-0.04em; margin-bottom:12px;
+}
+.page-header h1 span { background:var(--grad); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+.page-header p { font-size:16px; color:var(--t3); max-width:600px; margin:0 auto; }
+
+.section { padding:64px 24px; }
+.section-alt { background:var(--bg2); }
+.section-inner { max-width:900px; margin:0 auto; }
+.section-label {
+  font-size:12px; font-weight:600; color:var(--accent2);
+  letter-spacing:0.06em; text-transform:uppercase; margin-bottom:10px;
+}
+.section-title {
+  font-size:clamp(24px, 3vw, 32px); font-weight:800; color:var(--t1);
+  letter-spacing:-0.03em; margin-bottom:12px;
+}
+.section-sub { font-size:16px; color:var(--t3); margin-bottom:40px; line-height:1.6; }
+
+/* ───── Copy Card ───── */
+.copy-card {
+  background:var(--card); border:1px solid var(--border);
+  border-radius:16px; overflow:hidden; margin-bottom:20px;
+}
+.copy-card-header {
+  padding:16px 24px; background:var(--card2); border-bottom:1px solid var(--border);
+  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;
+}
+.copy-card-title { font-size:16px; font-weight:700; color:var(--t1); }
+.copy-card-badge {
+  font-size:12px; font-weight:600; padding:4px 12px; border-radius:100px;
+  background:var(--purple-bg, #F5F3FF); color:var(--accent2);
+}
+.copy-card-body { padding:24px; }
+.copy-box {
+  background:var(--card2); border:1px solid var(--border);
+  border-radius:12px; padding:24px; font-size:15px; color:var(--t1);
+  line-height:1.9; white-space:pre-wrap; font-family:inherit;
+}
+.copy-box h5 { font-size:16px; font-weight:700; color:var(--t1); margin:16px 0 8px; }
+.copy-box h5:first-child { margin-top:0; }
+.copy-box ul { padding-left:20px; margin:8px 0; }
+.copy-box li { margin-bottom:4px; }
+.copy-box .highlight { color:var(--accent2); font-weight:600; }
+.copy-box .tag {
+  display:inline-block; background:var(--grad); color:#fff;
+  padding:2px 10px; border-radius:6px; font-size:13px; font-weight:600;
+}
+.copy-box hr {
+  border:none; border-top:1px dashed var(--border); margin:16px 0;
+}
+
+.copy-actions { padding:16px 24px; border-top:1px solid var(--border); display:flex; gap:8px; flex-wrap:wrap; }
+.btn-sm {
+  padding:8px 16px; border-radius:8px; font-size:12px; font-weight:600;
+  border:1px solid var(--border); background:var(--card); color:var(--t2);
+  cursor:pointer; transition:all 0.15s; font-family:inherit;
+}
+.btn-sm:hover { background:var(--card2); border-color:var(--border-strong); }
+.btn-sm.copy-btn { background:var(--accent); color:#fff; border-color:var(--accent); }
+.btn-sm.copy-btn:hover { background:var(--accent2); }
+.copy-toast {
+  position:fixed; bottom:30px; left:50%; transform:translateX(-50%);
+  background:var(--t1); color:#fff; padding:12px 24px; border-radius:100px;
+  font-size:14px; font-weight:500; opacity:0; transition:opacity 0.3s; z-index:999;
+}
+.copy-toast.show { opacity:1; }
+
+/* ───── Channel Tags ───── */
+.channel-tag { display:inline-block; font-size:10px; font-weight:600; padding:2px 8px; border-radius:4px; }
+.ct-discord{background:#5865F2;color:#fff}
+.ct-wechat{background:#07C160;color:#fff}
+.ct-twitter{background:#1DA1F2;color:#fff}
+.ct-reddit{background:#FF4500;color:#fff}
+.ct-blog{background:var(--t2);color:#fff}
+.ct-email{background:var(--amber);color:#fff}
+
+.footer { padding:48px 24px 32px; }
+.footer-inner { max-width:1100px; margin:0 auto; display:flex; justify-content:space-between; flex-wrap:wrap; gap:32px; }
+.footer-col h4 { font-size:11px; font-weight:600; color:var(--t3); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:12px; }
+.footer-col a, .footer-col span { display:block; font-size:13px; color:var(--t2); text-decoration:none; margin-bottom:6px; }
+.footer-col a:hover { color:var(--t1); }
+.footer-bottom {
+  max-width:1100px; margin:40px auto 0; padding-top:20px;
+  border-top:1px solid var(--border); display:flex; justify-content:space-between;
+  flex-wrap:wrap; gap:12px; font-size:12px; color:var(--t3);
+}
+
+@keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+.anim { animation:fadeUp 0.6s ease both; }
+.anim-d1{animation-delay:0.1s} .anim-d2{animation-delay:0.2s}
+
+@media(max-width:768px){ .nav-links{display:none;} }
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="nav-logo" href="index.html">
+      <div class="nav-logo-icon">EC</div>
+      <span class="nav-logo-text">EC Power</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html#features">功能</a>
+      <a href="index.html#how">机制</a>
+      <a href="membership.html">会员</a>
+      <a href="rules.html">规则</a>
+      <a href="faq.html">FAQ</a>
+      <a href="about.html">关于</a>
+    </div>
+    <a class="nav-cta" href="index.html#join">加入社区</a>
+  </div>
+</nav>
+
+<section class="page-header">
+  <div class="badge anim">Promotion Kit</div>
+  <h1 class="anim anim-d1">对外<span>宣发文案</span></h1>
+  <p class="anim anim-d2">适配多平台多场景，拿来就能用</p>
+</section>
+
+<!-- ═══════ 核心文案 ═══════ -->
+<section class="section">
+  <div class="section-inner">
+    <div class="section-label">Core Copy</div>
+    <h2 class="section-title">核心品牌文案</h2>
+    <p class="section-sub">一句话定位 + 三段式介绍，适用于所有渠道</p>
+
+    <div class="copy-card">
+      <div class="copy-card-header">
+        <span class="copy-card-title">📌 一句话定位</span>
+        <span class="copy-card-badge">所有场景通用</span>
+      </div>
+      <div class="copy-card-body">
+        <div class="copy-box">
+EC Power —— 不割韭菜的跨境电商互助社区。新手敢于提问，大神乐于分享，会员认真验证。
+        </div>
+      </div>
+    </div>
+
+    <div class="copy-card">
+      <div class="copy-card-header">
+        <span class="copy-card-title">📝 三段式品牌介绍</span>
+        <span class="copy-card-badge">官网/公众号</span>
+      </div>
+      <div class="copy-card-body">
+        <div class="copy-box">
+<h5>🔺 我们是什么</h5>
+EC Power 是一个由跨境电商卖家发起、为卖家服务的互助社区。我们不卖课、不刷单、不收割。我们只做一件事：让跨境电商的知识有尊严地流动。
+
+<h5>🔺 我们怎么玩</h5>
+社区围绕「三角激励飞轮」运转：<span class="highlight">新手提问</span>触发需求 → <span class="highlight">达人回答</span>赢得积分与声望 → <span class="highlight">会员验证</span>确保答案质量。每次提问、回答、验证都在积累「EC力」——社区的核心货币。EC力决定你的等级、权限和影响力。
+
+<h5>🔺 你能得到什么</h5>
+• 新手：每日首问免费，8大分区覆盖选品/运营/供应链/财务全链路，模板化提问降低门槛<br>
+• 达人：优质回答获得EC力奖励，积分可兑换置顶、推荐、私域引流、付费咨询资格<br>
+• 所有人：一个干净、专业、有人情味的跨境电商社区，没有广告和割韭菜
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ 渠道文案 ═══════ -->
+<section class="section section-alt">
+  <div class="section-inner">
+    <div class="section-label">Channel Copy</div>
+    <h2 class="section-title">多平台宣发文案</h2>
+    <p class="section-sub">直接复制粘贴，改个链接就能发</p>
+
+    <div class="copy-card">
+      <div class="copy-card-header">
+        <span class="copy-card-title">💬 微信群/朋友圈</span>
+        <span class="copy-card-badge"><span class="channel-tag ct-wechat">微信</span></span>
+      </div>
+      <div class="copy-card-body">
+        <div class="copy-box">
+做亚马逊的人，应该都经历过深夜对着广告报表发愁的时刻吧。
+
+我最近拉了一个跨境电商互助社区——EC Power。跟市面上那些培训机构不一样，这里不卖课、不刷屏广告、不割韭菜。
+
+核心就一个机制：<span class="highlight">新手提问 → 达人回答 → 会员验证</span>。你问的问题会有实操过的卖家帮你分析，答案还要经过社区投票验证真假。假大神根本待不住。
+
+目前完全免费。Discord 上已经搭好了8大分区（选品/运营/供应链/财务/新人问答/案例复盘/工具数据/资源对接），新人每天可以免费提问。如果你有经验，回答问题还能攒积分换置顶、推荐、甚至付费咨询资格。
+
+👉 加入链接：[Discord邀请链接]
+
+欢迎来逛逛。先看看也行，觉得有用就留下。
+        </div>
+      </div>
+    </div>
+
+    <div class="copy-card">
+      <div class="copy-card-header">
+        <span class="copy-card-title">🐦 Twitter / X</span>
+        <span class="copy-card-badge"><span class="channel-tag ct-twitter">Twitter</span></span>
+      </div>
+      <div class="copy-card-body">
+        <div class="copy-box">
+Tired of Amazon seller groups filled with ads and fake gurus?
+
+We built EC Power — a cross-border seller community that actually works:
+
+🔺 Newbies ask → Experts answer → Community verifies
+💎 Earn "EC Power" points for quality contributions
+🆓 100% free to join
+🎯 8 content zones: product research, ads, supply chain, finance & more
+
+No courses. No spam. Just sellers helping sellers.
+
+Join us on Discord 👉 [invite link]
+        </div>
+      </div>
+    </div>
+
+    <div class="copy-card">
+      <div class="copy-card-header">
+        <span class="copy-card-title">🤖 Discord 群组宣传</span>
+        <span class="copy-card-badge"><span class="channel-tag ct-discord">Discord</span></span>
+      </div>
+      <div class="copy-card-body">
+        <div class="copy-box">
+🚀 <span class="highlight">EC Power · 跨境电商人的互助社区</span>
+
+你还在为这些问题发愁吗？
+• CPC该调高还是调低，没人帮你分析
+• 1688几百家工厂不知道哪家靠谱
+• Listing转化率死活上不去找不到原因
+• 想找个靠谱货代，群里全是广告
+
+来 EC Power，不一样。
+
+✅ <span class="highlight">三角验证机制</span>——每个回答都要经过社区投票验证真假
+✅ <span class="highlight">EC力积分体系</span>——回答问题攒积分，换置顶/推荐/付费咨询资格
+✅ <span class="highlight">8大分区</span>——选品/运营/供应链/财务/新人问答/案例复盘/工具数据/资源对接
+✅ <span class="highlight">完全免费</span>——新人每日首问免费，零门槛加入
+
+我们不卖课。不刷屏。不割韭菜。
+
+🔗 加入链接：[Discord邀请链接]
+        </div>
+      </div>
+    </div>
+
+    <div class="copy-card">
+      <div class="copy-card-header">
+        <span class="copy-card-title">📕 Reddit / 论坛</span>
+        <span class="copy-card-badge"><span class="channel-tag ct-reddit">Reddit</span></span>
+      </div>
+      <div class="copy-card-body">
+        <div class="copy-box">
+<span class="highlight">[Community Launch] EC Power — A Cross-Border Amazon Seller Community with a Verification System</span>
+
+Hey r/AmazonSeller — I wanted to share something we've been building.
+
+After years of being frustrated with seller groups (ads everywhere, fake success stories, no real help), we decided to build a community that actually solves the trust problem.
+
+<span class="highlight">How it works:</span>
+1. <strong>New sellers ask</strong> structured questions (1 free question/day)
+2. <strong>Experienced sellers answer</strong> and earn "EC Power" points
+3. <strong>Other Lv.5+ members verify</strong> answers with ✅ Verified / ❓ Doubtful / ➕ Needs More
+
+This means every answer has a quality stamp. Fake gurus get exposed fast.
+
+<span class="highlight">What's inside:</span>
+• 8 content zones covering the full Amazon workflow
+• EC Power point system with 8 levels and redeemable rewards
+• 100% free — paid tiers come later (P3), and free tier always remains fully functional
+
+We're in cold start phase on Discord. If you're an Amazon seller who actually wants to help and be helped, come check it out.
+
+👉 Discord: [invite link]
+        </div>
+      </div>
+    </div>
+
+    <div class="copy-card">
+      <div class="copy-card-header">
+        <span class="copy-card-title">📧 EDM / 邮件邀请</span>
+        <span class="copy-card-badge"><span class="channel-tag ct-email">邮件</span></span>
+      </div>
+      <div class="copy-card-body">
+        <div class="copy-box">
+<span style="font-size:14px;color:var(--t3);">主题：不割韭菜的跨境电商社区 · EC Power 邀请你加入</span>
+
+<hr>
+
+Hi [名字]，
+
+我是 EC Power 社区的创始人。我们正在搭建一个面向跨境电商（尤其是亚马逊）卖家的互助社区，想邀请你来体验。
+
+<strong>简单说说我们在做什么：</strong>
+
+现有的跨境电商群里，广告和培训信息占了90%，真正能帮你解决问题的不到10%。我们想换个玩法。
+
+EC Power 的核心是 <span class="highlight">三角激励飞轮</span>——新手提问 → 达人回答 → 会员验证。每个答案都要经过社区投票确认质量，假大神在这待不住。认真回答问题的人能攒「EC力」积分，兑换置顶、推荐、甚至付费咨询资格。
+
+<strong>目前我们有什么：</strong>
+• 8大分区：选品 / 运营 / 供应链 / 财务风控 / 新人问答 / 案例复盘 / 工具数据 / 资源对接
+• EC力积分体系：8级成长路径，从新手到大神
+• 验证机制：Lv.5+会员可以给答案投票✅已验证 / ❓存疑 / ➕需补充
+• 完全免费：不卖课、不刷屏、不割韭菜
+
+<strong>想邀请你：</strong>
+
+如果你有亚马逊实操经验，我们特别需要你这样的「种子用户」来帮社区建立初始内容池。每位种子用户会获得「创始大神」专属徽章。
+
+如果你刚开始做亚马逊，这正是你该来的地方——每天可以免费提问，有人帮你分析问题。
+
+👉 <span class="highlight">加入 Discord</span>：[邀请链接]
+
+哪怕只是先逛逛，看看适不适合你。有任何建议也欢迎直接跟我说。
+
+—— EC Power 团队
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ 种子用户邀请 ═══════ -->
+<section class="section">
+  <div class="section-inner">
+    <div class="section-label">Seed Invite</div>
+    <h2 class="section-title">种子用户定向邀请</h2>
+    <p class="section-sub">一对一发给20位目标达人的私信文案</p>
+
+    <div class="copy-card">
+      <div class="copy-card-header">
+        <span class="copy-card-title">✉️ 种子用户私信</span>
+        <span class="copy-card-badge">1v1私聊</span>
+      </div>
+      <div class="copy-card-body">
+        <div class="copy-box">
+[对方名字]，一直很佩服你在[对方擅长领域]方面的实战经验。
+
+我最近在做一个跨境电商互助社区——EC Power，跟市面上的卖家群不太一样。核心机制是：<span class="highlight">新手提问 → 达人回答 → 会员验证</span>。每个答案都要经过投票真假验证，假大神待不住。认真分享的人能攒「EC力」积分，后续可以换平台推荐位、私域引流、甚至付费咨询资格。
+
+现在社区刚开始，我想邀请你作为 <span class="highlight">第一批种子用户</span>入驻。不需要你承诺什么，只是希望你有空时来看看、偶尔回答几个问题。我们会给种子用户打上「创始大神」专属徽章。
+
+如果你感兴趣，我发Discord链接给你。不感兴趣也完全没关系，还是朋友 🤝
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ 社媒内容日历 ═══════ -->
+<section class="section section-alt">
+  <div class="section-inner">
+    <div class="section-label">Social Media Plan</div>
+    <h2 class="section-title">社交媒体内容矩阵</h2>
+    <p class="section-sub">P3起持续输出的社媒内容方向</p>
+
+    <div class="copy-card">
+      <div class="copy-card-header">
+        <span class="copy-card-title">📱 持续输出内容方向</span>
+        <span class="copy-card-badge">Twitter / 小红书 / 即刻</span>
+      </div>
+      <div class="copy-card-body">
+        <div class="copy-box">
+<h5>内容类型一：社区精选问答截图（每周2次）</h5>
+摘取社区内高质量问答，隐去提问者信息，用截图/文字形式发布。<br>
+文案示例：「我们社区一位卖家问：宠物饮水机旺季怎么调整广告？3位大神的回答都在下面了 👇」
+
+<h5>内容类型二：亚马逊运营冷知识（每周1次）</h5>
+从社区经验帖中提取反常识/冷知识，短平快输出。<br>
+文案示例：「亚马逊广告ACOS不是越低越好。低于15%说明你出价太保守，错过了高转化流量。合理区间是20-35%。」
+
+<h5>内容类型三：社区数据透明公开（每月1次）</h5>
+发布社区月报：注册用户数、问答匹配率、最活跃分区、EC力排行榜。<br>
+文案示例：「EC Power 6月数据：注册用户287人，问答匹配率68%，最活跃分区是选品交流（42帖/周），本月EC力之王是@xxx」
+
+<h5>内容类型四：用户证言（不定期）</h5>
+征集真实用户反馈，截图/引用发布。<br>
+文案示例：「一位社区成员说：'在这里问了一个Listing转化率的问题，三天内收到4个回答，其中2个被验证通过。这是我见过最靠谱的卖家社区。'」
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section cta-section">
+  <div class="section-inner">
+    <div class="cta-inner">
+      <h2>文案在手，天下我有</h2>
+      <p>以上所有文案都可直接复制使用。开始你的第一波推广吧</p>
+      <a class="btn btn-primary" href="https://discord.gg/your-invite-link" target="_blank" rel="noopener" target="_blank">🚀 加入社区</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+        <div class="nav-logo-icon">EC</div>
+        <span style="font-weight:700;color:var(--t1);font-size:16px;">EC Power</span>
+      </div>
+      <p style="font-size:13px;color:var(--t3);">跨境电商人的互助社区</p>
+    </div>
+    <div class="footer-col">
+      <h4>导航</h4>
+      <a href="index.html">首页</a>
+      <a href="about.html">关于我们</a>
+      <a href="membership.html">会员体系</a>
+    </div>
+    <div class="footer-col">
+      <h4>资源</h4>
+      <a href="rules.html">社区规则</a>
+      <a href="faq.html">常见问题</a>
+      <a href="calendar.html">运营日历</a>
+    </div>
+    <div class="footer-col">
+      <h4>联系</h4>
+      <span>Discord: EC Power</span>
+      <span>邮箱: hello@ecpower.com</span>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 EC Power. Built for cross-border sellers.</span>
+    <span>Made with 💜 by the community</span>
+  </div>
+</footer>
+
+<div class="copy-toast" id="copyToast">✅ 已复制到剪贴板</div>
+
+<script>
+// Copy to clipboard
+document.querySelectorAll('.copy-box').forEach((box, i) => {
+  const card = box.closest('.copy-card');
+  if (!card) return;
+  const actions = card.querySelector('.copy-actions');
+  if (!actions) return;
+
+  const btn = document.createElement('button');
+  btn.className = 'btn-sm copy-btn';
+  btn.textContent = '📋 一键复制';
+  btn.addEventListener('click', () => {
+    const text = box.innerText;
+    navigator.clipboard.writeText(text).then(() => {
+      const toast = document.getElementById('copyToast');
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2000);
+    });
+  });
+  actions.appendChild(btn);
+});
+
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('nav');
+  nav.style.background = window.scrollY > 20 ? 'rgba(255,255,255,0.95)' : 'rgba(255,255,255,0.85)';
+  nav.style.boxShadow = window.scrollY > 20 ? '0 1px 8px rgba(0,0,0,0.06)' : 'none';
+});
+</script>
+</body>
+</html>
